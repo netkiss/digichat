@@ -2118,95 +2118,89 @@ public class AndFlmsg extends AppCompatActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
         AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(
                 AndFlmsg.this);
-//        switch (item.getItemId()) {
-//            case (R.id.prefs):
-                Intent OptionsActivity = new Intent(AndFlmsg.this,
-                        myPreferences.class);
-                startActivity(OptionsActivity);
-//                break;
-//            case R.id.savePreferences:
-//                config.saveSharedPreferencesToFile("SettingsBackup.bin");
-//                break;
-//            case R.id.restorePreferences:
-//                config.loadSharedPreferencesFromFile("SettingsBackup.bin");
-//                break;
-//            case R.id.defaultPreferences:
-//                config.restoreSettingsToDefault();
-//                break;
-//            case R.id.BTon:
-//                // mBluetoothHeadset.startVoiceRecognition();
-//                if (mBluetoothAdapter != null) {
-//                    // Code that works (Manual connect to BT device)
-//                    if (android.os.Build.VERSION.SDK_INT >= 8) {
-//                        mAudioManager.startBluetoothSco();
-//                    }
-//                    mAudioManager.setMode(AudioManager.MODE_IN_CALL);
-//                    mAudioManager.setBluetoothScoOn(true);
-//                    toBluetooth = true;
-//                }
-//                break;
-//            case R.id.BToff:
-//                toBluetooth = false;
-//                mAudioManager.setMode(AudioManager.MODE_NORMAL);
-//                mAudioManager.setBluetoothScoOn(false);
-//                if (android.os.Build.VERSION.SDK_INT >= 8) {
-//                    mAudioManager.stopBluetoothSco();
-//                }
-//                break;
-//            case R.id.reloadforms:
-//                myAlertDialog.setMessage(getString(R.string.txt_AreYouSureOverwriteForms));
-//                myAlertDialog.setCancelable(false);
-//                myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
-//                    public void onClick(DialogInterface dialog, int id) {
-//                        // First clear the flag
-//                        SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
-//                        editor.putBoolean("HAVERUNONCEBEFORE", false);
-//                        // Commit the edits!
-//                        editor.commit();
-//                        Processor.handlefolderstructure();
-//                    }
-//                });
-//                myAlertDialog.setNegativeButton(getString(R.string.txt_No), new DialogInterface.OnClickListener() {
-//                    public void onClick(DialogInterface dialog, int id) {
-//                        dialog.cancel();
-//                    }
-//                });
-//                myAlertDialog.show();
-//                break;
-//            case R.id.exit:
-//                myAlertDialog.setMessage(getString(R.string.txt_AreYouSureExit));
-//                myAlertDialog.setCancelable(false);
-//                myAlertDialog.setPositiveButton(getString(R.string.txt_Yes),
-//                        new DialogInterface.OnClickListener() {
-//                            public void onClick(DialogInterface dialog, int id) {
-//                                // Toast.makeText(this, "GoodBye", Toast.LENGTH_SHORT).show();
-//                                // Stop the Modem and Listening Service
-//                                if (ProcessorON) {
-//                                    stopService(new Intent(AndFlmsg.this,
-//                                            Processor.class));
-//                                    ProcessorON = false;
-//                                }
-//                                // Stop the GPS if running
-//                                //if (locationManager != null) {
-//                                //    locationManager.removeUpdates(locationListener);
-//                                //}
-//                                // Close that activity and return to previous screen
-//                                finish();
-//                                // Kill the process
-//                                android.os.Process.killProcess(android.os.Process.myPid());
-//                            }
-//                        });
-//                myAlertDialog.setNegativeButton(getString(R.string.txt_No), new DialogInterface.OnClickListener() {
-//                    public void onClick(DialogInterface dialog, int id) {
-//                        dialog.cancel();
-//                    }
-//                });
-//                myAlertDialog.show();
-//                break;
-//            case R.id.About:
-//                displayAbout();
-//                break;
-//        }
+        if(item.getItemId() == R.id.prefs) {
+            Intent OptionsActivity = new Intent(AndFlmsg.this,
+                    myPreferences.class);
+            startActivity(OptionsActivity);
+        }
+        else if(item.getItemId() == R.id.savePreferences) {
+            config.saveSharedPreferencesToFile("SettingsBackup.bin");
+        } else if(item.getItemId() == R.id.restorePreferences) {
+            config.loadSharedPreferencesFromFile("SettingsBackup.bin");
+        } else if(item.getItemId() == R.id.restorePreferences) {
+        } else if(item.getItemId() == R.id.defaultPreferences) {
+            config.restoreSettingsToDefault();
+        } else if(item.getItemId() == R.id.BTon) {
+            // mBluetoothHeadset.startVoiceRecognition();
+            if (mBluetoothAdapter != null) {
+                // Code that works (Manual connect to BT device)
+                if (android.os.Build.VERSION.SDK_INT >= 8) {
+                    mAudioManager.startBluetoothSco();
+                }
+                mAudioManager.setMode(AudioManager.MODE_IN_CALL);
+                mAudioManager.setBluetoothScoOn(true);
+                toBluetooth = true;
+            }
+        } else if(item.getItemId() == R.id.BToff) {
+            toBluetooth = false;
+            mAudioManager.setMode(AudioManager.MODE_NORMAL);
+            mAudioManager.setBluetoothScoOn(false);
+            if (android.os.Build.VERSION.SDK_INT >= 8) {
+                mAudioManager.stopBluetoothSco();
+            }
+        } else if(item.getItemId() == R.id.reloadforms) {
+            myAlertDialog.setMessage(getString(R.string.txt_AreYouSureOverwriteForms));
+            myAlertDialog.setCancelable(false);
+            myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface dialog, int id) {
+                    // First clear the flag
+                    SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
+                    editor.putBoolean("HAVERUNONCEBEFORE", false);
+                    // Commit the edits!
+                    editor.commit();
+                    Processor.handlefolderstructure();
+                }
+            });
+            myAlertDialog.setNegativeButton(getString(R.string.txt_No), new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface dialog, int id) {
+                    dialog.cancel();
+                }
+            });
+            myAlertDialog.show();
+        } else if(item.getItemId() == R.id.exit) {
+            myAlertDialog.setMessage(getString(R.string.txt_AreYouSureExit));
+            myAlertDialog.setCancelable(false);
+            myAlertDialog.setPositiveButton(getString(R.string.txt_Yes),
+                    new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface dialog, int id) {
+                            // Toast.makeText(this, "GoodBye", Toast.LENGTH_SHORT).show();
+                            // Stop the Modem and Listening Service
+                            if (ProcessorON) {
+                                stopService(new Intent(AndFlmsg.this,
+                                        Processor.class));
+                                ProcessorON = false;
+                            }
+                            // Stop the GPS if running
+                            //if (locationManager != null) {
+                            //    locationManager.removeUpdates(locationListener);
+                            //}
+                            // Close that activity and return to previous screen
+                            finish();
+                            // Kill the process
+                            android.os.Process.killProcess(android.os.Process.myPid());
+                        }
+                    });
+            myAlertDialog.setNegativeButton(getString(R.string.txt_No), new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface dialog, int id) {
+                    dialog.cancel();
+                }
+            });
+            myAlertDialog.show();
+        } else if(item.getItemId() == R.id.exit) {
+
+        } else if(item.getItemId() == R.id.About) {
+            displayAbout();
+        }
         return true;
     }
 
@@ -4662,20 +4656,13 @@ public class AndFlmsg extends AppCompatActivity {
         boolean checked = ((RadioButton) view).isChecked();
 
         // Check which radio button was clicked
-//        switch (view.getId()) {
-//            case R.id.forPrinting:
-//                if (checked)
-//                    sharingAction = FORPRINTING;
-//                break;
-//            case R.id.forSendingAsAttachment:
-//                if (checked)
-//                    sharingAction = FORSENDINGASATTACHMENT;
-//                break;
-//            case R.id.forSendingAsText:
-//                if (checked)
-//                    sharingAction = FORSENDINGASTEXT;
-//                break;
-//        }
+            if(view.getId() == R.id.forPrinting) {
+                if (checked) sharingAction = FORPRINTING;
+            } else if(view.getId() == R.id.forSendingAsAttachment) {
+                if (checked) sharingAction = FORSENDINGASATTACHMENT;
+            } else if(view.getId() ==R.id.forSendingAsText) {
+                if (checked) sharingAction = FORSENDINGASTEXT;
+            }
     }
 
 
