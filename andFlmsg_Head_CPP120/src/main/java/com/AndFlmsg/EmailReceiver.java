@@ -1,0 +1,71 @@
+package com.AndFlmsg;
+
+// EmailReceiver.java
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.Toast;
+
+import java.util.Properties;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+import javax.mail.Folder;
+import javax.mail.Message;
+import javax.mail.MessagingException;
+import javax.mail.NoSuchProviderException;
+import javax.mail.Session;
+import javax.mail.Store;
+import javax.mail.internet.MimeMessage;
+
+public class EmailReceiver {
+
+    public static void receiveEmails(String username, String password) {
+        new Thread(() -> {
+            Properties props = new Properties();
+            props.setProperty("mail.store.protocol", "imaps");
+            Session session = Session.getDefaultInstance(props, null);
+
+            try {
+                Store store = session.getStore("imaps");
+                store.connect("imap.gmail.com", username, password);
+
+                Folder inbox = store.getFolder("INBOX");
+                inbox.open(Folder.READ_ONLY);
+
+                Message[] messages = inbox.getMessages();
+
+                // Выводим заголовки последних 5 писем
+                int count = Math.min(messages.length, 5);
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < count; i++) {
+                    Message msg = messages[i];
+                    sb.append("From: ").append(msg.getFrom()[0]).append("\n");
+                    sb.append("Subject: ").append(msg.getSubject()).append("\n");
+                    sb.append("Sent: ").append(msg.getSentDate()).append("\n");
+                    sb.append("---\n");
+                }
+
+                inbox.close(false);
+                store.close();
+
+                final String result = sb.toString();
+                new Handler(Looper.getMainLooper()).post(() ->
+                        Toast.makeText(AndFlmsg.myContext, result, Toast.LENGTH_LONG).show()
+                );
+
+            } catch (NoSuchProviderException e) {
+                Logger.getLogger(EmailReceiver.class.getName()).log(Level.SEVERE, null, e);
+                showError("Provider error");
+            } catch (MessagingException e) {
+                Logger.getLogger(EmailReceiver.class.getName()).log(Level.SEVERE, null, e);
+                showError("Ошибка подключения: " + e.getMessage());
+            }
+        }).start();
+    }
+
+    private static void showError(String message) {
+        new Handler(Looper.getMainLooper()).post(() ->
+                Toast.makeText(AndFlmsg.myContext, "Ошибка: " + message, Toast.LENGTH_LONG).show()
+        );
+    }
+}

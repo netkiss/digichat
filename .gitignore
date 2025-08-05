@@ -1,0 +1,5 @@
+/build/*
+/.gradle/*
+/.idea/*
+/aFileDialogoriginal/build/*
+/andFlmsg_Head_CPP120/build/*

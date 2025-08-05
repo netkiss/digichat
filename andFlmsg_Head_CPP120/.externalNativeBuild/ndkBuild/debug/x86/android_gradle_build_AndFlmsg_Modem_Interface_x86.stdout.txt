@@ -1,0 +1,1 @@
+make: `/home/karatel/src/andflmsg/andFlmsg_Head_CPP120/build/intermediates/ndkBuild/debug/obj/local/x86/libAndFlmsg_Modem_Interface.so' is up to date.

@@ -1,0 +1,1 @@
+make: `/home/karatel/src/andflmsg/andFlmsg_Head_CPP120/build/intermediates/ndkBuild/debug/obj/local/x86/libAndFlmsg_Flmsg_Interface.so' is up to date.

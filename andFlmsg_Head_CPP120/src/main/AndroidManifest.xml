@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+    xmlns:tools="http://schemas.android.com/tools"
+    android:versionCode="1"
+    android:versionName="1.6.0.1" xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"></uses-permission>
+    <uses-permission android:name="android.permission.BLUETOOTH"></uses-permission>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"></uses-permission>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"></uses-permission>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"></uses-permission>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"></uses-permission>
+    <uses-permission android:name="android.permission.BROADCAST_STICKY"></uses-permission>
+    <uses-permission android:name="android.permission.INTERNET"></uses-permission>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"></uses-permission>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"></uses-permission>
+    <uses-permission android:name="android.permission.SEND_SMS"></uses-permission>
+    <uses-permission android:name="android.permission.READ_SMS"></uses-permission>
+    <uses-feature android:name="android.hardware.telephony"></uses-feature>
+    <application
+        tools:replace="android:icon,android:label"
+        android:icon="@drawable/icon"
+        android:label="@string/txt_app_name">
+        <activity
+            android:name="com.AndFlmsg.AndFlmsg"
+            android:configChanges="keyboardHidden|orientation|screenLayout|screenSize"
+            android:label="@string/txt_app_name"
+            android:theme="@style/Theme.AppCompat"
+            android:windowSoftInputMode="stateHidden"
+            android:launchMode="singleTop" >
+            <!--  android:launchMode="singleInstance" -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/device_filter" />
+        </activity>
+
+        <activity
+            android:name="com.AndFlmsg.myPreferences"  >
+        </activity>
+
+        <service
+            android:name="com.AndFlmsg.Processor" >
+        </service>
+
+        <activity
+            android:name="ar.com.daidalos.afiledialog.FileChooserActivity" >
+        </activity>
+
+        <activity
+            android:name="com.AndFlmsg.imagePicker" >
+        </activity>
+
+        <provider
+            android:name="com.AndFlmsg.myFileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths"/>
+        </provider>
+
+    </application>
+
+</manifest>
