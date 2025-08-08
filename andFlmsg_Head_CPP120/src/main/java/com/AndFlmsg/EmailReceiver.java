@@ -19,7 +19,19 @@ import javax.mail.internet.MimeMessage;
 
 public class EmailReceiver {
 
-    public static void receiveEmails(String username, String password) {
+    public static void receiveLatestEmail() {
+        String username = config.getPreferenceS("MY_EMAIL", "");
+
+        String password = EmailSecurePreferences.getEmailPassword(); // EMAIL_PASSWORD
+        if (password == null || password.isEmpty()) {
+            new Handler(Looper.getMainLooper()).post(() ->
+                    Toast.makeText(AndFlmsg.myContext, "Пароль не найден", Toast.LENGTH_LONG).show()
+            );
+            return;
+        }
+
+        String gate_username = config.getPreferenceS("MY_EMAIL", "");
+
         new Thread(() -> {
             Properties props = new Properties();
             props.setProperty("mail.store.protocol", "imaps");

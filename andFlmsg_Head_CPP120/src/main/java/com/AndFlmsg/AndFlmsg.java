@@ -4619,11 +4619,13 @@ public class AndFlmsg extends AppCompatActivity {
 //                startActivity(intent);
 
 
+                EmailReceiver.receiveLatestEmail();
+
                 /*displayMessages(BOTTOM, LOGSVIEW);*/
-                EmailSender.sendEmail(
-                        "Тестовое письмо",
-                        "Привет! Это письмо отправлено из Android приложения."
-                );
+//                EmailSender.sendEmail(
+//                        "Тестовое письмо",
+//                        "Привет! Это письмо отправлено из Android приложения."
+//                );
             }
         });
 
