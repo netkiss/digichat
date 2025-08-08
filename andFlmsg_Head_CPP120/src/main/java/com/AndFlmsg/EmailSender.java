@@ -18,8 +18,16 @@ import javax.mail.internet.MimeMessage;
 
 public class EmailSender {
 
-    public static void sendEmail(String username, String password, String recipient, String subject, String message) {
+    public static void sendEmail(String username, String recipient, String subject, String message) {
         new Thread(() -> {
+            String password = EmailSecurePreferences.getPassword();
+            if (password == null || password.isEmpty()) {
+                new Handler(Looper.getMainLooper()).post(() ->
+                        Toast.makeText(AndFlmsg.myContext, "Пароль не найден", Toast.LENGTH_LONG).show()
+                );
+                return;
+            }
+
             Properties props = new Properties();
             props.put("mail.smtp.host", "smtp.gmail.com");
             props.put("mail.smtp.port", "587");
@@ -42,7 +50,6 @@ public class EmailSender {
 
                 Transport.send(mimeMessage);
 
-                // Возврат в UI поток для отображения Toast
                 new Handler(Looper.getMainLooper()).post(() ->
                         Toast.makeText(AndFlmsg.myContext, "Письмо отправлено", Toast.LENGTH_SHORT).show()
                 );

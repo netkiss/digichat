@@ -937,16 +937,18 @@ public class AndFlmsg extends AppCompatActivity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        EmailSecurePreferences.init(getApplicationContext());
+
         //Avoid app restart if already running and pressing on the app icon again
-//        if (!isTaskRoot()) {
-//            final Intent intent = getIntent();
-//            final String intentAction = intent.getAction();
-//            if (intent.hasCategory(Intent.CATEGORY_LAUNCHER) && intentAction != null && intentAction.equals(Intent.ACTION_MAIN)) {
-//                //Log.w(LOG_TAG, "Main Activity is not the root.  Finishing Main Activity instead of launching.");
-//                finish();
-//                return;
-//            }
-//        }
+        if (!isTaskRoot()) {
+            final Intent intent = getIntent();
+            final String intentAction = intent.getAction();
+            if (intent.hasCategory(Intent.CATEGORY_LAUNCHER) && intentAction != null && intentAction.equals(Intent.ACTION_MAIN)) {
+                //Log.w(LOG_TAG, "Main Activity is not the root.  Finishing Main Activity instead of launching.");
+                finish();
+                return;
+            }
+        }
 
 
         //Debug only: Menu hack to force showing the overflow button (aka menu button) on the
@@ -4620,7 +4622,6 @@ public class AndFlmsg extends AppCompatActivity {
                 /*displayMessages(BOTTOM, LOGSVIEW);*/
                 EmailSender.sendEmail(
                         "your.email@gmail.com",
-                        "your-app-password",
                         "recipient@example.com",
                         "Тестовое письмо",
                         "Привет! Это письмо отправлено из Android приложения."
