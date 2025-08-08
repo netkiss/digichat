@@ -63,7 +63,8 @@
     <string name="pref_DateFormat">日期格式</string>
     <string name="pref_DateTimeFormat">日期/时间格式</string>
     <string name="pref_DetectThorPreamble">检测THOR前同步码</string>
-    <string name="pref_EmailAddress">电子邮件地址</string>
+    <string name="pref_MyEmailAddress">电子邮件地址</string>
+    <string name="pref_GateEmailAddress">网关电子邮件地址</string>
     <string name="pref_EncoderForCompression">压缩编码器</string>
     <string name="pref_EndOfXmtID">邮件结束时发送RSID</string>
     <string name="pref_ExtractTimesOut">提取超时</string>

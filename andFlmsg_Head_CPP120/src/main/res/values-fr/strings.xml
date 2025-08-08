@@ -64,7 +64,8 @@
     <string name="pref_DateFormat">Format de Date</string>
     <string name="pref_DateTimeFormat">FORMAT DATE / HEURE</string>
     <string name="pref_DetectThorPreamble">Détecter le Préambule de THOR</string>
-    <string name="pref_EmailAddress">Adresse Courrier Electronique</string>
+    <string name="pref_MyEmailAddress">Adresse Courrier Electronique</string>
+    <string name="pref_GateEmailAddress">Adresse e-mail de la passerelle</string>
     <string name="pref_EncoderForCompression">Encodeur de Compression</string>
     <string name="pref_EndOfXmtID">Envoi RSID après Transmission</string>
     <string name="pref_ExtractTimesOut">Délai Max. Entre Charatères</string>

@@ -18,9 +18,12 @@ import javax.mail.internet.MimeMessage;
 
 public class EmailSender {
 
-    public static void sendEmail(String username, String recipient, String subject, String message) {
+    public static void sendEmail(String subject, String message) {
+        String username = config.getPreferenceS("MY_EMAIL", "");
+        String recipient = config.getPreferenceS("GATE_EMAIL", "");
+
         new Thread(() -> {
-            String password = EmailSecurePreferences.getPassword();
+            String password = EmailSecurePreferences.getEmailPassword(); // EMAIL_PASSWORD
             if (password == null || password.isEmpty()) {
                 new Handler(Looper.getMainLooper()).post(() ->
                         Toast.makeText(AndFlmsg.myContext, "Пароль не найден", Toast.LENGTH_LONG).show()

@@ -4621,8 +4621,6 @@ public class AndFlmsg extends AppCompatActivity {
 
                 /*displayMessages(BOTTOM, LOGSVIEW);*/
                 EmailSender.sendEmail(
-                        "your.email@gmail.com",
-                        "recipient@example.com",
                         "Тестовое письмо",
                         "Привет! Это письмо отправлено из Android приложения."
                 );
