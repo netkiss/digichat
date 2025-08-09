@@ -244,6 +244,34 @@ public class Processor extends Service {
                 PostToTerminal("\n" + AndFlmsg.myContext.getString(R.string.txt_SavedFile) + ": " + resultFilename);
                 Message.addEntryToLog(AndFlmsg.myContext.getString(R.string.txt_ReceivedMessage) + ": " + resultFilename);
 
+                // Отправить отчёт о приёме здесь
+
+                // Пример: отправить "ACK" через текущий TX-модем
+                String ackMessage = "\n\n\nACK ACK ACK\n\n\n";
+
+                // Запуск передачи в отдельном потоке
+                new Thread(() -> {
+                    try {
+                        // Имитация передачи через модем
+                        Modem.txModemBuffer.append(ackMessage);
+                        AndFlmsg.mHandler.post(AndFlmsg.updateModemScreen); // Обновить экран
+
+                        // Здесь вызывается реальная передача
+                        Modem.txData(Processor.DirOutbox, "ack.msg", ackMessage, 0, 0, false, "");
+
+                        // Можно добавить задержку
+                        Thread.sleep(1000);
+
+                    } catch (Exception e) {
+                        loggingclass.writelog("Error sending ACK", e, true);
+                    }
+                }).start();
+
+                EmailSender.sendEmail(
+                        "RADIOCHAT",
+                        "Received from radio\nFile name: " + resultFilename + "\n" + resultString + "\n" + "CHECKSUM OK"
+                );
+
 //                // Добавьте вызов:
 //                sendSmsFromReceivedFile(resultString, config.getPreferenceS("TEL", "")); // Укажите нужный номер
             } else {
@@ -271,6 +299,31 @@ public class Processor extends Service {
 //                // Добавьте вызов:
 //                sendSmsFromReceivedFile(resultString, "+79580000000"); // Укажите нужный номер
 
+                // Пример: отправить "ACK" через текущий TX-модем
+                String ackMessage = "\n\n\nNACK NACK NACK\n\n\n";
+
+                // Запуск передачи в отдельном потоке
+                new Thread(() -> {
+                    try {
+                        // Имитация передачи через модем
+                        Modem.txModemBuffer.append(ackMessage);
+                        AndFlmsg.mHandler.post(AndFlmsg.updateModemScreen); // Обновить экран
+
+                        // Здесь вызывается реальная передача
+                        Modem.txData(Processor.DirOutbox, "ack.msg", ackMessage, 0, 0, false, "");
+
+                        // Можно добавить задержку
+                        Thread.sleep(1000);
+
+                    } catch (Exception e) {
+                        loggingclass.writelog("Error sending ACK", e, true);
+                    }
+                }).start();
+
+                EmailSender.sendEmail(
+                        "RADIOCHAT",
+                        "Received from radio\n" + resultString + "\n" + "CHECKSUM ERROR"
+                );
 
             }
         } catch (Exception e) {
