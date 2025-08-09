@@ -712,11 +712,11 @@ void xfr_via_socket(string basename, string inptext)
 
 // socket interface
 	string autosend;
-	autosend.assign("\n").append(wrap_beg);
+	autosend.assign("\n\n").append(wrap_beg);
 	autosend.append(iscrlf ? wrap_crlf : wrap_lf);
 	autosend.append(payload);
 	autosend.append(wrap_chksum).append(check).append("]");
-	autosend.append(wrap_end).append("\n");
+	autosend.append(wrap_end).append("\n\n");
 
 /*Android FIX for TX (other method to send)
 	try {
