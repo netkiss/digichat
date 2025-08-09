@@ -3,6 +3,7 @@ package com.AndFlmsg;
 // EmailReceiver.java
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.widget.Toast;
 
 import java.util.Properties;
@@ -16,6 +17,8 @@ import javax.mail.NoSuchProviderException;
 import javax.mail.Session;
 import javax.mail.Store;
 import javax.mail.internet.MimeMessage;
+import javax.mail.search.SearchTerm;
+import javax.mail.search.FromStringTerm;
 
 public class EmailReceiver {
 
@@ -30,7 +33,7 @@ public class EmailReceiver {
             return;
         }
 
-        String gate_username = config.getPreferenceS("MY_EMAIL", "");
+        String gate_username = config.getPreferenceS("GATE_EMAIL", "");
 
         new Thread(() -> {
             Properties props = new Properties();
@@ -44,7 +47,14 @@ public class EmailReceiver {
                 Folder inbox = store.getFolder("INBOX");
                 inbox.open(Folder.READ_ONLY);
 
-                Message[] messages = inbox.getMessages();
+                // Создаём условие поиска по отправителю
+                SearchTerm fromTerm = new FromStringTerm(gate_username);
+
+                // Ищем сообщения, соответствующие условию
+                Message[] messages = inbox.search(fromTerm);
+
+                Log.i("DIGIEMAIL", "Gate: " + gate_username);
+                Log.i("DIGIEMAIL", "Len: " + messages.length);
 
                 // Выводим заголовки последних 5 писем
                 int count = Math.min(messages.length, 5);
@@ -61,8 +71,10 @@ public class EmailReceiver {
                 store.close();
 
                 final String result = sb.toString();
-                new Handler(Looper.getMainLooper()).post(() ->
-                        Toast.makeText(AndFlmsg.myContext, result, Toast.LENGTH_LONG).show()
+                new Handler(Looper.getMainLooper()).post(() -> {
+                        Toast.makeText(AndFlmsg.myContext, result, Toast.LENGTH_LONG).show();
+                        Log.i("DIGIEMAIL", result);
+                    }
                 );
 
             } catch (NoSuchProviderException e) {
