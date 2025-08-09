@@ -1,7 +1,7 @@
 package com.AndFlmsg;
 
 // EmailReceiver.java
-import static com.AndFlmsg.Processor.SendByRadioRaw;
+import static com.AndFlmsg.Processor.SendByRadio;
 
 import android.os.Handler;
 import android.os.Looper;
@@ -57,7 +57,7 @@ public class EmailReceiver {
         return stringBuilder.toString();
     }
 
-    public static void receiveLatestEmail() {
+    public static void sendByRadioLatestEmail() {
         String username = config.getPreferenceS("MY_EMAIL", "");
 
         String password = EmailSecurePreferences.getEmailPassword(); // EMAIL_PASSWORD
@@ -146,7 +146,7 @@ public class EmailReceiver {
 //                    }
 //                );
 
-                SendByRadioRaw(result, false);
+                SendByRadio(result, false);
 
             } catch (NoSuchProviderException e) {
                 Logger.getLogger(EmailReceiver.class.getName()).log(Level.SEVERE, null, e);
