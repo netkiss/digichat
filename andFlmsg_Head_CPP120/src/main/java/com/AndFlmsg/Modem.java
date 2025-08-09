@@ -947,14 +947,14 @@ public class Modem {
                     BlockString += inChar;
                     //Did we receive a new start of block before the end
                     //of the previous block? If so, restart reception
-                    if (BlockString.endsWith("[WRAP:beg]")) {
-                        BlockString = "[WRAP:beg]";
+                    if (BlockString.endsWith("[W:b]")) {
+                        BlockString = "[W:b]";
                         Processor.PostToTerminal(AndFlmsg.myContext.getString(R.string.txt_ReceivingNewMessageDiscardingOld));
-                    } else if (BlockString.endsWith("[WRAP:lf]")) {
+                    } else if (BlockString.endsWith("[W:lf]")) {
                         WrapLF = true;
-                    } else if (BlockString.endsWith("[WRAP:crlf]")) {
+                    } else if (BlockString.endsWith("[W:crlf]")) {
                         WrapLF = false;
-                    } else if (BlockString.endsWith("[WRAP:end]")) {
+                    } else if (BlockString.endsWith("[W:e]")) {
                         //We have a complete block, process it
                         //Processor.PostToTerminal("End of Message. Processing...\n");
                         Processor.processWrapBlock(BlockString);
@@ -971,7 +971,7 @@ public class Modem {
                             //Processor.PostToTerminal("Checksum <" + Processor.CrcString + ">\n");
                         }
                         //Check for file name section
-                        psc = Pattern.compile("\\[WRAP:fn (.+\\..+)\\]");
+                        psc = Pattern.compile("\\[W:fn (.+\\..+)\\]");
                         msc = psc.matcher(BlockString);
                         if (msc.find()) {
                             if (BlockString.endsWith(msc.group(0))) {
@@ -983,9 +983,9 @@ public class Modem {
                     }
                 } else {
                     BlockString += inChar;
-                    if (BlockString.endsWith("[WRAP:beg]")) {
+                    if (BlockString.endsWith("[W:b]")) {
                         FirstBracketReceived = true;
-                        BlockString = "[WRAP:beg]";
+                        BlockString = "[W:b]";
                         Processor.ReceivingForm = true;
                         Processor.PostToTerminal(AndFlmsg.myContext.getString(R.string.txt_ReceivingNewMessage));
                     }

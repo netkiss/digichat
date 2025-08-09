@@ -887,7 +887,7 @@ void cb_custom_wrap_import(string wrapfilename, string inpbuffer)
 int eval_custom_fsize()
 {
 	Ccrc16 chksum;
-	evalstr.assign("[WRAP:beg][WRAP:lf][WRAP:fn ");
+	evalstr.assign("[W:b][W:lf][W:fn ");
 	evalstr.append(base_custom_filename).append("]");
 	update_customfields();
 	update_header(FROM);
@@ -896,7 +896,7 @@ int eval_custom_fsize()
 	if (outbuf.empty()) return 0;
 	compress_maybe( outbuf );
 	evalstr.append( outbuf );
-	evalstr.append("[WRAP:chksum ").append(chksum.scrc16(evalstr)).append("][WRAP:end]");
+	evalstr.append("[W:chksum ").append(chksum.scrc16(evalstr)).append("][W:e]");
 	return evalstr.length();
 }
 
@@ -1316,7 +1316,7 @@ int eval_transfer_custom_form_fsize()
 
 	Ccrc16 chksum;
 
-	evalstr.assign("[WRAP:beg][WRAP:lf][WRAP:fn ");
+	evalstr.assign("[W:b][W:lf][W:fn ");
 	evalstr.append(fl_filename_name(def_custom_transfer_filename.c_str())).append("]");
 	evalstr.append(header("<html_form>"));
 
@@ -1328,7 +1328,7 @@ int eval_transfer_custom_form_fsize()
 	evalstr.append( outbuf );
 	string ck = chksum.scrc16(evalstr);
 
-	evalstr.append("[WRAP:chksum ").append(ck).append("][WRAP:end]");
+	evalstr.append("[W:chksum ").append(ck).append("][W:e]");
 
 	return evalstr.length();
 }

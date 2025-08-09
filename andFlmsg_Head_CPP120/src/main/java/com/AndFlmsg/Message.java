@@ -391,7 +391,7 @@ public class Message {
             //Intent emailIntent = new Intent(Intent.ACTION_SENDTO,
             //								Uri.fromParts("mailto", mailId, null));
             //Add file name information if the format is not a wrap format
-            if (!mDisplayForm.startsWith("[WRAP:beg]")) {
+            if (!mDisplayForm.startsWith("[W:b]")) {
                 share.putExtra(Intent.EXTRA_SUBJECT, "Message " + mFileName + "\n");
             }
             // you can use simple text like this
@@ -911,11 +911,11 @@ public class Message {
             headerString = Message.updateHeader(headerString, AndFlmsg.header_reason_FROM, headerForm);
             //Process message body
             if (allowCompression) dataString = Message.compressMaybe(dataString);
-            txBuffer = "[WRAP:fn " + mFileName + "]" +
-                    headerString + dataString;
+            txBuffer = /*"[W:fn " + mFileName + "]" +*/
+                    /*headerString +*/ dataString;
             chksumString = CheckSum.Crc16(txBuffer);
-            txBuffer = "[WRAP:beg][WRAP:lf]" + txBuffer +
-                    "[WRAP:chksum " + chksumString + "][WRAP:end]\n";
+            txBuffer = "[W:b][W:lf]" + txBuffer +
+                    "[W:chksum " + chksumString + "][W:e]\n";
         } catch (FileNotFoundException e) {
             AndFlmsg.middleToastText(AndFlmsg.myContext.getString(R.string.txt_FileNotFound) + ": " + mFileName);
         } catch (IOException e) {

@@ -114,11 +114,11 @@ using namespace std;
 //Socket *tcpip = (Socket *)0;
 //Address *localaddr = (Address *)0;
 
-const char *wrap_beg = "[WRAP:beg]";
-const char *wrap_end = "[WRAP:end]";
-const char *wrap_crlf = "[WRAP:crlf]";
-const char *wrap_lf = "[WRAP:lf]";
-const char *wrap_chksum = "[WRAP:chksum ";
+const char *wrap_beg = "[W:b]";
+const char *wrap_end = "[W:e]";
+const char *wrap_crlf = "[W:crlf]";
+const char *wrap_lf = "[W:lf]";
+const char *wrap_chksum = "[W:chksum ";
 
 const char *b64_start = "[b64:start]";
 const char *b64_end = "[b64:end]";
@@ -127,7 +127,7 @@ const char *b128_end = "\n[b128:end]";
 const char *b256_start = "[b256:start]\n";
 const char *b256_end = "\n[b256:end]";
 
-const char *wrap_fn = "[WRAP:fn ";
+const char *wrap_fn = "[W:fn ";
 
 const char *dashes = "\n====================\n";
 
@@ -584,36 +584,24 @@ bool unwrapfile(string inputBuffer)
 		return false;
 	}
 
+	// === НАЧАЛО: Всегда генерируем имя файла по дате ===
+	// Генерируем имя файла по ЛОКАЛЬНОМУ времени (с учётом часового пояса)
+	time_t now = time(0);
+	tm* localtm = localtime(&now);  // ← Теперь локальное время
+
+	char dateStr[32];
+	strftime(dateStr, sizeof(dateStr), "%Y%m%d-%H%M%S", localtm);
+	wrap_outshortname = string(dateStr) + ".msg"; // например: 20250405-153045.msg
+
+	// Удаляем [W:fn ...] из начала, если он есть
 	if (wtext.find(wrap_fn) == 0) {
 		size_t p = wtext.find(']');
-		wrap_outshortname = wtext.substr(0, p);
-		wrap_outshortname.erase(0, strlen(wrap_fn));
-		wtext.erase(0,p+1);
-// check for protocol abuse
-		bool t1 = (wrap_outshortname.find('/') != string::npos);
-		bool t2 = (wrap_outshortname.find('\\') != string::npos);
-		bool t3 = (wrap_outshortname == ".");
-		bool t4 = (wrap_outshortname == "..");
-		bool t5 = (wrap_outshortname.find(":") != string::npos);
-		bool t6 = wrap_outshortname.empty();
-		if (t1 || t2 || t3 || t4 || t5 || t6) {
-			errtext = "Filename corrupt, possible protocol abuse\n";
-			if (t1) errtext.append("Filename contains '/' character\n");
-			if (t2) errtext.append("Filename contains '\\' character\n");
-			if (t3) errtext.append("Filename contains leading '.' character\n");
-			if (t4) errtext.append("Filename contains leading '..' string\n");
-			if (t5) errtext.append("Filename contains MS directory specifier\n");
-			if (t6) errtext.append("Filename is empty\n");
-			//Android temp LOG_INFO("%s", errtext.c_str());
-			return false;
+		if (p != string::npos) {
+			wtext.erase(0, p + 1); // Удаляем весь тег
 		}
-		wrap_outfilename = wrap_foldername;
-		wrap_outfilename.append(wrap_outshortname);
-	} else {
-		p1 = wrap_outfilename.find(WRAP_EXT);
-		if (p1 != string::npos)
-			wrap_outfilename.erase(p1);
 	}
+	// Если нет — просто используем wtext как есть
+	// === КОНЕЦ: генерация имени по дате ===
 
 	if (iscrlf)
 		convert2crlf(wtext);
@@ -724,11 +712,11 @@ void xfr_via_socket(string basename, string inptext)
 
 // socket interface
 	string autosend;
-	autosend.assign("\n\n\n... start\n").append(wrap_beg);
+	autosend.assign("\n").append(wrap_beg);
 	autosend.append(iscrlf ? wrap_crlf : wrap_lf);
 	autosend.append(payload);
 	autosend.append(wrap_chksum).append(check).append("]");
-	autosend.append(wrap_end).append("\n... end\n\n\n");
+	autosend.append(wrap_end).append("\n");
 
 /*Android FIX for TX (other method to send)
 	try {

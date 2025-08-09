@@ -3986,11 +3986,11 @@ public class AndFlmsg extends AppCompatActivity {
                                                     if (config.getPreferenceB("PREPENDID", false)) {
                                                         preamble = "\n\n" +  "...de " +  config.getPreferenceS("CALL", "NoCall") + "\n... start\n";
                                                     } else {
-                                                        preamble = "\n\n\n... start\n";
+                                                        preamble = "\n";
                                                     }
                                                     //MFSK picture Tx addition
                                                     Modem.txData(Processor.DirOutbox, mFileName, preamble
-                                                                    + bufferToTx + "... end\n\n\n", (digitalImages ? 0 : Message.attachedPictureCount),
+                                                                    + bufferToTx + "\n", (digitalImages ? 0 : Message.attachedPictureCount),
                                                             Message.attachedPictureTxSPP, Message.attachedPictureColour, Modem.modemCapListString[Processor.imageTxModemIndex]);
                                                 } else {
                                                     topToastText(getString(R.string.txt_PleaseWaitTxing));
@@ -4701,11 +4701,11 @@ public class AndFlmsg extends AppCompatActivity {
                         if (config.getPreferenceB("PREPENDID", false)) {
                             preamble = "\n\n" +  "...de " +  config.getPreferenceS("CALL", "NoCall") + "\n... start\n";
                         } else {
-                            preamble = "\n\n\n... start\n";
+                            preamble = "\n";
                         }
                         //Attached Images addition
                         Modem.txData(Processor.DirOutbox, msgToSend[i], preamble
-                                        + bufferToTx + "... end\n\n\n", (digitalImages ? 0 : Message.attachedPictureCount),
+                                        + bufferToTx + "\n", (digitalImages ? 0 : Message.attachedPictureCount),
                                 Message.attachedPictureTxSPP, Message.attachedPictureColour, imgModeForAllMsg);
                         // Wait until the end of Transmission to queue the next file
                         try {
