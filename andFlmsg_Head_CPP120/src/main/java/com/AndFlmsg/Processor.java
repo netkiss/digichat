@@ -202,19 +202,27 @@ public class Processor extends Service {
         }
     }
 
-    public static void SendByRadioRaw(String message) {
+    public static void SendByRadioRaw(String message, boolean raw) {
         // Запуск передачи в отдельном потоке
         new Thread(() -> {
             try {
                 // Можно добавить задержку
                 Thread.sleep(1000);
 
+                String bufferToTx;
+                if(raw) {
+                    bufferToTx = message;
+                } else {
+                    bufferToTx = "[W:b][W:lf]" + message +
+                            "[W:chksum " + CheckSum.Crc16(message) + "][W:e]\n";
+                }
+
                 // Имитация передачи через модем
-                Modem.txModemBuffer.append(message);
+                Modem.txModemBuffer.append(bufferToTx);
                 AndFlmsg.mHandler.post(AndFlmsg.updateModemScreen); // Обновить экран
 
                 // Здесь вызывается реальная передача
-                Modem.txData(Processor.DirOutbox, "custom.msg", message, 0, 0, false, "");
+                Modem.txData(Processor.DirOutbox, "custom.msg", bufferToTx, 0, 0, false, "");
             } catch (Exception e) {
                 loggingclass.writelog("Error sending ACK", e, true);
             }
@@ -275,7 +283,7 @@ public class Processor extends Service {
                     EmailReceiver.receiveLatestEmail();
 
                 } else {
-                    SendByRadioRaw(ackMessage);
+                    SendByRadioRaw(ackMessage , true);
 
                     EmailSender.sendEmail(
                             "RADIOCHAT",
@@ -312,7 +320,7 @@ public class Processor extends Service {
 
                 // Пример: отправить "ACK" через текущий TX-модем
                 String nackMessage = "\n\n\nNACK NACK NACK\n\n\n";
-                SendByRadioRaw(nackMessage);
+                SendByRadioRaw(nackMessage, true);
 
                 EmailSender.sendEmail(
                         "RADIOCHAT",

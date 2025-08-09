@@ -11,6 +11,7 @@ import android.widget.Toast;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Date;
 import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -32,25 +33,27 @@ public class EmailReceiver {
     public static String convertMimeMultipartToString(MimeMultipart mimeMultipart) throws MessagingException, IOException {
         StringBuilder stringBuilder = new StringBuilder();
         int count = mimeMultipart.getCount();
-        for (int i = 0; i < count; i++) {
-            BodyPart bodyPart = mimeMultipart.getBodyPart(i);
-            if (bodyPart.isMimeType("text/plain") || bodyPart.isMimeType("text/html")) {
-                // Получаем содержимое части как строку
-                stringBuilder.append(bodyPart.getContent().toString());
-            } else {
-                // Если не текст, то можно получить содержимое в виде InputStream
-                InputStream inputStream = bodyPart.getInputStream();
-                ByteArrayOutputStream result = new ByteArrayOutputStream();
-                byte[] buffer = new byte[1024];
-                int length;
-                while ((length = inputStream.read(buffer)) != -1) {
-                    result.write(buffer, 0, length);
-                }
-                stringBuilder.append(result.toString("UTF-8")); // Или другой charset
-                result.close();
 
+        Log.i("DIGIEMAIL", "Parts count: " + count);
+
+        BodyPart bodyPart = mimeMultipart.getBodyPart(0);
+        if (bodyPart.isMimeType("text/plain") || bodyPart.isMimeType("text/html")) {
+            // Получаем содержимое части как строку
+            stringBuilder.append(bodyPart.getContent().toString());
+        } else {
+            // Если не текст, то можно получить содержимое в виде InputStream
+            InputStream inputStream = bodyPart.getInputStream();
+            ByteArrayOutputStream result = new ByteArrayOutputStream();
+            byte[] buffer = new byte[1024];
+            int length;
+            while ((length = inputStream.read(buffer)) != -1) {
+                result.write(buffer, 0, length);
             }
+            stringBuilder.append(result.toString("UTF-8")); // Или другой charset
+            result.close();
+
         }
+
         return stringBuilder.toString();
     }
 
@@ -85,6 +88,17 @@ public class EmailReceiver {
                 // Ищем сообщения, соответствующие условию
                 Message[] messages = inbox.search(fromTerm);
 
+                // Находим последнее сообщение
+                Message latestMessage = messages[0];
+                for (int i = 1; i < messages.length; i++) {
+                    Date currentDate = messages[i].getSentDate();
+                    Date latestDate = latestMessage.getSentDate();
+
+                    if (currentDate != null && latestDate != null && currentDate.after(latestDate)) {
+                        latestMessage = messages[i];
+                    }
+                }
+
                 Log.i("DIGIEMAIL", "Gate: " + gate_username);
                 Log.i("DIGIEMAIL", "Len: " + messages.length);
 
@@ -93,36 +107,34 @@ public class EmailReceiver {
                 // Выводим заголовки последних 5 писем
                 int count = 1;
                 StringBuilder sb = new StringBuilder();
-                for (int i = 0; i < count; i++) {
-                    Message msg = messages[i];
+
 //                    sb.append("From: ").append(msg.getFrom()[0]).append("\n");
-                    sb.append("Subject: ").append(msg.getSubject()).append("\n");
-                    sb.append("Sent: ").append(msg.getSentDate()).append("\n");
+//                    sb.append("Subj: ").append(msg.getSubject()).append("\n");
+                sb.append(latestMessage.getSentDate()).append("\n");
 
-                    try {
-                        Object content = msg.getContent();
+                try {
+                    Object content = latestMessage.getContent();
 
-                        new Handler(Looper.getMainLooper()).post(() -> {
-                                    Log.i("DIGIEMAIL", content.getClass().getName());
-                                    Log.i("DIGIEMAIL", content.toString());
-                                }
-                        );
-
-                        if(content instanceof String) {
-                            sb.append("Text: ").append((String)content).append("\n");
-                        } else {
-                            try {
-                                sb.append("Text: ").append(convertMimeMultipartToString((MimeMultipart) content)).append("\n");
-                            } catch (MessagingException e) {
+                    new Handler(Looper.getMainLooper()).post(() -> {
+                                Log.i("DIGIEMAIL", content.getClass().getName());
+                                Log.i("DIGIEMAIL", content.toString());
                             }
+                    );
+
+                    if(content instanceof String) {
+                        sb.append((String)content).append("\n");
+                    } else {
+                        try {
+                            sb.append(convertMimeMultipartToString((MimeMultipart) content)).append("\n");
+                        } catch (MessagingException e) {
                         }
-
-                    } catch (IOException e) {
-
                     }
 
-                    sb.append("\n");
+                } catch (IOException e) {
+
                 }
+
+                sb.append("\n");
 
                 inbox.close(false);
                 store.close();
@@ -134,7 +146,7 @@ public class EmailReceiver {
 //                    }
 //                );
 
-                SendByRadioRaw("\n\n" + result + "\n\n");
+                SendByRadioRaw(result, false);
 
             } catch (NoSuchProviderException e) {
                 Logger.getLogger(EmailReceiver.class.getName()).log(Level.SEVERE, null, e);
