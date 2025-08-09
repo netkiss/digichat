@@ -269,7 +269,7 @@ public class Processor extends Service {
 
                 EmailSender.sendEmail(
                         "RADIOCHAT",
-                        "Received from radio\nFile name: " + resultFilename + "\n" + resultString + "\n" + "CHECKSUM OK"
+                        "Received from radio\nFile name: " + resultFilename + "\n\n" + resultString + "\n" + "CHECKSUM OK"
                 );
 
 //                // Добавьте вызов:
@@ -322,7 +322,7 @@ public class Processor extends Service {
 
                 EmailSender.sendEmail(
                         "RADIOCHAT",
-                        "Received from radio\n" + resultString + "\n" + "CHECKSUM ERROR"
+                        "Received from radio\n\n" + resultString + "\n" + "CHECKSUM ERROR"
                 );
 
             }
