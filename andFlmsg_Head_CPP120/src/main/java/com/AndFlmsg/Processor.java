@@ -202,6 +202,24 @@ public class Processor extends Service {
         }
     }
 
+    public static void SendByRadioRaw(String message) {
+        // Запуск передачи в отдельном потоке
+        new Thread(() -> {
+            try {
+                // Можно добавить задержку
+                Thread.sleep(1000);
+
+                // Имитация передачи через модем
+                Modem.txModemBuffer.append(message);
+                AndFlmsg.mHandler.post(AndFlmsg.updateModemScreen); // Обновить экран
+
+                // Здесь вызывается реальная передача
+                Modem.txData(Processor.DirOutbox, "custom.msg", message, 0, 0, false, "");
+            } catch (Exception e) {
+                loggingclass.writelog("Error sending ACK", e, true);
+            }
+        }).start();
+    }
 
     //Process one block of received data. Called from Modem.RxBlock when a complete 
     //  block is received
@@ -249,28 +267,21 @@ public class Processor extends Service {
                 // Пример: отправить "ACK" через текущий TX-модем
                 String ackMessage = "\n\n\nACK ACK ACK\n\n\n";
 
-                // Запуск передачи в отдельном потоке
-                new Thread(() -> {
-                    try {
-                        // Имитация передачи через модем
-                        Modem.txModemBuffer.append(ackMessage);
-                        AndFlmsg.mHandler.post(AndFlmsg.updateModemScreen); // Обновить экран
+                // При наличии слова REQUEST в сообщении отправить в ответ последний email вместо ACK
+                if (resultString.contains("REQUEST")) {
+                    // Receive last email
+                    // Send it by radio
 
-                        // Здесь вызывается реальная передача
-                        Modem.txData(Processor.DirOutbox, "ack.msg", ackMessage, 0, 0, false, "");
+                    EmailReceiver.receiveLatestEmail();
 
-                        // Можно добавить задержку
-                        Thread.sleep(1000);
+                } else {
+                    SendByRadioRaw(ackMessage);
 
-                    } catch (Exception e) {
-                        loggingclass.writelog("Error sending ACK", e, true);
-                    }
-                }).start();
-
-                EmailSender.sendEmail(
-                        "RADIOCHAT",
-                        "Received from radio\nFile name: " + resultFilename + "\n\n" + resultString + "\n" + "CHECKSUM OK"
-                );
+                    EmailSender.sendEmail(
+                            "RADIOCHAT",
+                            "Received from radio\nFile name: " + resultFilename + "\n\n" + resultString + "\n" + "CHECKSUM OK"
+                    );
+                }
 
 //                // Добавьте вызов:
 //                sendSmsFromReceivedFile(resultString, config.getPreferenceS("TEL", "")); // Укажите нужный номер
@@ -300,25 +311,8 @@ public class Processor extends Service {
 //                sendSmsFromReceivedFile(resultString, "+79580000000"); // Укажите нужный номер
 
                 // Пример: отправить "ACK" через текущий TX-модем
-                String ackMessage = "\n\n\nNACK NACK NACK\n\n\n";
-
-                // Запуск передачи в отдельном потоке
-                new Thread(() -> {
-                    try {
-                        // Имитация передачи через модем
-                        Modem.txModemBuffer.append(ackMessage);
-                        AndFlmsg.mHandler.post(AndFlmsg.updateModemScreen); // Обновить экран
-
-                        // Здесь вызывается реальная передача
-                        Modem.txData(Processor.DirOutbox, "ack.msg", ackMessage, 0, 0, false, "");
-
-                        // Можно добавить задержку
-                        Thread.sleep(1000);
-
-                    } catch (Exception e) {
-                        loggingclass.writelog("Error sending ACK", e, true);
-                    }
-                }).start();
+                String nackMessage = "\n\n\nNACK NACK NACK\n\n\n";
+                SendByRadioRaw(nackMessage);
 
                 EmailSender.sendEmail(
                         "RADIOCHAT",

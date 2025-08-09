@@ -4615,13 +4615,10 @@ public class AndFlmsg extends AppCompatActivity {
         setTextSize(myButton);
         myButton.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
-//                Intent intent = new Intent(AndFlmsg.this, EmailLoginActivity.class);
-//                startActivity(intent);
+                displayMessages(BOTTOM, LOGSVIEW);
 
+                // EmailReceiver.receiveLatestEmail();
 
-                EmailReceiver.receiveLatestEmail();
-
-                /*displayMessages(BOTTOM, LOGSVIEW);*/
 //                EmailSender.sendEmail(
 //                        "Тестовое письмо",
 //                        "Привет! Это письмо отправлено из Android приложения."
