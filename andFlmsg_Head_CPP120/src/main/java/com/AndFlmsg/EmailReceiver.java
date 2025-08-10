@@ -11,6 +11,7 @@ import android.widget.Toast;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Properties;
 import java.util.logging.Level;
@@ -110,29 +111,36 @@ public class EmailReceiver {
 
 //                    sb.append("From: ").append(msg.getFrom()[0]).append("\n");
 //                    sb.append("Subj: ").append(msg.getSubject()).append("\n");
-                sb.append(latestMessage.getSentDate()).append("\n");
 
-                try {
-                    Object content = latestMessage.getContent();
+                Date sentDate = latestMessage.getSentDate(); // ваш метод
 
-                    new Handler(Looper.getMainLooper()).post(() -> {
-                                Log.i("DIGIEMAIL", content.getClass().getName());
-                                Log.i("DIGIEMAIL", content.toString());
-                            }
-                    );
+                // Создаем форматтер с шаблоном
+                SimpleDateFormat formatter = new SimpleDateFormat("dd.M H:mm");
 
-                    if(content instanceof String) {
-                        sb.append((String)content).append("\n");
-                    } else {
-                        try {
-                            sb.append(convertMimeMultipartToString((MimeMultipart) content)).append("\n");
-                        } catch (MessagingException e) {
-                        }
-                    }
+                sb.append(formatter.format(sentDate)).append("\n");
+                sb.append(latestMessage.getSubject()).append("\n");
 
-                } catch (IOException e) {
-
-                }
+//                try {
+//                    Object content = latestMessage.getContent();
+//
+//                    new Handler(Looper.getMainLooper()).post(() -> {
+//                                Log.i("DIGIEMAIL", content.getClass().getName());
+//                                Log.i("DIGIEMAIL", content.toString());
+//                            }
+//                    );
+//
+//                    if(content instanceof String) {
+//                        sb.append((String)content).append("\n");
+//                    } else {
+//                        try {
+//                            sb.append(convertMimeMultipartToString((MimeMultipart) content)).append("\n");
+//                        } catch (MessagingException e) {
+//                        }
+//                    }
+//
+//                } catch (IOException e) {
+//
+//                }
 
                 sb.append("\n");
 

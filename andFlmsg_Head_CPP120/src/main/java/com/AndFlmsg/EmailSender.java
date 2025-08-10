@@ -18,7 +18,7 @@ import javax.mail.internet.MimeMessage;
 
 public class EmailSender {
 
-    public static void sendEmail(String subject, String message) {
+    public static void sendEmail(/*String subject, */String message) {
         String username = config.getPreferenceS("MY_EMAIL", "");
         String recipient = config.getPreferenceS("GATE_EMAIL", "");
 
@@ -48,8 +48,9 @@ public class EmailSender {
                 Message mimeMessage = new MimeMessage(session);
                 mimeMessage.setFrom(new InternetAddress(username));
                 mimeMessage.setRecipient(Message.RecipientType.TO, new InternetAddress(recipient));
-                mimeMessage.setSubject(subject);
-                mimeMessage.setText(message);
+                /*mimeMessage.setSubject(subject);
+                mimeMessage.setText(message);*/
+                mimeMessage.setSubject(message);
 
                 Transport.send(mimeMessage);
 

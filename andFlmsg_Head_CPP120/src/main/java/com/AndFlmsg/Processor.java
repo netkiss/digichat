@@ -286,7 +286,6 @@ public class Processor extends Service {
                     SendByRadio(ackMessage , true);
 
                     EmailSender.sendEmail(
-                            "RADIOCHAT",
                             "Received from radio\nFile name: " + resultFilename + "\n\n" + resultString + "\n" + "CHECKSUM OK"
                     );
                 }
