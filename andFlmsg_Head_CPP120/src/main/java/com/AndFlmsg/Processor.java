@@ -322,7 +322,6 @@ public class Processor extends Service {
                 SendByRadio(nackMessage, true);
 
                 EmailSender.sendEmail(
-                        "RADIOCHAT",
                         "Received from radio\n\n" + resultString + "\n" + "CHECKSUM ERROR"
                 );
 
