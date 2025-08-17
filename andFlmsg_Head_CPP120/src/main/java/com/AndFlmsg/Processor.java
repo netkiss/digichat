@@ -213,7 +213,7 @@ public class Processor extends Service {
                 if(raw) {
                     bufferToTx = message;
                 } else {
-                    bufferToTx = "[W:b][W:lf]" + message +
+                    bufferToTx = "\n[W:b][W:lf]" + message +
                             "[W:chksum " + CheckSum.Crc16(message) + "][W:e]\n";
                 }
 
@@ -286,7 +286,7 @@ public class Processor extends Service {
                     SendByRadio(ackMessage , true);
 
                     EmailSender.sendEmail(
-                            "Received from radio\nFile name: " + resultFilename + "\n\n" + resultString + "\n" + "CHECKSUM OK"
+                            resultString + " CHECKSUM OK"
                     );
                 }
 
@@ -322,7 +322,7 @@ public class Processor extends Service {
                 SendByRadio(nackMessage, true);
 
                 EmailSender.sendEmail(
-                        "Received from radio\n\n" + resultString + "\n" + "CHECKSUM ERROR"
+                        resultString + " CHECKSUM ERROR"
                 );
 
             }

@@ -50,7 +50,9 @@ public class EmailSender {
                 mimeMessage.setRecipient(Message.RecipientType.TO, new InternetAddress(recipient));
                 /*mimeMessage.setSubject(subject);
                 mimeMessage.setText(message);*/
+
                 mimeMessage.setSubject(message);
+                mimeMessage.setText("This letter was received by radio\nWrite your answer in the subject");
 
                 Transport.send(mimeMessage);
 
