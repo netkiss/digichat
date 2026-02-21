@@ -349,6 +349,12 @@
             android:title="App Password от почты"
             android:summary="Введите 16-значный пароль приложения"
             android:inputType="textPassword" />
+        <Preference
+            android:key="TEST_EMAIL_CONNECTION"
+            android:title="Проверить подключение к почте"
+            android:summary="Проверить доступ к SMTP-серверу Gmail"
+            android:icon="@android:drawable/ic_menu_search" />
+
     </PreferenceScreen>
 
     <PreferenceScreen

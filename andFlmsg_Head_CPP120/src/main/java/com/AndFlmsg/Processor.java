@@ -29,7 +29,7 @@ import android.content.SharedPreferences;
 import android.os.Environment;
 import android.os.IBinder;
 import ar.com.daidalos.afiledialog.FileChooserDialog;
-import android.telephony.SmsManager;
+// import android.telephony.SmsManager;
 import android.widget.Toast;
 import com.andflmsg.R;
 
@@ -181,26 +181,26 @@ public class Processor extends Service {
     }
 
 
-    private static void sendSmsFromReceivedFile(String messageText, String phoneNumber) {
-        try {
-            // 3. Ограничиваем длину SMS (максимум 160 символов для одного сообщения)
-            if (messageText.length() > 160) {
-                // Используем отправку длинных SMS
-                SmsManager smsManager = SmsManager.getDefault();
-                ArrayList<String> parts = smsManager.divideMessage(messageText);
-                smsManager.sendMultipartTextMessage(phoneNumber, null, parts, null, null);
-            } else {
-                SmsManager smsManager = SmsManager.getDefault();
-                smsManager.sendTextMessage(phoneNumber, null, messageText, null, null);
-            }
+    // private static void sendSmsFromReceivedFile(String messageText, String phoneNumber) {
+    //     try {
+    //         // 3. Ограничиваем длину SMS (максимум 160 символов для одного сообщения)
+    //         if (messageText.length() > 160) {
+    //             // Используем отправку длинных SMS
+    //             SmsManager smsManager = SmsManager.getDefault();
+    //             ArrayList<String> parts = smsManager.divideMessage(messageText);
+    //             smsManager.sendMultipartTextMessage(phoneNumber, null, parts, null, null);
+    //         } else {
+    //             SmsManager smsManager = SmsManager.getDefault();
+    //             smsManager.sendTextMessage(phoneNumber, null, messageText, null, null);
+    //         }
 
-            Toast.makeText(AndFlmsg.myContext, "SMS отправлено", Toast.LENGTH_SHORT).show();
+    //         Toast.makeText(AndFlmsg.myContext, "SMS отправлено", Toast.LENGTH_SHORT).show();
 
-        } catch (Exception e) {
-            Toast.makeText(AndFlmsg.myContext, "Ошибка: " + e.getMessage(), Toast.LENGTH_LONG).show();
-            e.printStackTrace();
-        }
-    }
+    //     } catch (Exception e) {
+    //         Toast.makeText(AndFlmsg.myContext, "Ошибка: " + e.getMessage(), Toast.LENGTH_LONG).show();
+    //         e.printStackTrace();
+    //     }
+    // }
 
     public static void SendByRadio(String message, boolean raw) {
         // Запуск передачи в отдельном потоке

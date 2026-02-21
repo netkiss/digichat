@@ -35,16 +35,7 @@ public class EmailSecurePreferences {
         return sharedPreferences != null ? sharedPreferences.getString(key, defValue) : defValue;
     }
 
-    // Специализированные методы (опционально)
-    public static void saveEmailPassword(String password) {
-        saveValue("EMAIL_PASSWORD", password);
-    }
-
     public static String getEmailPassword() {
         return getValue("EMAIL_PASSWORD", null);
-    }
-
-    public static String getMyEmail() {
-        return getValue("MY_EMAIL", null);
     }
 }
