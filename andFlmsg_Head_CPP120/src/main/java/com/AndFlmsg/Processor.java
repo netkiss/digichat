@@ -222,7 +222,7 @@ public class Processor extends Service {
                 AndFlmsg.mHandler.post(AndFlmsg.updateModemScreen); // Обновить экран
 
                 // Здесь вызывается реальная передача
-                Modem.txData(Processor.DirOutbox, "custom.msg", bufferToTx, 0, 0, false, "");
+                Modem.txData("", "", bufferToTx, 0, 0, false, "");
             } catch (Exception e) {
                 loggingclass.writelog("Error sending message", e, true);
             }
