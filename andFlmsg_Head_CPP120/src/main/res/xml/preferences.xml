@@ -340,6 +340,9 @@
             android:key="GATE_TELEPHONE"
             android:summary="Введите телефон для шлюза"
             android:title="@string/pref_GateTelephone" />
+        <Preference
+            android:key="TEST_SMS_SEND"
+            android:title="Проверить отправку SMS" />
 
     </PreferenceScreen>
 

@@ -1,90 +1,48 @@
 package com.AndFlmsg;
 
-// EmailReceiver.java
-import static com.AndFlmsg.Processor.SendByRadio;
-
-import android.os.Handler;
-import android.os.Looper;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.telephony.SmsMessage;
 import android.util.Log;
-import android.widget.Toast;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Properties;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+public class SmsReceiver extends BroadcastReceiver {
 
-import javax.mail.BodyPart;
-import javax.mail.Folder;
-import javax.mail.Message;
-import javax.mail.MessagingException;
-import javax.mail.NoSuchProviderException;
-import javax.mail.Session;
-import javax.mail.Store;
-import javax.mail.internet.MimeMessage;
-import javax.mail.internet.MimeMultipart;
-import javax.mail.search.SearchTerm;
-import javax.mail.search.FromStringTerm;
+  private static final String TAG = "SmsBroadcastReceiver";
+  private static final String SMS_RECEIVED_ACTION = "android.provider.Telephony.SMS_RECEIVED";
 
-public class SmsReceiver {
-
-    public static String convertMimeMultipartToString(MimeMultipart mimeMultipart) throws MessagingException, IOException {
-        StringBuilder stringBuilder = new StringBuilder();
-        int count = mimeMultipart.getCount();
-
-        Log.i("DIGIEMAIL", "Parts count: " + count);
-
-        BodyPart bodyPart = mimeMultipart.getBodyPart(0);
-        if (bodyPart.isMimeType("text/plain") || bodyPart.isMimeType("text/html")) {
-            // Получаем содержимое части как строку
-            stringBuilder.append(bodyPart.getContent().toString());
-        } else {
-            // Если не текст, то можно получить содержимое в виде InputStream
-            InputStream inputStream = bodyPart.getInputStream();
-            ByteArrayOutputStream result = new ByteArrayOutputStream();
-            byte[] buffer = new byte[1024];
-            int length;
-            while ((length = inputStream.read(buffer)) != -1) {
-                result.write(buffer, 0, length);
-            }
-            stringBuilder.append(result.toString("UTF-8")); // Или другой charset
-            result.close();
-
-        }
-
-        return stringBuilder.toString();
+  @Override
+  public void onReceive(Context context, Intent intent) {
+    if (!SMS_RECEIVED_ACTION.equals(intent.getAction())) {
+      return;
     }
 
-    public static void sendByRadioLatestEmail() {
-        String username = config.getPreferenceS("MY_PHONE", "");
+    Bundle bundle = intent.getExtras();
+    if (bundle == null)
+      return;
 
+    Object[] pdus = (Object[]) bundle.get("pdus");
+    if (pdus == null)
+      return;
 
+    for (Object pdu : pdus) {
+      SmsMessage sms = SmsMessage.createFromPdu((byte[]) pdu, bundle.getString("format"));
 
-        String gate_username = config.getPreferenceS("GATE_TELEPHONE", "");
+      String sender = sms.getOriginatingAddress();
+      String message = sms.getMessageBody();
+      long timestamp = sms.getTimestampMillis();
 
-        new Thread(() -> {
-            Properties props = new Properties();
-            props.setProperty("mail.store.protocol", "imaps");
-            Session session = Session.getDefaultInstance(props, null);
+      Log.d(TAG, "Получено SMS от: " + sender + ", текст: " + message);
 
-            try {
-                final String result = "Test sms text";
-
-                SendByRadio(result, false);
-
-            } catch (Exception e) {
-                Logger.getLogger(SmsReceiver.class.getName()).log(Level.SEVERE, null, e);
-                showError("Provider error");
-            }
-        }).start();
+      // 🔍 Фильтр: обрабатываем только от доверенного номера
+//      String allowedNumber = сonfig.getPreferenceS("GATE_TELEPHONE", "");
+//      if (allowedNumber.isEmpty() || sender != null && sender.contains(allowedNumber)) {
+        // Передаём в обработчик
+        Processor.SendByRadio(message, false);
+//      } else {
+//        Log.d(TAG, "SMS от " + sender + " пропущено (не в списке разрешённых)");
+//      }
     }
-
-    private static void showError(String message) {
-        new Handler(Looper.getMainLooper()).post(() ->
-                Toast.makeText(AndFlmsg.myContext, "Ошибка: " + message, Toast.LENGTH_LONG).show()
-        );
-    }
+  }
 }

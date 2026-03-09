@@ -53,6 +53,15 @@ public class myPreferences extends PreferenceActivity {
         //Start from the fixed section of the preferences
         addPreferencesFromResource(R.xml.preferences);
 
+        // Находим кнопки проверки SMS по ключу из XML
+        Preference testSmsSendPref = findPreference("TEST_SMS_SEND");
+        if (testSmsSendPref != null) {
+            testSmsSendPref.setOnPreferenceClickListener(preference -> {
+                SmsSender.send(this, "Hello message!");
+                return true;
+            });
+        }
+
         //Now add the dynamic part of the preferences (mode list etc...).
         PreferenceCategory targetCategory = (PreferenceCategory) findPreference("listofmodestouse");
 
