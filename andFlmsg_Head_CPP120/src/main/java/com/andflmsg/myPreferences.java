@@ -159,7 +159,7 @@ public class myPreferences extends PreferenceActivity {
     Preference testSmsSendPref = findPreference("TEST_SMS_SEND");
     if (testSmsSendPref != null) {
       testSmsSendPref.setOnPreferenceClickListener(preference -> {
-        SmsSender.send(this, "Hello message!");
+        SmsController.send(this, "Hello message!");
         return true;
       });
     }

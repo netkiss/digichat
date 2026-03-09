@@ -277,13 +277,18 @@ public class Processor extends Service {
                 if (resultString.contains("REQUEST")) {
                     // Receive last email
                     // Send it by radio
-
+                    SmsController.SmsItem sms = SmsController.getLastSms();
+                    if (sms != null) {
+                        SendByRadio(sms.body, false);
+                    } else {
+                        SendByRadio("There are no messages", true);
+                    }
 //                    SmsReceiver.onReceive("");
 
                 } else {
                     SendByRadio(ackMessage , true);
 
-                    SmsSender.send(AndFlmsg.myContext,
+                    SmsController.send(AndFlmsg.myContext,
                             resultString + " CHECKSUM OK"
                     );
                 }
@@ -319,7 +324,7 @@ public class Processor extends Service {
                 String nackMessage = "\n\n\nNACK NACK NACK\n\n\n";
                 SendByRadio(nackMessage, true);
 
-                SmsSender.send(AndFlmsg.myContext,
+                SmsController.send(AndFlmsg.myContext,
                         resultString + " CHECKSUM ERROR"
                 );
 

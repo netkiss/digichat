@@ -943,6 +943,7 @@ public class AndFlmsg extends AppCompatActivity {
             }
         }
 
+        SmsController.init(this);
 
         //Debug only: Menu hack to force showing the overflow button (aka menu button) on the
         //   action bar EVEN IF there is a hardware button
