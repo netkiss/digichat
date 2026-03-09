@@ -937,8 +937,6 @@ public class AndFlmsg extends AppCompatActivity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        EmailSecurePreferences.init(getApplicationContext());
-
         //Avoid app restart if already running and pressing on the app icon again
         if (!isTaskRoot()) {
             final Intent intent = getIntent();

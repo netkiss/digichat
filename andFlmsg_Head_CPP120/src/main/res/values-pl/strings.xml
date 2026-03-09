@@ -64,8 +64,8 @@
     <string name="pref_DateFormat">Format Daty</string>
     <string name="pref_DateTimeFormat">DATA / FORMAT CZASU</string>
     <string name="pref_DetectThorPreamble">Wykryj preambułę THOR preamble</string>
-    <string name="pref_MyEmailAddress">My Address Email</string>
-    <string name="pref_GateEmailAddress">Gate Address Email</string>
+    <string name="pref_MyPhone">My Address Email</string>
+    <string name="pref_GatePhone">Gate Address Email</string>
     <string name="pref_EncoderForCompression">Enkoder Kompresji</string>
     <string name="pref_EndOfXmtID">Wyślij RSID po Transmisji RSID</string>
     <string name="pref_ExtractTimesOut">Wyodrębnij Limit Czasu </string>

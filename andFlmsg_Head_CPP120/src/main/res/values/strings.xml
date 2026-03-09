@@ -64,8 +64,7 @@
     <string name="pref_DateFormat">Date Format</string>
     <string name="pref_DateTimeFormat">DATE / TIME FORMAT</string>
     <string name="pref_DetectThorPreamble">Detect THOR preamble</string>
-    <string name="pref_MyEmailAddress">My Email Address</string>
-    <string name="pref_GateEmailAddress">Gate Email Address</string>
+    <string name="pref_GateTelephone">Gate phone number</string>
     <string name="pref_EncoderForCompression">Encoder For Compression</string>
     <string name="pref_EndOfXmtID">Send Post Transmission RSID</string>
     <string name="pref_ExtractTimesOut">Extract Times Out</string>

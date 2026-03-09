@@ -515,7 +515,7 @@ public class Message {
                             config.getPreferenceS("NAME", "") + "<br>" +
                             config.getPreferenceS("ADDRESS", "") + "<br>" +
                             config.getPreferenceS("CITYSTATEZIP", "") + "<br>" +
-                            config.getPreferenceS("MY_EMAIL", "");
+                            config.getPreferenceS("MY_PHONE", "");
                     dataString += ":rx:" + Integer.toString(rxField.length()) + " " + rxField + "\n";
                     //If selected, expand the ARL Messages
                     if (config.getPreferenceB("SHOWARLDESC", true)) {

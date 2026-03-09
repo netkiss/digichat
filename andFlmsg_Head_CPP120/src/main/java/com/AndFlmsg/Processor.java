@@ -280,12 +280,12 @@ public class Processor extends Service {
                     // Receive last email
                     // Send it by radio
 
-                    EmailReceiver.sendByRadioLatestEmail();
+                    SmsReceiver.sendByRadioLatestEmail();
 
                 } else {
                     SendByRadio(ackMessage , true);
 
-                    EmailSender.sendEmail(
+                    SmsSender.sendEmail(
                             resultString + " CHECKSUM OK"
                     );
                 }
@@ -321,7 +321,7 @@ public class Processor extends Service {
                 String nackMessage = "\n\n\nNACK NACK NACK\n\n\n";
                 SendByRadio(nackMessage, true);
 
-                EmailSender.sendEmail(
+                SmsSender.sendEmail(
                         resultString + " CHECKSUM ERROR"
                 );
 

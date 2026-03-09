@@ -53,18 +53,6 @@ public class myPreferences extends PreferenceActivity {
         //Start from the fixed section of the preferences
         addPreferencesFromResource(R.xml.preferences);
 
-        // Инициализация шифрования для доступа к паролю
-        EmailSecurePreferences.init(this);
-        
-        // Находим кнопку проверки почты по ключу из XML
-        Preference testEmailPref = findPreference("TEST_EMAIL_CONNECTION");
-        if (testEmailPref != null) {
-            testEmailPref.setOnPreferenceClickListener(preference -> {
-                EmailSender.testEmailConnection(); // вызов метода из EmailSender
-                return true;
-            });
-        }
-
         //Now add the dynamic part of the preferences (mode list etc...).
         PreferenceCategory targetCategory = (PreferenceCategory) findPreference("listofmodestouse");
 

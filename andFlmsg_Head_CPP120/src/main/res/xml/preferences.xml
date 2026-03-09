@@ -337,23 +337,9 @@
             android:key="CITYSTATEZIP"
             android:title="@string/pref_MyCityStateZIP" />
         <EditTextPreference
-            android:key="MY_EMAIL"
-            android:summary="Введите адрес почты Gmail"
-            android:title="@string/pref_MyEmailAddress" />
-        <EditTextPreference
-            android:key="GATE_EMAIL"
-            android:title="@string/pref_GateEmailAddress" />
-        <!-- Кастомное поле для пароля -->
-        <com.AndFlmsg.EmailSecureEditTextPreference
-            android:key="EMAIL_PASSWORD"
-            android:title="App Password от почты"
-            android:summary="Введите 16-значный пароль приложения"
-            android:inputType="textPassword" />
-        <Preference
-            android:key="TEST_EMAIL_CONNECTION"
-            android:title="Проверить подключение к почте"
-            android:summary="Проверить доступ к SMTP-серверу Gmail"
-            android:icon="@android:drawable/ic_menu_search" />
+            android:key="GATE_TELEPHONE"
+            android:summary="Введите телефон для шлюза"
+            android:title="@string/pref_GateTelephone" />
 
     </PreferenceScreen>
 
