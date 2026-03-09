@@ -12,7 +12,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.  
  */
 
-package com.AndFlmsg;
+package com.andflmsg;
 
 import android.app.Activity;
 import android.view.GestureDetector;

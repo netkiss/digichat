@@ -13,7 +13,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package com.AndFlmsg;
+package com.andflmsg;
 
 import android.app.Activity;
 import android.app.PendingIntent;
@@ -43,8 +43,6 @@ import android.widget.Button;
 import com.hoho.android.usbserial.driver.UsbSerialDriver;
 import com.hoho.android.usbserial.driver.UsbSerialPort;
 import com.hoho.android.usbserial.driver.UsbSerialProber;
-
-import com.andflmsg.R;
 
 public class Modem {
 

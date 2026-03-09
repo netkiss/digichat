@@ -12,7 +12,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.  
  */
 
-package com.AndFlmsg;
+package com.andflmsg;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
@@ -26,8 +26,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.Map;
-
-import com.andflmsg.R;
 
 public class config {
 

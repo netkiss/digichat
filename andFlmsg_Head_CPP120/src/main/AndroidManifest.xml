@@ -30,7 +30,7 @@
         android:icon="@drawable/icon"
         android:label="@string/txt_app_name">
         <activity
-            android:name="com.AndFlmsg.AndFlmsg"
+            android:name="com.andflmsg.AndFlmsg"
             android:configChanges="keyboardHidden|orientation|screenLayout|screenSize"
             android:label="@string/txt_app_name"
             android:theme="@style/Theme.AppCompat"
@@ -50,11 +50,11 @@
         </activity>
 
         <activity
-            android:name="com.AndFlmsg.myPreferences"  >
+            android:name="com.andflmsg.myPreferences"  >
         </activity>
 
         <service
-            android:name="com.AndFlmsg.Processor" >
+            android:name="com.andflmsg.Processor" >
         </service>
 
         <activity
@@ -62,11 +62,11 @@
         </activity>
 
         <activity
-            android:name="com.AndFlmsg.imagePicker" >
+            android:name="com.andflmsg.imagePicker" >
         </activity>
 
         <provider
-            android:name="com.AndFlmsg.myFileProvider"
+            android:name="com.andflmsg.myFileProvider"
             android:authorities="${applicationId}.provider"
             android:exported="false"
             android:grantUriPermissions="true">

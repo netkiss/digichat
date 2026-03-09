@@ -12,7 +12,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package com.AndFlmsg;
+package com.andflmsg;
 
 /**
  * @author John Douyere <vk2eta@gmail.com>
@@ -142,13 +142,8 @@ import com.hoho.android.usbserial.driver.UsbSerialDriver;
 import com.hoho.android.usbserial.driver.UsbSerialPort;
 import com.hoho.android.usbserial.driver.UsbSerialProber;
 
-import android.content.IntentFilter;
-import android.content.Intent;
-
 import static android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION;
 import static android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
-
-import com.andflmsg.R;
 
 //import com.AndFlmsg.ui.login.EmailLoginActivity;
 

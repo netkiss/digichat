@@ -3,7 +3,7 @@
  */
 
 
-package com.AndFlmsg;
+package com.andflmsg;
 
 import android.annotation.SuppressLint;
 

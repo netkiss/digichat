@@ -48,7 +48,7 @@ extern string getPreferenceS2(string preferenceString, string defaultValue) {
 	//if (gJobject2 ==NULL) return NULL;
 
 	//Find the Java class
-	jclass cls = gEnv2->FindClass("com/AndFlmsg/config");
+	jclass cls = gEnv2->FindClass("com/andflmsg/config");
 
 	//Find the static Java method (see signature)
 	jmethodID mid = gEnv2->GetStaticMethodID(cls, "getPreferenceS", "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;");
@@ -81,7 +81,7 @@ extern bool getPreferenceB2(string preferenceString, bool defaultValue) {
 	//if (gJobject2 == NULL) return false;
 
 	//Find the Java class
-	jclass cls = gEnv2->FindClass("com/AndFlmsg/config");
+	jclass cls = gEnv2->FindClass("com/andflmsg/config");
 
 	//Find the static Java method (see signature)
 	jmethodID mid = gEnv2->GetStaticMethodID(cls, "getPreferenceB", "(Ljava/lang/String;Z)Z");
@@ -110,7 +110,7 @@ extern double getPreferenceD2(string preferenceString, double defaultValue) {
 	//if (gJobject2 == NULL) return 0.0f;
 
 	//Find the Java class
-	jclass cls = gEnv2->FindClass("com/AndFlmsg/config");
+	jclass cls = gEnv2->FindClass("com/andflmsg/config");
 
 	//Find the static Java method (see signature)
 	jmethodID mid = gEnv2->GetStaticMethodID(cls, "getPreferenceD", "(Ljava/lang/String;D)D");
@@ -139,7 +139,7 @@ extern int getPreferenceI2(string preferenceString, int defaultValue) {
 	//if (gJobject2 == NULL) return 0;
 
 	//Find the Java class
-	jclass cls = gEnv2->FindClass("com/AndFlmsg/config");
+	jclass cls = gEnv2->FindClass("com/andflmsg/config");
 
 	//Find the static Java method (see signature)
 	jmethodID mid = gEnv2->GetStaticMethodID(cls, "getPreferenceI", "(Ljava/lang/String;I)I");
@@ -169,7 +169,7 @@ extern bool setPreferenceS2(string preferenceString, string newValue) {
 	//if (gJobject2 ==NULL) return NULL;
 
 	//Find the Java class
-	jclass cls = gEnv2->FindClass("com/AndFlmsg/config");
+	jclass cls = gEnv2->FindClass("com/andflmsg/config");
 
 	//Find the static Java method (see signature)
 	//public static Boolean setPreferenceS(String key, String newValue)
@@ -198,7 +198,7 @@ extern bool setPreferenceS2(string preferenceString, string newValue) {
 
 //Save environment if we need to call the preference methods in Java
 extern "C" JNIEXPORT void
-Java_com_AndFlmsg_Message_saveEnv( JNIEnv* env, jclass thishere)
+Java_com_andflmsg_Message_saveEnv( JNIEnv* env, jclass thishere)
 {
 	gEnv2 = env;
 	gJobject2 = thishere;
@@ -207,7 +207,7 @@ Java_com_AndFlmsg_Message_saveEnv( JNIEnv* env, jclass thishere)
 
 //Processes raw received wrap file (From [wrap:begin] to [wrap:end])
 extern "C" JNIEXPORT jboolean
-Java_com_AndFlmsg_Message_ProcessWrapBuffer( JNIEnv* env,
+Java_com_andflmsg_Message_ProcessWrapBuffer( JNIEnv* env,
 		jclass thishere, jstring myJBuffer)
 {
 	jboolean decodeResult;
@@ -224,7 +224,7 @@ Java_com_AndFlmsg_Message_ProcessWrapBuffer( JNIEnv* env,
 
 //Get the text contained within the wrap sequence ("the unwrapped text")
 extern "C" JNIEXPORT jstring
-Java_com_AndFlmsg_Message_getUnwrapText( JNIEnv* env,
+Java_com_andflmsg_Message_getUnwrapText( JNIEnv* env,
 		jclass thishere)
 {
 
@@ -235,7 +235,7 @@ Java_com_AndFlmsg_Message_getUnwrapText( JNIEnv* env,
 
 //Get the text contained within the wrap sequence ("the unwrapped text")
 extern "C" JNIEXPORT jstring
-Java_com_AndFlmsg_Message_getUnwrapFilename( JNIEnv* env,
+Java_com_andflmsg_Message_getUnwrapFilename( JNIEnv* env,
 		jclass thishere)
 {
 
@@ -246,7 +246,7 @@ Java_com_AndFlmsg_Message_getUnwrapFilename( JNIEnv* env,
 
 //Get the text contained within the wrap sequence ("the unwrapped text")
 extern "C" JNIEXPORT jstring
-Java_com_AndFlmsg_Message_geterrtext( JNIEnv* env,
+Java_com_andflmsg_Message_geterrtext( JNIEnv* env,
 		jclass thishere)
 {
 
@@ -258,7 +258,7 @@ Java_com_AndFlmsg_Message_geterrtext( JNIEnv* env,
 //Processes HTML form and custom content, returns formatted Html display string
 //With Read-Only attribute and values set in the VALUE attribute in the form (can be safely sent via email)
 extern "C" JNIEXPORT jstring
-Java_com_AndFlmsg_Message_customHtmlDisplayFormat( JNIEnv* env,
+Java_com_andflmsg_Message_customHtmlDisplayFormat( JNIEnv* env,
 		jclass thishere, jstring myHtmlForm, jstring myCustomField)
 {
 	//bool decodeResult;
@@ -285,7 +285,7 @@ Java_com_AndFlmsg_Message_customHtmlDisplayFormat( JNIEnv* env,
 //Processes HTML form and custom content, returns formatted Html display string
 //values set in the VALUE attribute in the form ready for editing in web browser
 extern "C" JNIEXPORT jstring
-Java_com_AndFlmsg_Message_customHtmlEditingFormat( JNIEnv* env,
+Java_com_andflmsg_Message_customHtmlEditingFormat( JNIEnv* env,
 		jclass jclass, jstring myHtmlForm, jstring myCustomField)
 {
 	//bool decodeResult;
@@ -313,7 +313,7 @@ Java_com_AndFlmsg_Message_customHtmlEditingFormat( JNIEnv* env,
 
 //Processes HTML form and custom content, returns formatted Html display string
 extern "C" JNIEXPORT
-jstring Java_com_AndFlmsg_Message_customHtmlEditFormat( JNIEnv* env,
+jstring Java_com_andflmsg_Message_customHtmlEditFormat( JNIEnv* env,
 		jclass thishere, jstring myHtmlForm, jstring myCustomField)
 {
 	//Convert to C++ type
@@ -333,7 +333,7 @@ jstring Java_com_AndFlmsg_Message_customHtmlEditFormat( JNIEnv* env,
 
 //Creates the customBuffer for storing as data file based on value of myCustomField and the Header Reason
 extern "C" JNIEXPORT
-jstring Java_com_AndFlmsg_Message_createCustomBuffer( JNIEnv* env,
+jstring Java_com_andflmsg_Message_createCustomBuffer( JNIEnv* env,
 		jclass thishere, jstring myHeader, jint reason, jstring myCustomField)
 {
 	//Convert to C++ type
@@ -350,7 +350,7 @@ jstring Java_com_AndFlmsg_Message_createCustomBuffer( JNIEnv* env,
 
 //Creates the hard-coded form header (up to first field) for storing as data file based on value of myCustomField and the Header Reason
 extern "C" JNIEXPORT
-jstring Java_com_AndFlmsg_Message_createHardCodedHeader( JNIEnv* env,
+jstring Java_com_andflmsg_Message_createHardCodedHeader( JNIEnv* env,
 		jclass thishere, jstring myHeader, jint reason, jstring myFormName)
 {
 	string myNewHeader2;
@@ -376,7 +376,7 @@ jstring Java_com_AndFlmsg_Message_createHardCodedHeader( JNIEnv* env,
 
 //Updates the header for TXing (mainly)
 extern "C" JNIEXPORT
-jstring Java_com_AndFlmsg_Message_updateHeader( JNIEnv* env,
+jstring Java_com_andflmsg_Message_updateHeader( JNIEnv* env,
 		jclass thishere, jstring myCurrentHeader, jint reason, jstring headerForm)
 {
 	//Convert to C++ type
@@ -395,7 +395,7 @@ jstring Java_com_AndFlmsg_Message_updateHeader( JNIEnv* env,
 
 
 //Creates the flmsg data file name based on options/preferences
-extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_namedFile( JNIEnv* env,
+extern "C" JNIEXPORT jstring Java_com_andflmsg_Message_namedFile( JNIEnv* env,
 		jclass thishere)
 {
 	char *cNamedFile = NULL;
@@ -407,7 +407,7 @@ extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_namedFile( JNIEnv* env,
 
 
 //Creates the flmsg data file name based on options/preferences
-extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_compressMaybe(JNIEnv* env,
+extern "C" JNIEXPORT jstring Java_com_andflmsg_Message_compressMaybe(JNIEnv* env,
 		jclass thishere, jstring jBuffer)
 {
 	//Convert to C++ type
@@ -420,7 +420,7 @@ extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_compressMaybe(JNIEnv* env
 
 
 
-extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_estimate(JNIEnv* env,
+extern "C" JNIEXPORT jstring Java_com_andflmsg_Message_estimate(JNIEnv* env,
 		jclass thishere, jstring jModeName, jstring jBufferString) {
 	static char sz_xfr_size[30];
 	float xfr_time = 0, overhead;
@@ -455,7 +455,7 @@ extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_estimate(JNIEnv* env,
 
 
 
-extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_dateStamp(JNIEnv* env,
+extern "C" JNIEXPORT jstring Java_com_andflmsg_Message_dateStamp(JNIEnv* env,
 		jclass thishere) {
 
 	//Save the environment for preference access
@@ -472,7 +472,7 @@ extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_dateStamp(JNIEnv* env,
 }
 
 
-extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_timeStamp(JNIEnv* env,
+extern "C" JNIEXPORT jstring Java_com_andflmsg_Message_timeStamp(JNIEnv* env,
 		jclass thishere) {
 
 	//Save the environment for preference access
@@ -489,7 +489,7 @@ extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_timeStamp(JNIEnv* env,
 
 
 
-extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_dateTimeStamp(JNIEnv* env,
+extern "C" JNIEXPORT jstring Java_com_andflmsg_Message_dateTimeStamp(JNIEnv* env,
 		jclass thishere) {
 
 	//Save the environment for preference access
@@ -526,7 +526,7 @@ extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_dateTimeStamp(JNIEnv* env
 
 //Returns an array of ARL Messages Numbers (in words) (uses the arl_list in arl_msgs.cxx)
 extern "C" JNIEXPORT jobjectArray
-Java_com_AndFlmsg_Message_getArlMsgTextList(JNIEnv* env,
+Java_com_andflmsg_Message_getArlMsgTextList(JNIEnv* env,
 		jclass thishere)
 {
 	char *modeCapListString[MAXARLMSGS];
@@ -555,7 +555,7 @@ Java_com_AndFlmsg_Message_getArlMsgTextList(JNIEnv* env,
 
 //Returns an array of ARL delivery (HX) codes and text  (uses the hx_list in hx_msgs.cxx)
 extern "C" JNIEXPORT jobjectArray
-Java_com_AndFlmsg_Message_getArlHxTextList(JNIEnv* env,
+Java_com_andflmsg_Message_getArlHxTextList(JNIEnv* env,
 		jclass thishere)
 {
 	char *hxCodesString[MAXHXMSGS];
@@ -583,7 +583,7 @@ Java_com_AndFlmsg_Message_getArlHxTextList(JNIEnv* env,
 
 
 
-extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_cbrgcheck(JNIEnv* env,
+extern "C" JNIEXPORT jstring Java_com_andflmsg_Message_cbrgcheck(JNIEnv* env,
 		jclass thishere, jstring msgFieldContent, jboolean stdFormat) {
 
 	//Convert to C++ format
@@ -602,7 +602,7 @@ extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_cbrgcheck(JNIEnv* env,
 
 //Get the text of the reformatted ARL msg field
 extern "C" JNIEXPORT jstring
-Java_com_AndFlmsg_Message_gettxtrgmsg( JNIEnv* env,
+Java_com_andflmsg_Message_gettxtrgmsg( JNIEnv* env,
 		jclass thishere)
 {
 
@@ -612,7 +612,7 @@ Java_com_AndFlmsg_Message_gettxtrgmsg( JNIEnv* env,
 
 
 //Call the escape routine (from data format to HTML format)
-extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_escape(JNIEnv* env,
+extern "C" JNIEXPORT jstring Java_com_andflmsg_Message_escape(JNIEnv* env,
 		jclass thishere, jstring myString) {
 
 	//Convert to C++ format
@@ -625,7 +625,7 @@ extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_escape(JNIEnv* env,
 
 
 //Call the unescape routine (from HTML format to data format)
-extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_unescape(JNIEnv* env,
+extern "C" JNIEXPORT jstring Java_com_andflmsg_Message_unescape(JNIEnv* env,
 		jclass thishere, jstring myString) {
 
 	//Convert to C++ format
@@ -638,7 +638,7 @@ extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_unescape(JNIEnv* env,
 
 
 //Expands the ARL messages for form display
-extern "C" JNIEXPORT jstring Java_com_AndFlmsg_Message_expandarl(JNIEnv* env,
+extern "C" JNIEXPORT jstring Java_com_andflmsg_Message_expandarl(JNIEnv* env,
 		jclass thishere, jstring myArlMsg) {
 
 	//Convert to C++ format

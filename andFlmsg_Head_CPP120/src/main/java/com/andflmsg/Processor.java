@@ -12,9 +12,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package com.AndFlmsg;
+package com.andflmsg;
 
-import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.concurrent.Semaphore;
 import java.util.regex.Matcher;
@@ -30,8 +29,7 @@ import android.os.Environment;
 import android.os.IBinder;
 import ar.com.daidalos.afiledialog.FileChooserDialog;
 // import android.telephony.SmsManager;
-import android.widget.Toast;
-import com.andflmsg.R;
+
 
 /**
  * @author John Douyere (VK2ETA)

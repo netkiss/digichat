@@ -14,7 +14,7 @@
  */
 
 
-package com.AndFlmsg;
+package com.andflmsg;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -38,8 +38,6 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import androidx.core.content.FileProvider;
 import android.util.Base64;
-
-import com.andflmsg.R;
 
 
 public class Message {

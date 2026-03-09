@@ -1,4 +1,4 @@
-package com.AndFlmsg;
+package com.andflmsg;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;

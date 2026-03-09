@@ -8,10 +8,10 @@ android {
         targetCompatibility 1.8
     }
 
-    compileSdkVersion 28
+    compileSdkVersion 29
 
     defaultConfig {
-        applicationId "com.AndFlmsg"
+        applicationId "com.andflmsg"
         minSdkVersion 23
         targetSdkVersion 27
         externalNativeBuild {

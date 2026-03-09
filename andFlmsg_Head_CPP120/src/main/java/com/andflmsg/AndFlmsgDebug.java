@@ -5,7 +5,7 @@
  * debugging purposes.
  */
 
-package com.AndFlmsg;
+package com.andflmsg;
 
 //error reporting
 
@@ -13,8 +13,6 @@ package com.AndFlmsg;
 // import org.acra.annotation.*;
 
 import android.app.Application;
-
-import com.andflmsg.R;
 
 //@ReportsCrashes(formKey = "",
 //        mailTo = "vk2eta@gmail.com",

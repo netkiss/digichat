@@ -19,7 +19,7 @@
 // similar limits like for RateConv1
 
 
-package com.AndFlmsg;
+package com.andflmsg;
 
 
 public class SampleRateConversion {

@@ -1,4 +1,4 @@
-package com.AndFlmsg;
+package com.andflmsg;
 
 
 import androidx.core.content.FileProvider;

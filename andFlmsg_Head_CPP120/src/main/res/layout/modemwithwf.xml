@@ -122,7 +122,7 @@
                 android:layout_width="fill_parent"
                 android:layout_height="150px"
                 android:layout_gravity="fill_horizontal"
-                class="com.AndFlmsg.waterfallView" />
+                class="com.andflmsg.waterfallView" />
         </LinearLayout>
 
         <LinearLayout

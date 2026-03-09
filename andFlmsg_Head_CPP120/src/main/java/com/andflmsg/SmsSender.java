@@ -1,4 +1,4 @@
-package com.AndFlmsg;
+package com.andflmsg;
 
 import android.Manifest;
 import android.app.Activity;

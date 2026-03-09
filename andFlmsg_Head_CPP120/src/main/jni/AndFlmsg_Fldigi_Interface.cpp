@@ -59,7 +59,7 @@ int audioBufferIndex;
 //Get the value of Java boolean static variable newAmplReady of the Java Modem class
 extern bool getNewAmplReady() {
 		jclass myClass = NULL;
-		myClass = gEnv->FindClass("com/AndFlmsg/Modem");
+		myClass = gEnv->FindClass("com/andflmsg/Modem");
 		jfieldID myFid = NULL;
 		//Find Java field newAmplReady of type boolean
 		myFid = gEnv->GetStaticFieldID(myClass,"newAmplReady","Z");
@@ -71,7 +71,7 @@ return true;
 //Update the waterfall array of amplitudes in Java class Modem
 extern void updateWaterfallBuffer(double *aFFTAmpl) {
 	//Find Java Modem class
-	jclass cls = gEnv->FindClass("com/AndFlmsg/Modem");
+	jclass cls = gEnv->FindClass("com/andflmsg/Modem");
 	//Find Static Java method updateWaterfall (argument is an array of double and returns Void)
 	jmethodID mid = gEnv->GetStaticMethodID(cls, "updateWaterfall", "([D)V");
 	//Create a Java array and copy the C++ array into it
@@ -96,7 +96,7 @@ extern string getPreferenceS(string preferenceString, string defaultValue) {
 	if (gJobject ==NULL) return NULL;
 
 	//Find the Java class
-	jclass cls = gEnv->FindClass("com/AndFlmsg/config");
+	jclass cls = gEnv->FindClass("com/andflmsg/config");
 
 	//Find the static Java method (see signature)
 	jmethodID mid = gEnv->GetStaticMethodID(cls, "getPreferenceS", "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;");
@@ -129,7 +129,7 @@ extern bool getPreferenceB(string preferenceString, bool defaultValue) {
 	if (gJobject == NULL) return false;
 
 	//Find the Java class
-	jclass cls = gEnv->FindClass("com/AndFlmsg/config");
+	jclass cls = gEnv->FindClass("com/andflmsg/config");
 
 	//Find the static Java method (see signature)
 	jmethodID mid = gEnv->GetStaticMethodID(cls, "getPreferenceB", "(Ljava/lang/String;Z)Z");
@@ -158,7 +158,7 @@ extern double getPreferenceD(string preferenceString, double defaultValue) {
 	if (gJobject == NULL) return 0.0f;
 
 	//Find the Java class
-	jclass cls = gEnv->FindClass("com/AndFlmsg/config");
+	jclass cls = gEnv->FindClass("com/andflmsg/config");
 
 	//Find the static Java method (see signature)
 	jmethodID mid = gEnv->GetStaticMethodID(cls, "getPreferenceD", "(Ljava/lang/String;D)D");
@@ -187,7 +187,7 @@ extern int getPreferenceI(string preferenceString, int defaultValue) {
 	if (gJobject == NULL) return 0;
 
 	//Find the Java class
-	jclass cls = gEnv->FindClass("com/AndFlmsg/config");
+	jclass cls = gEnv->FindClass("com/andflmsg/config");
 
 	//Find the static Java method (see signature)
 	jmethodID mid = gEnv->GetStaticMethodID(cls, "getPreferenceI", "(Ljava/lang/String;I)I");
@@ -273,7 +273,7 @@ extern void put_rx_char(int receivedChar) {
 extern void put_echo_char(unsigned int txedChar) {
 //Do nothing for now
 	//Find Java Modem class
-	//	jclass cls = gEnv->FindClass("com/AndFlmsg/Modem");
+	//	jclass cls = gEnv->FindClass("com/andflmsg/Modem");
 	//Find Static Java method updateWaterfall (argument is an array of double and returns Void)
 	//	jmethodID mid = gEnv->GetStaticMethodID(cls, "putEchoChar", "(I)V");
 	//Call the method
@@ -287,7 +287,7 @@ void androidShowRxViewer(int picW, int picH) {
 	pictureW = picW;
 	pictureH = picH;
 	//Find the Java class
-	jclass cls = gEnv->FindClass("com/AndFlmsg/Modem");
+	jclass cls = gEnv->FindClass("com/andflmsg/Modem");
 	//Find the static Java method (see signature)
 	jmethodID mid = gEnv->GetStaticMethodID(cls, "showRxViewer", "(II)V");
 	//Call the method with the parameters
@@ -300,7 +300,7 @@ void androidShowRxViewer(int picW, int picH) {
 //Save the last Picture to file (MFSK picture Rx)
 void androidSaveLastPicture() {
 	//Find the Java class
-	jclass cls = gEnv->FindClass("com/AndFlmsg/Modem");
+	jclass cls = gEnv->FindClass("com/andflmsg/Modem");
 	//Find the static Java method (see signature)
 	jmethodID mid = gEnv->GetStaticMethodID(cls, "saveLastPicture", "()V");
 	//Call the method with the parameters
@@ -319,7 +319,7 @@ void androidUpdateRxPic(int data, int pixelNumber) {
 	}
 	if (pixelNumber == 3 * pictureW - 1) { //Full row of bytes (3 per pixels), update bitmap.
 		//Find the Java class
-		jclass cls = gEnv->FindClass("com/AndFlmsg/Modem");
+		jclass cls = gEnv->FindClass("com/andflmsg/Modem");
 		//Find the static Java method (see signature)
 		jmethodID mid = gEnv->GetStaticMethodID(cls, "updatePicture", "([II)V");
 		//Create a Java array and copy the C++ array into it
@@ -366,7 +366,7 @@ void txModulate(double *buffer, int len) {
 	audioBufferIndex += len;
 	if (audioBufferIndex > 2000) {//2000/8000 = 1/4 second of sound samples at 8Khz audio
 		//Find the Java class
-		jclass cls = gEnv->FindClass("com/AndFlmsg/Modem");
+		jclass cls = gEnv->FindClass("com/andflmsg/Modem");
 		//Find the static Java method (see signature)
 		jmethodID mid = gEnv->GetStaticMethodID(cls, "txModulate", "([DI)V");
 		//Create a Java array and copy the C++ array into it
@@ -386,7 +386,7 @@ void txModulate(double *buffer, int len) {
 void flushTxSoundBuffer() {
 	if (audioBufferIndex > 0) {
 		//Find the Java class
-		jclass cls = gEnv->FindClass("com/AndFlmsg/Modem");
+		jclass cls = gEnv->FindClass("com/andflmsg/Modem");
 		//Find the static Java method (see signature)
 		jmethodID mid = gEnv->GetStaticMethodID(cls, "txModulate", "([DI)V");
 		//Create a Java array and copy the C++ array into it
@@ -443,7 +443,7 @@ extern void change_CModem(int modemCode, double newFrequency) {
 
 //Save Tx thread environment
 extern "C" JNIEXPORT void
-Java_com_AndFlmsg_Modem_saveEnv( JNIEnv* env, jclass thishere)
+Java_com_andflmsg_Modem_saveEnv( JNIEnv* env, jclass thishere)
 {
 	gEnv = env;
 }
@@ -451,7 +451,7 @@ Java_com_AndFlmsg_Modem_saveEnv( JNIEnv* env, jclass thishere)
 
 //Fast modem change (for Txing image for example) change_CModem
 extern "C" JNIEXPORT void
-Java_com_AndFlmsg_Modem_changeCModem( JNIEnv* env, jclass thishere, jint modemCode, jdouble newFrequency)
+Java_com_andflmsg_Modem_changeCModem( JNIEnv* env, jclass thishere, jint modemCode, jdouble newFrequency)
 {
 	gEnv = env;
 
@@ -462,7 +462,7 @@ Java_com_AndFlmsg_Modem_changeCModem( JNIEnv* env, jclass thishere, jint modemCo
 
 //Creates the RSID receive Modem
 extern "C" JNIEXPORT jstring
-Java_com_AndFlmsg_Modem_createRsidModem(JNIEnv* env, jclass thishere) {
+Java_com_andflmsg_Modem_createRsidModem(JNIEnv* env, jclass thishere) {
 	//Save environment if we need to call the preference methods in Java
 	gEnv = env;
 	gJobject = thishere;
@@ -483,7 +483,7 @@ Java_com_AndFlmsg_Modem_createRsidModem(JNIEnv* env, jclass thishere) {
 
 //Returns an array of modem names (uses the RSID list in rsid_def.cxx)
 extern "C" JNIEXPORT jobjectArray
-Java_com_AndFlmsg_Modem_getModemCapListString(JNIEnv* env, jclass thishere)
+Java_com_andflmsg_Modem_getModemCapListString(JNIEnv* env, jclass thishere)
 {
 	char *modeCapListString[MAXMODES];
 	jobjectArray returnedArray;
@@ -517,7 +517,7 @@ Java_com_AndFlmsg_Modem_getModemCapListString(JNIEnv* env, jclass thishere)
 
 //Returns an array of modem codes (uses the RSID list in rsid_def.cxx)
 extern "C" JNIEXPORT jintArray
-Java_com_AndFlmsg_Modem_getModemCapListInt(JNIEnv* env, jclass thishere)
+Java_com_andflmsg_Modem_getModemCapListInt(JNIEnv* env, jclass thishere)
 {
 
 	jintArray returnedArray;
@@ -553,7 +553,7 @@ Java_com_AndFlmsg_Modem_getModemCapListInt(JNIEnv* env, jclass thishere)
 
 //Creates the requested modem in C++
 extern "C" JNIEXPORT jstring
-Java_com_AndFlmsg_Modem_createCModem( JNIEnv* env, jclass thishere,
+Java_com_andflmsg_Modem_createCModem( JNIEnv* env, jclass thishere,
 		jint modemCode)
 {
 	//Save environment if we need to call the preference methods in Java
@@ -590,7 +590,7 @@ Java_com_AndFlmsg_Modem_createCModem( JNIEnv* env, jclass thishere,
 
 //Initializes the RX section of the requested modem in C++
 extern "C" JNIEXPORT jstring
-Java_com_AndFlmsg_Modem_initCModem( JNIEnv* env, jclass thishere,
+Java_com_andflmsg_Modem_initCModem( JNIEnv* env, jclass thishere,
 		jdouble frequency)
 {
 	//Save environment if we need to call the preference methods in Java
@@ -618,7 +618,7 @@ Java_com_AndFlmsg_Modem_initCModem( JNIEnv* env, jclass thishere,
 
 //Processes the audio buffer through the current modem in C++
 extern "C" JNIEXPORT jstring
-Java_com_AndFlmsg_Modem_rxCProcess( JNIEnv* env, jclass thishere,
+Java_com_andflmsg_Modem_rxCProcess( JNIEnv* env, jclass thishere,
 		jshortArray myjbuffer, jint length)
 {
 	//Save environment if we need to call any methods in Java
@@ -649,7 +649,7 @@ Java_com_AndFlmsg_Modem_rxCProcess( JNIEnv* env, jclass thishere,
 
 //Updates the modem with the latest GUI squelch level
 extern "C" JNIEXPORT jint
-Java_com_AndFlmsg_Modem_setSquelchLevel( JNIEnv* env, jclass thishere,
+Java_com_andflmsg_Modem_setSquelchLevel( JNIEnv* env, jclass thishere,
 		jdouble squelchLevel)
 {
 	if ( active_modem != NULL) {
@@ -661,7 +661,7 @@ Java_com_AndFlmsg_Modem_setSquelchLevel( JNIEnv* env, jclass thishere,
 
 //Returns the latest signal metric from the current modem in C++
 extern "C" JNIEXPORT jdouble
-Java_com_AndFlmsg_Modem_getMetric( JNIEnv* env, jclass thishere)
+Java_com_andflmsg_Modem_getMetric( JNIEnv* env, jclass thishere)
 {
 	double metric = 0.0;
 	if ( active_modem != NULL) {
@@ -672,7 +672,7 @@ Java_com_AndFlmsg_Modem_getMetric( JNIEnv* env, jclass thishere)
 
 //Processes the audio buffer through the RSID modem
 extern "C" JNIEXPORT jstring
-Java_com_AndFlmsg_Modem_RsidCModemReceive( JNIEnv* env, jclass thishere,
+Java_com_andflmsg_Modem_RsidCModemReceive( JNIEnv* env, jclass thishere,
 		jfloatArray myfbuffer, jint length, jboolean doSearch)
 {
 	//Save environment if we need to call any methods in Java
@@ -697,14 +697,14 @@ Java_com_AndFlmsg_Modem_RsidCModemReceive( JNIEnv* env, jclass thishere,
 
 //Returns the current modem frequency (for waterfall tracking after RSID)
 extern "C" JNIEXPORT jdouble
-Java_com_AndFlmsg_Modem_getCurrentFrequency( JNIEnv* env, jclass thishere)
+Java_com_andflmsg_Modem_getCurrentFrequency( JNIEnv* env, jclass thishere)
 {
 	return active_modem->get_freq();
 }
 
 //Returns the current mode (for updating the Java side)
 extern "C" JNIEXPORT jint
-Java_com_AndFlmsg_Modem_getCurrentMode( JNIEnv* env, jclass thishere)
+Java_com_andflmsg_Modem_getCurrentMode( JNIEnv* env, jclass thishere)
 {
 	return active_modem->get_mode();
 }
@@ -712,7 +712,7 @@ Java_com_AndFlmsg_Modem_getCurrentMode( JNIEnv* env, jclass thishere)
 //not used - check code before use
 //Returns the decoded characters resulting from the flushing of the rx pipe on RSID rx of new modem
 extern "C" JNIEXPORT jint
-Java_com_AndFlmsg_Modem_getFlushedRxCharacters( JNIEnv* env, jclass thishere)
+Java_com_andflmsg_Modem_getFlushedRxCharacters( JNIEnv* env, jclass thishere)
 {
 	return active_modem->get_mode();
 }
@@ -726,7 +726,7 @@ Java_com_AndFlmsg_Modem_getFlushedRxCharacters( JNIEnv* env, jclass thishere)
 
 //Send RSID of current mode
 extern "C" JNIEXPORT void
-Java_com_AndFlmsg_Modem_txRSID(JNIEnv* env, jclass thishere)
+Java_com_andflmsg_Modem_txRSID(JNIEnv* env, jclass thishere)
 {
 	//Save environment if we need to call any methods in Java
 	gEnv = env;
@@ -740,7 +740,7 @@ Java_com_AndFlmsg_Modem_txRSID(JNIEnv* env, jclass thishere)
 
 //Initializes the TX section of the requested modem in C++
 extern "C" JNIEXPORT jstring
-Java_com_AndFlmsg_Modem_txInit( JNIEnv* env, jclass thishere,
+Java_com_andflmsg_Modem_txInit( JNIEnv* env, jclass thishere,
 		jdouble frequency)
 {
 	//Save environment if we need to call any methods in Java
@@ -765,7 +765,7 @@ Java_com_AndFlmsg_Modem_txInit( JNIEnv* env, jclass thishere,
 
 //Processes the data buffer for TX through the current modem in C++
 extern "C" JNIEXPORT jboolean
-Java_com_AndFlmsg_Modem_txCProcess( JNIEnv* env, jclass thishere,
+Java_com_andflmsg_Modem_txCProcess( JNIEnv* env, jclass thishere,
 		jbyteArray myjbuffer, jint length)
 {
 	//Save environment if we need to call any methods in Java
@@ -804,7 +804,7 @@ Java_com_AndFlmsg_Modem_txCProcess( JNIEnv* env, jclass thishere,
 
 //Returns the percent progress of TXing the buffer in characters (not time)
 extern "C" JNIEXPORT jint
-Java_com_AndFlmsg_Modem_getTxProgressPercent( JNIEnv* env, jclass thishere)
+Java_com_andflmsg_Modem_getTxProgressPercent( JNIEnv* env, jclass thishere)
 {
 	int progressRatio = 0;
 	if (txDataBufferLength > 0)
@@ -815,7 +815,7 @@ Java_com_AndFlmsg_Modem_getTxProgressPercent( JNIEnv* env, jclass thishere)
 
 //Returns the percent progress of TXing the buffer in characters (not time)
 extern "C" JNIEXPORT void
-Java_com_AndFlmsg_Modem_setSlowCpuFlag( JNIEnv* env, jclass thishere,
+Java_com_andflmsg_Modem_setSlowCpuFlag( JNIEnv* env, jclass thishere,
 		jboolean mSlowCpu)
 {
 	progdefaults.slowcpu = mSlowCpu;
@@ -825,7 +825,7 @@ Java_com_AndFlmsg_Modem_setSlowCpuFlag( JNIEnv* env, jclass thishere,
 
 //Processes the picture data buffer for TX through the current MFSK modem in C++
 extern "C" JNIEXPORT void
-Java_com_AndFlmsg_Modem_txPicture( JNIEnv* env, jclass thishere,
+Java_com_andflmsg_Modem_txPicture( JNIEnv* env, jclass thishere,
 		jbyteArray txPictureBuffer, jint txPictureWidth, jint txPictureHeight,
 		jint txPictureTxSpeed, jint txPictureColour)
 {

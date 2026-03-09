@@ -22,7 +22,7 @@
 // ----------------------------------------------------------------------------
 
 
-package com.AndFlmsg;
+package com.andflmsg;
 
 public class mfskVaricode {
     /*
