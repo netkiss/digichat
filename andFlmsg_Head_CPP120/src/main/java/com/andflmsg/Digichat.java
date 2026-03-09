@@ -1,5 +1,5 @@
 /*
- * AndFlmsg.java
+ * Digichat.java
  *
  * Copyright (C) 2014 John Douyere (VK2ETA)
  *
@@ -145,14 +145,14 @@ import com.hoho.android.usbserial.driver.UsbSerialProber;
 import static android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION;
 import static android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
 
-//import com.AndFlmsg.ui.login.EmailLoginActivity;
+//import com.Digichat.ui.login.EmailLoginActivity;
 
 @SuppressLint("SetJavaScriptEnabled")
-public class AndFlmsg extends AppCompatActivity {
+public class Digichat extends AppCompatActivity {
 
     public static Context myContext;
 
-    public static AndFlmsg myInstance = null;
+    public static Digichat myInstance = null;
 
     private static boolean havePassedAllPermissionsTest = false;
 
@@ -336,7 +336,7 @@ public class AndFlmsg extends AppCompatActivity {
     public static OnSharedPreferenceChangeListener splistener;
 
     //USB serial interface
-    private static final String ACTION_USB_PERMISSION = "com.AndFlmsg.USB_PERMISSION";
+    private static final String ACTION_USB_PERMISSION = "com.Digichat.USB_PERMISSION";
     public static UsbSerialPort usbSerialPort = null;
     public enum UsbPermission { Unknown, Requested, Granted, Denied };
     public static UsbPermission usbPermission = UsbPermission.Unknown;
@@ -368,21 +368,21 @@ public class AndFlmsg extends AppCompatActivity {
                         //		    myWindow.setTitleColor(Color.YELLOW);
                         ((AppCompatActivity) myContext).getSupportActionBar().setTitle((Html.fromHtml("<font color=\"#FFFF00\">"
                                 //Remove app name to make space for more information
-                                // + "AndFlmsg- " + Modem.modemCapListString[mIndex] + " - " + Processor.Status + AndFlmsg.txMessageCount
-                                + Modem.modemCapListString[mIndex] + " - " + Processor.Status + AndFlmsg.txMessageCount
-                                + AndFlmsg.txProgressCount
+                                // + "Digichat- " + Modem.modemCapListString[mIndex] + " - " + Processor.Status + Digichat.txMessageCount
+                                + Modem.modemCapListString[mIndex] + " - " + Processor.Status + Digichat.txMessageCount
+                                + Digichat.txProgressCount
                                 + "</font>")));
                     } else {
                         //		    myWindow.setTitleColor(Color.CYAN);
                         ((AppCompatActivity) myContext).getSupportActionBar().setTitle((Html.fromHtml("<font color=\"#33D6FF\">" +
                                 //Remove app name to make space for more information
-                                //"AndFlmsg-" + Modem.modemCapListString[mIndex] + " - " + Processor.Status + "</font>")));
+                                //"Digichat-" + Modem.modemCapListString[mIndex] + " - " + Processor.Status + "</font>")));
                                 Modem.modemCapListString[mIndex] + " - " + Processor.Status + "</font>")));
                         txProgressCount = ""; //Reset percent complete of file TX
                     }
                 } else {
                     ((AppCompatActivity) myContext).getSupportActionBar().setTitle((Html.fromHtml("<font color=\"#FFFFFF\">" +
-                            //+ "AndFlmsg - Modem OFF" + "</font>")));
+                            //+ "Digichat - Modem OFF" + "</font>")));
                             "Modem OFF" + "</font>")));
                 }
             } catch (Throwable x) {
@@ -553,7 +553,7 @@ public class AndFlmsg extends AppCompatActivity {
     public static final Runnable updateMfskPicture = new Runnable() {
         public void run() {
             //Update displayed bitmap
-            ImageView imageView = (ImageView) AndFlmsg.pwLayout.findViewById(R.id.imageView1);
+            ImageView imageView = (ImageView) Digichat.pwLayout.findViewById(R.id.imageView1);
             if (imageView != null) {
                 imageView.setImageBitmap(Modem.picBitmap);
             }
@@ -572,19 +572,19 @@ public class AndFlmsg extends AppCompatActivity {
                 // Log.v(TAG, " CALL_STATE_RINGING");
                 // If using the bluetooth interface for the digital link,
                 // disable it otherwise the phone call will use it.
-                if (AndFlmsg.toBluetooth) {
-                    AndFlmsg.toBluetooth = false;
-                    AndFlmsg.mAudioManager.setMode(AudioManager.MODE_NORMAL);
+                if (Digichat.toBluetooth) {
+                    Digichat.toBluetooth = false;
+                    Digichat.mAudioManager.setMode(AudioManager.MODE_NORMAL);
                     if (android.os.Build.VERSION.SDK_INT > 8) { // Froyo
                         // bug
-                        AndFlmsg.mAudioManager.stopBluetoothSco();
-                        if (AndFlmsg.mBluetoothAdapter != null) {
-                            if (AndFlmsg.mBluetoothAdapter.isEnabled()) {
-                                AndFlmsg.mBluetoothAdapter.disable();
+                        Digichat.mAudioManager.stopBluetoothSco();
+                        if (Digichat.mBluetoothAdapter != null) {
+                            if (Digichat.mBluetoothAdapter.isEnabled()) {
+                                Digichat.mBluetoothAdapter.disable();
                             }
                         }
                     }
-                    AndFlmsg.mAudioManager.setBluetoothScoOn(false);
+                    Digichat.mAudioManager.setBluetoothScoOn(false);
                 }
             } else if (state == TelephonyManager.CALL_STATE_IDLE) {
                 // Log.v(TAG, " CALL_STATE_IDLE");
@@ -646,7 +646,7 @@ public class AndFlmsg extends AppCompatActivity {
                 if (Processor.TXActive && !Modem.modemIsTuning) {
                     int percent = Modem.getTxProgressPercent();
                     txProgressCount = ": " + Integer.toString(percent) + "%";
-                    AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+                    Digichat.mHandler.post(Digichat.updatetitle);
                 }
             }
         });
@@ -674,7 +674,7 @@ public class AndFlmsg extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        if (AndFlmsg.inFormDisplay) { //In "popup" screen displaying individual messages
+        if (Digichat.inFormDisplay) { //In "popup" screen displaying individual messages
 /*	    if (currentview != FORMSVIEW && currentview != TEMPLATESVIEW && currentview != DRAFTSVIEW ) {
         displayMessages(BOTTOM, currentview);
 	    } else { */
@@ -725,7 +725,7 @@ public class AndFlmsg extends AppCompatActivity {
             yDistance += (curY - lastY);
             lastX = curX;
             lastY = curY;
-            if (!AndFlmsg.inFormDisplay) {
+            if (!Digichat.inFormDisplay) {
                 if (Math.abs(xDistance) > Math.abs(yDistance) && Math.abs(velocityX) > 1500) {
                     navigateScreens((int) xDistance);
                     return false;
@@ -842,7 +842,7 @@ public class AndFlmsg extends AppCompatActivity {
 
     //Request permission from the user
     private void requestAllCriticalPermissions() {
-        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
+        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
         myAlertDialog.setMessage(getString(R.string.txt_PermissionsExplained));
         myAlertDialog.setCancelable(false);
         myAlertDialog.setPositiveButton(getString(R.string.bt_Continue), new DialogInterface.OnClickListener() {
@@ -966,7 +966,7 @@ public class AndFlmsg extends AppCompatActivity {
 
 
         // Get a static copy of the base Context
-        myContext = AndFlmsg.this;
+        myContext = Digichat.this;
 
         // Get a static copy of the activity instance
         this.myInstance = this;
@@ -976,9 +976,9 @@ public class AndFlmsg extends AppCompatActivity {
                 +
                 // "	   	<input type=\"button\" onclick=\"queueForTx()\" value=\"Submit, Queue &#10;for TX\" />\n"
                 // +
-                "		<input type=\"button\" onclick=\"saveToOutbox('New')\" value=\"" + AndFlmsg.myContext.getString(R.string.bt_SaveToOutbox) + "\" />\n"
-                + "		<input type=\"button\" onclick=\"saveToDrafts('New')\" value=\"" + AndFlmsg.myContext.getString(R.string.bt_SaveToDrafts) + "\" />\n"
-                + "	   	<input type=\"button\" onclick=\"saveAsTemplate('New')\" value=\"" + AndFlmsg.myContext.getString(R.string.bt_SaveToTemplates) + "\" /><br><br>\n"
+                "		<input type=\"button\" onclick=\"saveToOutbox('New')\" value=\"" + Digichat.myContext.getString(R.string.bt_SaveToOutbox) + "\" />\n"
+                + "		<input type=\"button\" onclick=\"saveToDrafts('New')\" value=\"" + Digichat.myContext.getString(R.string.bt_SaveToDrafts) + "\" />\n"
+                + "	   	<input type=\"button\" onclick=\"saveAsTemplate('New')\" value=\"" + Digichat.myContext.getString(R.string.bt_SaveToTemplates) + "\" /><br><br>\n"
                 +
                 // "		<input type=\"button\" onclick=\"discardInput('New')\" value=\"Discard\" />\n"
                 // +
@@ -988,9 +988,9 @@ public class AndFlmsg extends AppCompatActivity {
                 +
                 // "	   	<input type=\"button\" onclick=\"queueForTx('Existing')\" value=\"Submit, Queue &#10;for TX\" />\n"
                 // +
-                "		<input type=\"button\" onclick=\"saveToOutbox('Existing')\" value=\"" + AndFlmsg.myContext.getString(R.string.bt_SaveToOutbox) + "\" />\n"
-                + "		<input type=\"button\" onclick=\"saveToDrafts('Existing')\" value=\"" + AndFlmsg.myContext.getString(R.string.bt_SaveToDrafts) + "\" />\n"
-                + "	   	<input type=\"button\" onclick=\"saveAsTemplate('Existing')\" value=\"" + AndFlmsg.myContext.getString(R.string.bt_SaveToTemplates) + "\" /><br><br>\n"
+                "		<input type=\"button\" onclick=\"saveToOutbox('Existing')\" value=\"" + Digichat.myContext.getString(R.string.bt_SaveToOutbox) + "\" />\n"
+                + "		<input type=\"button\" onclick=\"saveToDrafts('Existing')\" value=\"" + Digichat.myContext.getString(R.string.bt_SaveToDrafts) + "\" />\n"
+                + "	   	<input type=\"button\" onclick=\"saveAsTemplate('Existing')\" value=\"" + Digichat.myContext.getString(R.string.bt_SaveToTemplates) + "\" /><br><br>\n"
                 +
                 // "		<input type=\"button\" onclick=\"discardInput('Existing')\" value=\"Discard\" />\n"
                 // +
@@ -1052,7 +1052,7 @@ public class AndFlmsg extends AppCompatActivity {
         mGesture = new GestureDetector(this, mOnGesture);
 
         // Initialize Toast for use in the Toast display routines below
-        myToast = Toast.makeText(AndFlmsg.this, "", Toast.LENGTH_SHORT);
+        myToast = Toast.makeText(Digichat.this, "", Toast.LENGTH_SHORT);
 
         // Debug
         // middleToastText("ONCREATE CALLED");
@@ -1085,7 +1085,7 @@ public class AndFlmsg extends AppCompatActivity {
                     //Same as above
                     //topToastText(getString(R.string.txt_BTDisconnected));
                 } else if (ACTION_USB_PERMISSION.equals(action) || INTENT_ACTION_GRANT_USB.equals(intent.getAction())) {
-                    synchronized (AndFlmsg.lockUSB) {
+                    synchronized (Digichat.lockUSB) {
                         //middleToastText("Authorisation requested");
                         UsbDevice device = (UsbDevice)intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
 
@@ -1141,7 +1141,7 @@ public class AndFlmsg extends AppCompatActivity {
                         if (NmeaArray[0].equals("$GPGGA")) {
                             // debug
                             // Processor.Terminalwindow += "\n NMEA is :"+nmea;
-                            // AndFlmsg.mHandler.post(AndFlmsg.addtoTerminal);
+                            // Digichat.mHandler.post(Digichat.addtoTerminal);
                             if (NmeaArray[1].indexOf(".") > 4) {
                                 String GpsTime = NmeaArray[1].substring(0, NmeaArray[1].indexOf("."));
                                 GPSTimeAcquired = true; // Mark that we have
@@ -1242,7 +1242,7 @@ public class AndFlmsg extends AppCompatActivity {
             if (ProcessorON) {
                 if (Modem.modemState == Modem.RXMODEMRUNNING) {
                     Modem.stopRxModem();
-                    stopService(new Intent(AndFlmsg.this, Processor.class));
+                    stopService(new Intent(Digichat.this, Processor.class));
                     ProcessorON = false;
                     // Force garbage collection to prevent Out Of Memory errors
                     // on small RAM devices
@@ -1268,7 +1268,7 @@ public class AndFlmsg extends AppCompatActivity {
             Processor.RxModem = Processor.TxModem = Modem.
                     customModeListInt[Modem.getModeIndex(Processor.RxModem)];
 
-            startService(new Intent(AndFlmsg.this, Processor.class));
+            startService(new Intent(Digichat.this, Processor.class));
             ProcessorON = true;
 
             // Finally, if we were on the modem screen AND we come back to it,
@@ -1278,7 +1278,7 @@ public class AndFlmsg extends AppCompatActivity {
             }
         } else { // start if not ON yet AND we haven't paused the modem manually
             if (!ProcessorON && !modemPaused) {
-                String NOTIFICATION_CHANNEL_ID = "com.AndFlmsg";
+                String NOTIFICATION_CHANNEL_ID = "com.Digichat";
                 String channelName = "Background Modem";
                 NotificationChannel chan = null;
                 NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID);
@@ -1300,14 +1300,14 @@ public class AndFlmsg extends AppCompatActivity {
                         .setContentText(getString(R.string.txt_FldigiModemOn))
                         .setOngoing(true);
                 // Creates an explicit intent for an Activity in your app
-                Intent notificationIntent = new Intent(this, AndFlmsg.class);
+                Intent notificationIntent = new Intent(this, Digichat.class);
                 notificationIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP
                         | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 //Google: The stack builder object will contain an artificial back stack for the started Activity.
                 // This ensures that navigating backward from the Activity leads out of your application to the Home screen.
                 TaskStackBuilder stackBuilder = TaskStackBuilder.create(this);
                 // Adds the back stack for the Intent (but not the Intent itself)
-                stackBuilder.addParentStack(AndFlmsg.class);
+                stackBuilder.addParentStack(Digichat.class);
                 // Adds the Intent that starts the Activity to the top of the stack
                 stackBuilder.addNextIntent(notificationIntent);
                 PendingIntent pIntent =
@@ -1320,11 +1320,11 @@ public class AndFlmsg extends AppCompatActivity {
                 // Force garbage collection to prevent Out Of Memory errors on
                 // small RAM devices
                 System.gc();
-                startService(new Intent(AndFlmsg.this, Processor.class));
+                startService(new Intent(Digichat.this, Processor.class));
                 ProcessorON = true;
             }
         }
-        AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+        Digichat.mHandler.post(Digichat.updatetitle);
 
     }
 
@@ -1341,11 +1341,11 @@ public class AndFlmsg extends AppCompatActivity {
         if (updateCsvField) {
             //escape characters as we display in a Webview
             //Done on the activityResult csvData = Message.escape(csvData);
-            AndFlmsg.this.runOnUiThread(new Runnable() {
+            Digichat.this.runOnUiThread(new Runnable() {
                 public void run() {
                     mWebView.loadUrl("javascript:setField('" + ":mg:" + "','" + csvData + "')");
                     //Reset field to make sure
-                    AndFlmsg.csvData = "";
+                    Digichat.csvData = "";
                 }
             });
             //Reset update flag for subsequent calls of onResume
@@ -1428,11 +1428,11 @@ public class AndFlmsg extends AppCompatActivity {
      * super.onConfigurationChanged(newConfig);
      *
      * if (newConfig.orientation == Configuration.ORIENTATION_PORTRAIT) { if
-     * (AndFlmsg.pw != null) { Display display = ((WindowManager)
+     * (Digichat.pw != null) { Display display = ((WindowManager)
      * getSystemService(WINDOW_SERVICE)).getDefaultDisplay(); int winWidth =
      * display.getWidth(); int winHeight = display.getHeight();
      * pw.update(winWidth, winHeight); } } if (newConfig.orientation ==
-     * Configuration.ORIENTATION_LANDSCAPE) { if (AndFlmsg.pw != null) { Display
+     * Configuration.ORIENTATION_LANDSCAPE) { if (Digichat.pw != null) { Display
      * display = ((WindowManager)
      * getSystemService(WINDOW_SERVICE)).getDefaultDisplay(); int winWidth =
      * display.getWidth(); int winHeight = display.getHeight();
@@ -1647,10 +1647,10 @@ public class AndFlmsg extends AppCompatActivity {
         //debugging only
         //Message.addEntryToLog(Message.dateTimeStamp() + "Done 'deleteFile'");
         //Ensure we are using the right env variable for this TX thread
-        Message.addEntryToLog(Message.dateTimeStamp() + " - " + AndFlmsg.myContext.getString(R.string.txt_SentMessagefile)
+        Message.addEntryToLog(Message.dateTimeStamp() + " - " + Digichat.myContext.getString(R.string.txt_SentMessagefile)
                 + ": " + lastSharedFileName);
         lastSharedFileName = ""; //Reset file name
-        Thread displayMessagesThread = new Thread(AndFlmsg.displayMessagesRunnable);
+        Thread displayMessagesThread = new Thread(Digichat.displayMessagesRunnable);
         displayMessagesThread.start();
     }
 
@@ -1750,10 +1750,10 @@ public class AndFlmsg extends AppCompatActivity {
                         imageFullFilePath = outputFilePath;
                     } else {
                         //selectedImageUri = data == null ? null : data.getData();
-                        imageFullFilePath = getPath(AndFlmsg.myContext, data.getData()); //.getPath(); //getPath(AndFlmsg.myContext, selectedImageUri);
+                        imageFullFilePath = getPath(Digichat.myContext, data.getData()); //.getPath(); //getPath(Digichat.myContext, selectedImageUri);
                     }
                     //Scale down image if likely to be too large (max megapixel size in User preference)
-                    //String imageFullFilePath = getPath(AndFlmsg.myContext, selectedImageUri);
+                    //String imageFullFilePath = getPath(Digichat.myContext, selectedImageUri);
                     BitmapFactory.Options bmOptions = new BitmapFactory.Options();
                     //Just get the size without the picture data
                     bmOptions.inJustDecodeBounds = true;
@@ -1935,9 +1935,9 @@ public class AndFlmsg extends AppCompatActivity {
                 //jsEncodedImageLine = Message.escape(jsEncodedImageLine);
 
                 //Update the fields in the UI thread
-                //final String myImageFile = "file://" + AndFlmsg.getPath(AndFlmsg.myContext, selectedImageUri);
+                //final String myImageFile = "file://" + Digichat.getPath(Digichat.myContext, selectedImageUri);
                 //getRealPathFromURI(selectedImageUri); ///.getLastPathSegment(); ///.getPath(); ////.toString();
-                ((Activity) AndFlmsg.myContext).runOnUiThread(new Runnable() {
+                ((Activity) Digichat.myContext).runOnUiThread(new Runnable() {
                     public void run() {
                         //Update the <IMG>.src image preview
                         //Since we use a temporary file, load with the compressed info, not the file name
@@ -2113,9 +2113,9 @@ public class AndFlmsg extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(
-                AndFlmsg.this);
+                Digichat.this);
         if(item.getItemId() == R.id.prefs) {
-            Intent OptionsActivity = new Intent(AndFlmsg.this,
+            Intent OptionsActivity = new Intent(Digichat.this,
                     myPreferences.class);
             startActivity(OptionsActivity);
         }
@@ -2150,7 +2150,7 @@ public class AndFlmsg extends AppCompatActivity {
             myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface dialog, int id) {
                     // First clear the flag
-                    SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
+                    SharedPreferences.Editor editor = Digichat.mysp.edit();
                     editor.putBoolean("HAVERUNONCEBEFORE", false);
                     // Commit the edits!
                     editor.commit();
@@ -2172,7 +2172,7 @@ public class AndFlmsg extends AppCompatActivity {
                             // Toast.makeText(this, "GoodBye", Toast.LENGTH_SHORT).show();
                             // Stop the Modem and Listening Service
                             if (ProcessorON) {
-                                stopService(new Intent(AndFlmsg.this,
+                                stopService(new Intent(Digichat.this,
                                         Processor.class));
                                 ProcessorON = false;
                             }
@@ -2322,7 +2322,7 @@ public class AndFlmsg extends AppCompatActivity {
     private void displayTerminal(int screenMovement) {
 
         //Ensure we reset the swipe action
-        AndFlmsg.inFormDisplay = false;
+        Digichat.inFormDisplay = false;
         /*
         // If we elected to use GPS time, start GPS listening now
         if (config.getPreferenceB("USEGPSTIME", false)) {
@@ -2352,7 +2352,7 @@ public class AndFlmsg extends AppCompatActivity {
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         }
         //VK2ETA Delay title update until after modem init (capability list is NULL)
-        //AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+        //Digichat.mHandler.post(Digichat.updatetitle);
 
         //VK2ETA Debug test
 //	setSupportProgressBarIndeterminateVisibility(true);
@@ -2362,9 +2362,9 @@ public class AndFlmsg extends AppCompatActivity {
 //	setSupportProgress(95);
 
         // If blank (on start), display version
-        final String welcomeString = "\n" + AndFlmsg.myContext.getString(R.string.txt_WelcomeToAndFlmsg) + " "
+        final String welcomeString = "\n" + Digichat.myContext.getString(R.string.txt_WelcomeToAndFlmsg) + " "
                 + Processor.version
-                + AndFlmsg.myContext.getString(R.string.txt_WelcomeIntro);
+                + Digichat.myContext.getString(R.string.txt_WelcomeIntro);
         if (TerminalBuffer.length() == 0 && !hasDisplayedWelcome) {
             TerminalBuffer = welcomeString;
         } else {
@@ -2378,7 +2378,7 @@ public class AndFlmsg extends AppCompatActivity {
         myTermTV.setText(TerminalBuffer);
         myTermSC = (ScrollView) findViewById(R.id.terminalscrollview);
         // update with whatever we have already accumulated then scroll
-        AndFlmsg.mHandler.post(AndFlmsg.addtoterminal);
+        Digichat.mHandler.post(Digichat.addtoterminal);
         // Advise which screen we are in
         middleToastText(getString(R.string.txt_TerminalScreen));
 
@@ -2544,7 +2544,7 @@ public class AndFlmsg extends AppCompatActivity {
 	    +
 	    // "	   	<input type=\"button\" onclick=\"queueForTx()\" value=\"Submit, Queue &#10;for TX\" />\n"
 	    // +
-	    "		<input type=\"button\" onclick=\"saveToOutbox('New')\" value=\"" + AndFlmsg.myContext.getString(R.string.bt_SaveToOutbox) + "\" />\n"
+	    "		<input type=\"button\" onclick=\"saveToOutbox('New')\" value=\"" + Digichat.myContext.getString(R.string.bt_SaveToOutbox) + "\" />\n"
 	    + "		<input type=\"button\" onclick=\"saveToDrafts('New')\" value=\"Submit, Save &#10;in Drafts\" />\n"
 	    + "	   	<input type=\"button\" onclick=\"saveAsTemplate('New')\" value=\"Submit, Save as &#10;Template\" /><br><br>\n"
 	    +
@@ -2581,7 +2581,7 @@ public class AndFlmsg extends AppCompatActivity {
 /* Not used anymore; kept for reference
  *
  Used with this calling section of code:
- 	     FileChooserDialog folderDialog = new FileChooserDialog(AndFlmsg.myContext);
+ 	     FileChooserDialog folderDialog = new FileChooserDialog(Digichat.myContext);
 	    folderDialog.loadFolder(Processor.HomePath +
 			Processor.Dirprefix + Processor.DirImages);
 	    folderDialog.setFolderMode(false);
@@ -2595,7 +2595,7 @@ public class AndFlmsg extends AppCompatActivity {
 	public void onFileSelected(Dialog source, File file) {
 	    source.hide();
 	    final File myImageFile = file;
-	    ((Activity) AndFlmsg.myContext).runOnUiThread(new Runnable() {
+	    ((Activity) Digichat.myContext).runOnUiThread(new Runnable() {
 		public void run() {
 		    String jsAction = "javascript:setSource('"
 			    + _imgFieldToUpdate + "','" + "file://" + myImageFile.getAbsoluteFile().getAbsolutePath() + "')";
@@ -2607,7 +2607,7 @@ public class AndFlmsg extends AppCompatActivity {
 	}
 	public void onFileSelected(Dialog source, File folder, String name) {
 	    source.hide();
-	    Toast toast = Toast.makeText(AndFlmsg.myContext, "ERROR: Should not ask to create file: " + folder.getName() + "/" + name, Toast.LENGTH_LONG);
+	    Toast toast = Toast.makeText(Digichat.myContext, "ERROR: Should not ask to create file: " + folder.getName() + "/" + name, Toast.LENGTH_LONG);
 	    toast.show();
 	}
     };
@@ -2758,7 +2758,7 @@ public class AndFlmsg extends AppCompatActivity {
             checkFieldToUpdate = checkFieldName;
             msgFieldToUpdate = msgFieldName;
             formattedMsg = Message.gettxtrgmsg();
-            AndFlmsg.this.runOnUiThread(new Runnable() {
+            Digichat.this.runOnUiThread(new Runnable() {
                 public void run() {
                     mWebView.loadUrl("javascript:setField('"
                             + checkFieldToUpdate + "','" + checkField + "')");
@@ -2998,7 +2998,7 @@ public class AndFlmsg extends AppCompatActivity {
 
         public backgroundFormatForDisplay(String mDir) {
             workingDir = mDir;
-            // progress = new ProgressDialog(AndFlmsg.myContext);
+            // progress = new ProgressDialog(Digichat.myContext);
         }
 
         @Override
@@ -3030,7 +3030,7 @@ public class AndFlmsg extends AppCompatActivity {
                 myButton.setOnClickListener(new OnClickListener() {
                     public void onClick(View v) {
                         //Prompt to confirm that we will overwrite forms in the DisplayForms and EntryForms folders
-                        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
+                        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
                         myAlertDialog.setMessage("This will install the received form in the DisplayForms and EntryForms folders, OVERWRITTING any existing forms. Proceed?");
                         myAlertDialog.setCancelable(false);
                         myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
@@ -3066,7 +3066,7 @@ public class AndFlmsg extends AppCompatActivity {
         // ProgressDialog progress;
 
         public backgroundNewFormDisplay() {
-            // progress = new ProgressDialog(AndFlmsg.myContext);
+            // progress = new ProgressDialog(Digichat.myContext);
         }
 
         @Override
@@ -3134,7 +3134,7 @@ public class AndFlmsg extends AppCompatActivity {
         public backgroundFormatForEditing(String mDir, String mInjectString) {
             workingDir = mDir;
             injectJS = mInjectString;
-            // progress = new ProgressDialog(AndFlmsg.myContext);
+            // progress = new ProgressDialog(Digichat.myContext);
         }
 
         @Override
@@ -3181,7 +3181,7 @@ public class AndFlmsg extends AppCompatActivity {
                     // Re-display the lists in case we deleted or moved an item
                     displayMessages(BOTTOM, currentview);
                     // Update the title if we changed the mode (in Outbox view)
-                    AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+                    Digichat.mHandler.post(Digichat.updatetitle);
                 }
             });
         }
@@ -3195,7 +3195,7 @@ public class AndFlmsg extends AppCompatActivity {
                 // Return to lists display
                 displayMessages(BOTTOM, currentview);
                 // Update the title if we changed the mode (in Outbox view)
-                AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+                Digichat.mHandler.post(Digichat.updatetitle);
             }
         });
     }
@@ -3205,8 +3205,8 @@ public class AndFlmsg extends AppCompatActivity {
     private void showArlMsgsDialog(String msgField) {
         final String fieldToUpdate = msgField;
         AlertDialog.Builder myAlertDialogBuilder = new AlertDialog.Builder(
-                AndFlmsg.this);
-        LayoutInflater myLi = LayoutInflater.from(AndFlmsg.this);
+                Digichat.this);
+        LayoutInflater myLi = LayoutInflater.from(Digichat.this);
         final View arlMsgsView = myLi.inflate(R.layout.arlmsgsdialog, null);
         myAlertDialogBuilder.setView(arlMsgsView);
         myAlertDialogBuilder.setMessage(getString(R.string.txt_SelectAnARLmessage));
@@ -3241,7 +3241,7 @@ public class AndFlmsg extends AppCompatActivity {
                             arlMsg += arlMsgParameters;
                         }
                         // Call a Javascript on the webview to add to the arl text field
-                        AndFlmsg.this.runOnUiThread(new Runnable() {
+                        Digichat.this.runOnUiThread(new Runnable() {
                             public void run() {
                                 mWebView.loadUrl("javascript:appendToField('" + fieldToUpdate + "',' ARL "
                                         + arlMsg + "')");
@@ -3271,7 +3271,7 @@ public class AndFlmsg extends AppCompatActivity {
             }
         }
 
-        ArrayAdapter<String> adp = new ArrayAdapter<String>(AndFlmsg.this,
+        ArrayAdapter<String> adp = new ArrayAdapter<String>(Digichat.this,
                 R.layout.multilinespinnerdropdownitem, arlMsgsList);
         spinner.setAdapter(adp);
         spinner.setVisibility(View.VISIBLE);
@@ -3344,8 +3344,8 @@ public class AndFlmsg extends AppCompatActivity {
     private void showArlHxDialog(String hxField) {
         final String fieldToUpdate = hxField;
         AlertDialog.Builder myAlertDialogBuilder = new AlertDialog.Builder(
-                AndFlmsg.this);
-        LayoutInflater myLi = LayoutInflater.from(AndFlmsg.this);
+                Digichat.this);
+        LayoutInflater myLi = LayoutInflater.from(Digichat.this);
         final View arlMsgsView = myLi.inflate(R.layout.arlhxdialog, null);
         myAlertDialogBuilder.setView(arlMsgsView);
         myAlertDialogBuilder.setMessage(getString(R.string.txt_SelectARLDeliveryCodes));
@@ -3357,7 +3357,7 @@ public class AndFlmsg extends AppCompatActivity {
                                 .findViewById(R.id.hxfield);
                         // Call a Javascript on the webview to add to the arl
                         // text field
-                        AndFlmsg.this.runOnUiThread(new Runnable() {
+                        Digichat.this.runOnUiThread(new Runnable() {
                             public void run() {
                                 mWebView.loadUrl("javascript:appendToField('"
                                         + fieldToUpdate + "','"
@@ -3388,7 +3388,7 @@ public class AndFlmsg extends AppCompatActivity {
             }
         }
 
-        ArrayAdapter<String> adp = new ArrayAdapter<String>(AndFlmsg.this,
+        ArrayAdapter<String> adp = new ArrayAdapter<String>(Digichat.this,
                 R.layout.multilinespinnerdropdownitem, arlMsgsList);
         spinner.setAdapter(adp);
         spinner.setVisibility(View.VISIBLE);
@@ -3425,7 +3425,7 @@ public class AndFlmsg extends AppCompatActivity {
     private void displayMessages(int screenAnimation, int msgScreen) {
 
         //Ensure we reset the swipe action
-        AndFlmsg.inFormDisplay = false;
+        Digichat.inFormDisplay = false;
 
         setContentView(R.layout.messages);
         screenAnimation((ViewGroup) findViewById(R.id.mailscreen),
@@ -3440,7 +3440,7 @@ public class AndFlmsg extends AppCompatActivity {
         currentview = msgScreen;
         lastMsgScreen = currentview; // remember which message folder we were in
         //We are not in a single form dislay screen
-        AndFlmsg.inFormDisplay = false;
+        Digichat.inFormDisplay = false;
 
         switch (msgScreen) {
             case INBOXVIEW:
@@ -3522,8 +3522,8 @@ public class AndFlmsg extends AppCompatActivity {
                                 public void onClick(View v) {
                                     //Prompt for sharing format
                                     sharingAction = FORPRINTING; //To match the default in the sharedialog layout
-                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
-                                    myAlertDialog.setView(((Activity) AndFlmsg.myContext).getLayoutInflater()
+                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
+                                    myAlertDialog.setView(((Activity) Digichat.myContext).getLayoutInflater()
                                             .inflate(R.layout.sharedialog, null));
                                     myAlertDialog.setPositiveButton(getString(R.string.txt_HTML), new DialogInterface.OnClickListener() {
                                         public void onClick(DialogInterface dialog, int id) {
@@ -3565,7 +3565,7 @@ public class AndFlmsg extends AppCompatActivity {
                                 public void onClick(View v) {
                                     String newFileName = "Copy_of_" + mFileName;
                                     if (Message.copyAnyFile(Processor.DirInbox, mFileName, Processor.DirDrafts, newFileName)) {
-                                        AndFlmsg.middleToastText(getString(R.string.txt_CopiedFile) + ": " + mFileName
+                                        Digichat.middleToastText(getString(R.string.txt_CopiedFile) + ": " + mFileName
                                                 + " " + getString(R.string.txt_ToDraftsFolderAs) + " " + newFileName + "\n");
                                     }
                                 }
@@ -3576,7 +3576,7 @@ public class AndFlmsg extends AppCompatActivity {
                             myButton.setOnClickListener(new OnClickListener() {
                                 public void onClick(View v) {
                                     if (Message.copyAnyFile(Processor.DirInbox, mFileName, Processor.DirOutbox, mFileName)) {
-                                        AndFlmsg.middleToastText(getString(R.string.txt_CopiedFile) + ": "
+                                        Digichat.middleToastText(getString(R.string.txt_CopiedFile) + ": "
                                                 + mFileName + getString(R.string.txt_ToOutboxFolder) + "\n");
                                     }
                                 }
@@ -3586,7 +3586,7 @@ public class AndFlmsg extends AppCompatActivity {
                             setTextSize(myButton);
                             myButton.setOnClickListener(new OnClickListener() {
                                 public void onClick(View v) {
-                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
+                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
                                     myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteMessage));
                                     myAlertDialog.setCancelable(false);
                                     myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
@@ -3673,7 +3673,7 @@ public class AndFlmsg extends AppCompatActivity {
                                     //    transfering pre-defined aka "hard-coded" forms without editing them first.
                                     if (Message.isCustomForm(Message.getExtension(Message.formName, false))) {
                                         //Prompt to confirm that we want to send the raw form, not to submit the data entered
-                                        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
+                                        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
                                         myAlertDialog.setMessage(getString(R.string.txt_WarningSharingFormOnly));
                                         myAlertDialog.setCancelable(false);
                                         myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
@@ -3714,7 +3714,7 @@ public class AndFlmsg extends AppCompatActivity {
                                         myAlertDialog.show();
                                     } else {
                                         //Let the user know that we can't transfer that form
-                                        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
+                                        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
                                         myAlertDialog.setMessage(getString(R.string.txt_SorryHardCodedForm));
                                         myAlertDialog.setCancelable(false);
                                         myAlertDialog.setNegativeButton(getString(R.string.txt_Ok), new DialogInterface.OnClickListener() {
@@ -3739,7 +3739,7 @@ public class AndFlmsg extends AppCompatActivity {
                             setTextSize(myButton);
                             // JD check if warranted or not
                             // Prevent thread exception
-                            Activity activityBaseContext = AndFlmsg.this;
+                            Activity activityBaseContext = Digichat.this;
                             while (activityBaseContext.getParent() != null) {
                                 Log.i("ActivityTree", activityBaseContext.getClass().getSimpleName());
                                 activityBaseContext = activityBaseContext.getParent();
@@ -3803,7 +3803,7 @@ public class AndFlmsg extends AppCompatActivity {
                             myButton.setOnClickListener(new OnClickListener() {
                                 public void onClick(View v) {
                                     AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(
-                                            AndFlmsg.this);
+                                            Digichat.this);
                                     myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteMessage));
                                     myAlertDialog.setCancelable(false);
                                     myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
@@ -3832,7 +3832,7 @@ public class AndFlmsg extends AppCompatActivity {
                             mWebView.getSettings().setJavaScriptEnabled(true);
                             mWebView.setWebViewClient(new WebViewClient()); // wouldn't work without this!
                             // mWebView.setWebChromeClient(new WebChromeClient());
-                            mWebView.addJavascriptInterface(new JavascriptAccess(AndFlmsg.myContext), "JavascriptAccess");
+                            mWebView.addJavascriptInterface(new JavascriptAccess(Digichat.myContext), "JavascriptAccess");
                             // Android horizontal scroll issue
                             mWebView.getSettings().setLoadWithOverviewMode(false);
                             mWebView.getSettings().setUseWideViewPort(true);
@@ -3878,7 +3878,7 @@ public class AndFlmsg extends AppCompatActivity {
                             setTextSize(myButton);
                             myButton.setOnClickListener(new OnClickListener() {
                                 public void onClick(View v) {
-                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
+                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
                                     myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteMessage));
                                     myAlertDialog.setCancelable(false);
                                     myAlertDialog.setPositiveButton(getString(R.string.txt_Yes),
@@ -3914,7 +3914,7 @@ public class AndFlmsg extends AppCompatActivity {
                             mWebView.getSettings().setUseWideViewPort(true);
                             //Prevent caching of pictures
                             mWebView.clearCache(false);
-                            mWebView.addJavascriptInterface(new JavascriptAccess(AndFlmsg.myContext),
+                            mWebView.addJavascriptInterface(new JavascriptAccess(Digichat.myContext),
                                     "JavascriptAccess");
                             mWebView.loadData(getString(R.string.txt_FormattingWait), "text/html", "UTF-8");
                             // Get the file name selected in the list
@@ -3971,7 +3971,7 @@ public class AndFlmsg extends AppCompatActivity {
                                             if (modemStr.startsWith("CONTESTIA")) {
                                                 middleToastText(getString(R.string.txt_PleaseChangeMode));
                                             } else {
-                                                if (!Processor.TXActive && !AndFlmsg.SendingAllMessages) {
+                                                if (!Processor.TXActive && !Digichat.SendingAllMessages) {
                                                     returnFromFormView();
                                                     // prepare a runnable for updating the GUI list
                                                     displayMessagesRunnable = new DisplayMessagesRunner();
@@ -4000,15 +4000,15 @@ public class AndFlmsg extends AppCompatActivity {
                                         public void onClick(View v) {
                                             //Prompt for sharing format
                                             sharingAction = FORPRINTING; //To match the default in the sharedialog layout
-                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
-                                            myAlertDialog.setView(((Activity) AndFlmsg.myContext).getLayoutInflater()
+                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
+                                            myAlertDialog.setView(((Activity) Digichat.myContext).getLayoutInflater()
                                                     .inflate(R.layout.sharedialog, null));
                                             myAlertDialog.setPositiveButton(getString(R.string.txt_HTML), new DialogInterface.OnClickListener() {
                                                 public void onClick(DialogInterface dialog, int id) {
                                                     mDisplayForm = Message.formatForDisplay(Processor.DirOutbox, mFileName, ".html");
                                                     Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, ".html", sharingAction);
                                                     //Save file name in global variable in case we need it in onActivityResult
-                                                    AndFlmsg.lastSharedFileName = mFileName;
+                                                    Digichat.lastSharedFileName = mFileName;
                                                     startActivityForResult(Intent.createChooser(shareIntent, getString(R.string.txt_SendForm)), SHARE_OUTBOX_MESSAGE_RESULT);
                                                     Message.addEntryToLog(Message.dateTimeStamp() + ": " + getString(R.string.txt_Shared) + " " + mFileName);
                                                 }
@@ -4024,7 +4024,7 @@ public class AndFlmsg extends AppCompatActivity {
                                                     }
                                                     Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, extension, sharingAction);
                                                     //Save file name in global variable in case we need it in onActivityResult
-                                                    AndFlmsg.lastSharedFileName = mFileName;
+                                                    Digichat.lastSharedFileName = mFileName;
                                                     startActivityForResult(Intent.createChooser(shareIntent, getString(R.string.txt_SendForm)), SHARE_OUTBOX_MESSAGE_RESULT);
                                                     Message.addEntryToLog(Message.dateTimeStamp() + ": " + getString(R.string.txt_Shared) + " " + mFileName);
                                                 }
@@ -4034,7 +4034,7 @@ public class AndFlmsg extends AppCompatActivity {
                                                     mDisplayForm = Message.formatForTx(Processor.DirOutbox, mFileName, true, false);//Images in digital form, NO compression
                                                     Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, ".wrap", sharingAction);
                                                     //Save file name in global variable in case we need it in onActivityResult
-                                                    AndFlmsg.lastSharedFileName = mFileName;
+                                                    Digichat.lastSharedFileName = mFileName;
                                                     startActivityForResult(Intent.createChooser(shareIntent, getString(R.string.txt_SendForm)), SHARE_OUTBOX_MESSAGE_RESULT);
                                                     Message.addEntryToLog(Message.dateTimeStamp() + ": " + getString(R.string.txt_Shared) + " " + mFileName);
                                                 }
@@ -4047,7 +4047,7 @@ public class AndFlmsg extends AppCompatActivity {
                                     setTextSize(myButton);
                                     myButton.setOnClickListener(new OnClickListener() {
                                         public void onClick(View v) {
-                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
+                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
                                             myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteMessage));
                                             myAlertDialog.setCancelable(false);
                                             myAlertDialog.setPositiveButton(getString(R.string.txt_Yes),
@@ -4087,7 +4087,7 @@ public class AndFlmsg extends AppCompatActivity {
                                                     TextView estimateView = (TextView) findViewById(R.id.estimatetext);
                                                     String estimateStr = Message.estimate(modeStr, bufferToTx);
                                                     estimateView.setText(estimateStr);
-                                                    AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+                                                    Digichat.mHandler.post(Digichat.updatetitle);
                                                 }
                                             } catch (Exception ex) {
                                                 loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
@@ -4114,7 +4114,7 @@ public class AndFlmsg extends AppCompatActivity {
                                                     TextView estimateView = (TextView) findViewById(R.id.estimatetext);
                                                     String estimateStr = Message.estimate(modeStr, bufferToTx);
                                                     estimateView.setText(estimateStr);
-                                                    AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+                                                    Digichat.mHandler.post(Digichat.updatetitle);
                                                 }
                                             } catch (Exception ex) {
                                                 loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
@@ -4182,7 +4182,7 @@ public class AndFlmsg extends AppCompatActivity {
                                                     String modeStr = Modem.modemCapListString[Modem.getModeIndexFullList(Processor.RxModem)];
                                                     String estimateStr = Message.estimate(modeStr, bufferToTx);
                                                     estimateView.setText(estimateStr);
-                                                    AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+                                                    Digichat.mHandler.post(Digichat.updatetitle);
                                                 }
                                             } catch (Exception ex) {
                                                 loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
@@ -4376,8 +4376,8 @@ public class AndFlmsg extends AppCompatActivity {
                                         public void onClick(View v) {
                                             //Prompt for sharing format
                                             sharingAction = FORPRINTING; //To match the default in the sharedialog layout
-                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
-                                            myAlertDialog.setView(((Activity) AndFlmsg.myContext).getLayoutInflater()
+                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
+                                            myAlertDialog.setView(((Activity) Digichat.myContext).getLayoutInflater()
                                                     .inflate(R.layout.sharedialog, null));
                                             myAlertDialog.setPositiveButton(getString(R.string.txt_HTML), new DialogInterface.OnClickListener() {
                                                 public void onClick(DialogInterface dialog, int id) {
@@ -4417,7 +4417,7 @@ public class AndFlmsg extends AppCompatActivity {
                                     setTextSize(myButton);
                                     myButton.setOnClickListener(new OnClickListener() {
                                         public void onClick(View v) {
-                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
+                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
                                             myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteMessage));
                                             myAlertDialog.setCancelable(false);
                                             myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
@@ -4508,7 +4508,7 @@ public class AndFlmsg extends AppCompatActivity {
                             myButton.setOnClickListener(new OnClickListener() {
                                 public void onClick(View v) {
                                     AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(
-                                            AndFlmsg.this);
+                                            Digichat.this);
                                     myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteLogFile));
                                     myAlertDialog.setCancelable(false);
                                     myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
@@ -4631,7 +4631,7 @@ public class AndFlmsg extends AppCompatActivity {
                 if (modemStr.startsWith("CONTESTIA")) {
                     middleToastText(getString(R.string.txt_PleaseChangeMode));
                 } else {
-                    if (!Processor.TXActive && !AndFlmsg.SendingAllMessages) {
+                    if (!Processor.TXActive && !Digichat.SendingAllMessages) {
                         new backgroundSendAllMessages().execute();
                     } else {
                         topToastText(getString(R.string.txt_PleaseWaitTxing));
@@ -4735,13 +4735,13 @@ public class AndFlmsg extends AppCompatActivity {
             Modem.stopTX = false;
             SendingAllMessages = false;
             txMessageCount = "";
-            AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+            Digichat.mHandler.post(Digichat.updatetitle);
         }
     }
 
     //Save last mode used for next app start
     public static void saveLastModeUsed(int modemCode) {
-        SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
+        SharedPreferences.Editor editor = Digichat.mysp.edit();
         editor.putString("LASTMODEUSED", Integer.toString(modemCode));
         // Commit the edits!
         editor.commit();
@@ -4749,21 +4749,21 @@ public class AndFlmsg extends AppCompatActivity {
     }
 
     private void setVolume(int sliderValue) {
-        AudioManager audioManager = (AudioManager) AndFlmsg.myContext.getSystemService(Context.AUDIO_SERVICE);
+        AudioManager audioManager = (AudioManager) Digichat.myContext.getSystemService(Context.AUDIO_SERVICE);
         try {
             int maxVolume;
-            int stream = AndFlmsg.toBluetooth ? STREAM_BLUETOOTH_SCO : AudioManager.STREAM_MUSIC;
+            int stream = Digichat.toBluetooth ? STREAM_BLUETOOTH_SCO : AudioManager.STREAM_MUSIC;
             maxVolume = audioManager.getStreamMaxVolume(stream);
             maxVolume = maxVolume * sliderValue / 100;
             audioManager.setStreamVolume(stream, maxVolume, 0);
             //Save the new value in preferences
-            SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
+            SharedPreferences.Editor editor = Digichat.mysp.edit();
             editor.putString("MEDIAVOLUME", Integer.toString(sliderValue));
             // Commit the edits!
             editor.commit();
 
         } catch (Exception e) {
-            AndFlmsg.middleToastText("Error Adjusting Volume");
+            Digichat.middleToastText("Error Adjusting Volume");
         }
 
     }
@@ -4772,7 +4772,7 @@ public class AndFlmsg extends AppCompatActivity {
     private void displayModem(int screenAnimation, boolean withWaterfall) {
 
         //Ensure we reset the swipe action
-        AndFlmsg.inFormDisplay = false;
+        Digichat.inFormDisplay = false;
 
         if (withWaterfall) {
             currentview = MODEMVIEWwithWF;
@@ -4812,7 +4812,7 @@ public class AndFlmsg extends AppCompatActivity {
         mustScrollDown = true;
         // update with whatever we have already accumulated then scroll
         //RadioMSG.mHandler.post(RadioMSG.setModemScreen);
-        AndFlmsg.mHandler.post(AndFlmsg.updateModemScreen);
+        Digichat.mHandler.post(Digichat.updateModemScreen);
 
         // Advise user of which screen we are in
         middleToastText(getString(R.string.txt_ModemScreen));
@@ -4829,7 +4829,7 @@ public class AndFlmsg extends AppCompatActivity {
                             if (myWFView.maxvalue < 1)
                                 myWFView.maxvalue = 1.0;
                             // store value into preferences
-                            SharedPreferences.Editor editor = AndFlmsg.mysp
+                            SharedPreferences.Editor editor = Digichat.mysp
                                     .edit();
                             editor.putFloat("WFMAXVALUE",
                                     (float) myWFView.maxvalue);
@@ -4854,7 +4854,7 @@ public class AndFlmsg extends AppCompatActivity {
                             if (myWFView.maxvalue > 40)
                                 myWFView.maxvalue = 40.0;
                             // store value into preferences
-                            SharedPreferences.Editor editor = AndFlmsg.mysp
+                            SharedPreferences.Editor editor = Digichat.mysp
                                     .edit();
                             editor.putFloat("WFMAXVALUE",
                                     (float) myWFView.maxvalue);
@@ -4939,7 +4939,7 @@ public class AndFlmsg extends AppCompatActivity {
                                 && !Processor.TXActive) {
                             modemPaused = true;
                             Modem.stopRxModem();
-                            stopService(new Intent(AndFlmsg.this,
+                            stopService(new Intent(Digichat.this,
                                     Processor.class));
                             // Force garbage collection to prevent Out Of Memory
                             // errors on small RAM devices
@@ -4961,7 +4961,7 @@ public class AndFlmsg extends AppCompatActivity {
                             // Force garbage collection to prevent Out Of Memory
                             // errors on small RAM devices
                             System.gc();
-                            startService(new Intent(AndFlmsg.this,
+                            startService(new Intent(Digichat.this,
                                     Processor.class));
                             ProcessorON = true;
                             // Set modem text as NOT selectable (Only for Android 3.0 and UP)
@@ -4975,7 +4975,7 @@ public class AndFlmsg extends AppCompatActivity {
                             mustScrollDown = true;
                         }
                     }
-                    AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+                    Digichat.mHandler.post(Digichat.updatetitle);
                 } catch (Exception ex) {
                     loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
                 }
@@ -4995,7 +4995,7 @@ public class AndFlmsg extends AppCompatActivity {
                                 .getModeUpDown(Processor.RxModem, +1);
                         Modem.changemode(Processor.RxModem); // to make the changes effective
                         saveLastModeUsed(Processor.RxModem);
-                        AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+                        Digichat.mHandler.post(Digichat.updatetitle);
                     }
                 }
                 // JD fix this catch action
@@ -5018,7 +5018,7 @@ public class AndFlmsg extends AppCompatActivity {
                                 .getModeUpDown(Processor.RxModem, -1);
                         Modem.changemode(Processor.RxModem); // to make the changes effective
                         saveLastModeUsed(Processor.RxModem);
-                        AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+                        Digichat.mHandler.post(Digichat.updatetitle);
                     }
                 }
                 // JD fix this catch action
@@ -5171,7 +5171,7 @@ public class AndFlmsg extends AppCompatActivity {
         pw.setBackgroundDrawable(new BitmapDrawable()); // to
         // allow click event to be active, display the popup in the center
         pw.showAtLocation(pwLayout, Gravity.TOP, 0, 0);
-        ImageView imageView = (ImageView) AndFlmsg.pwLayout.findViewById(R.id.imageView1);
+        ImageView imageView = (ImageView) Digichat.pwLayout.findViewById(R.id.imageView1);
         //TextView emailText = (TextView) layout.findViewById(R.id.emailtext);
         //mWebView = (WebView) layout.findViewById(R.id.imageView1);
         // Return button init
@@ -5229,7 +5229,7 @@ public class AndFlmsg extends AppCompatActivity {
         pw.setBackgroundDrawable(new BitmapDrawable()); // to
         // allow click event to be active, display the popup in the center
         pw.showAtLocation(pwLayout, Gravity.TOP, 0, 0);
-        ImageView imageView = (ImageView) AndFlmsg.pwLayout.findViewById(R.id.imageView1);
+        ImageView imageView = (ImageView) Digichat.pwLayout.findViewById(R.id.imageView1);
         //TextView emailText = (TextView) layout.findViewById(R.id.emailtext);
         //mWebView = (WebView) layout.findViewById(R.id.imageView1);
         // Return button init
@@ -5261,4 +5261,4 @@ public class AndFlmsg extends AppCompatActivity {
 
     }
 
-} // end of AndFlmsg class
+} // end of Digichat class

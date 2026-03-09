@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.andflmsg"
     android:versionCode="1"
-    android:versionName="1.6.0.1">
+    android:versionName="1.0.0.0">
 
     <!-- ================== РАЗРЕШЕНИЯ ================== -->
     <!-- Сетевые и базовые -->
@@ -50,7 +50,7 @@
 
         <!-- ===== MAIN ACTIVITY ===== -->
         <activity
-            android:name=".AndFlmsg"
+            android:name=".Digichat"
             android:configChanges="keyboardHidden|orientation|screenLayout|screenSize"
             android:label="@string/txt_app_name"
             android:theme="@style/Theme.AppCompat"

@@ -37,7 +37,7 @@ import ar.com.daidalos.afiledialog.FileChooserDialog;
 public class Processor extends Service {
 
 
-    static String application = "AndFlmsg 1.6.0.7"; // Used to preset an empty status
+    static String application = "Digichat 1.6.0.7"; // Used to preset an empty status
     static String version = "Version 1.6.0.7, 20231208";
 
     static boolean onWindows = true;
@@ -91,7 +91,7 @@ public class Processor extends Service {
     // globals to pass info to gui windows
     static String monitor = "";
     static String TermWindow = "";
-    static String Status = AndFlmsg.myContext.getString(R.string.txt_Listening);
+    static String Status = Digichat.myContext.getString(R.string.txt_Listening);
     static int cpuload;
 
     // globals for communication
@@ -114,7 +114,7 @@ public class Processor extends Service {
         Message.saveEnv();
 
         // Create error handling class
-        log = new loggingclass("AndFlmsg");
+        log = new loggingclass("Digichat");
 
         // Get settings and initialize
         handleinitialization();
@@ -147,7 +147,7 @@ public class Processor extends Service {
 
         //Make sure Android keeps this running even if resources are limited
         //Display the notification in the system bar at the top at the same time
-        startForeground(1, AndFlmsg.myNotification);
+        startForeground(1, Digichat.myNotification);
 
         // Keep this service running until it is explicitly stopped, so use sticky.
         //VK2ETA To-DO: Check if START_STICKY causes the service restart on ACRA report
@@ -167,15 +167,15 @@ public class Processor extends Service {
     //Post to main terminal window
     public static void PostToTerminal(String text) {
         Processor.TermWindow += text;
-        AndFlmsg.mHandler.post(AndFlmsg.addtoterminal);
+        Digichat.mHandler.post(Digichat.addtoterminal);
     }
 
 
     //Post to main terminal window
     public static void PostToModem(String text) {
         //Processor.monitor += text;
-        AndFlmsg.ModemBuffer.append(text);
-        AndFlmsg.mHandler.post(AndFlmsg.updateModemScreen);
+        Digichat.ModemBuffer.append(text);
+        Digichat.mHandler.post(Digichat.updateModemScreen);
     }
 
 
@@ -192,10 +192,10 @@ public class Processor extends Service {
     //             smsManager.sendTextMessage(phoneNumber, null, messageText, null, null);
     //         }
 
-    //         Toast.makeText(AndFlmsg.myContext, "SMS отправлено", Toast.LENGTH_SHORT).show();
+    //         Toast.makeText(Digichat.myContext, "SMS отправлено", Toast.LENGTH_SHORT).show();
 
     //     } catch (Exception e) {
-    //         Toast.makeText(AndFlmsg.myContext, "Ошибка: " + e.getMessage(), Toast.LENGTH_LONG).show();
+    //         Toast.makeText(Digichat.myContext, "Ошибка: " + e.getMessage(), Toast.LENGTH_LONG).show();
     //         e.printStackTrace();
     //     }
     // }
@@ -217,7 +217,7 @@ public class Processor extends Service {
 
                 // Имитация передачи через модем
                 Modem.txModemBuffer.append(bufferToTx);
-                AndFlmsg.mHandler.post(AndFlmsg.updateModemScreen); // Обновить экран
+                Digichat.mHandler.post(Digichat.updateModemScreen); // Обновить экран
 
                 // Здесь вызывается реальная передача
                 Modem.txData("", "", bufferToTx, 0, 0, false, "");
@@ -264,9 +264,9 @@ public class Processor extends Service {
                 //Save the time of end of Rx (any attached picture must be send within a set time)
                 lastMessageEndTxTime = System.currentTimeMillis();
                 //Advise reception of message
-                PostToTerminal(AndFlmsg.myContext.getString(R.string.txt_ChecksumOK));
-                PostToTerminal("\n" + AndFlmsg.myContext.getString(R.string.txt_SavedFile) + ": " + resultFilename);
-                Message.addEntryToLog(AndFlmsg.myContext.getString(R.string.txt_ReceivedMessage) + ": " + resultFilename);
+                PostToTerminal(Digichat.myContext.getString(R.string.txt_ChecksumOK));
+                PostToTerminal("\n" + Digichat.myContext.getString(R.string.txt_SavedFile) + ": " + resultFilename);
+                Message.addEntryToLog(Digichat.myContext.getString(R.string.txt_ReceivedMessage) + ": " + resultFilename);
 
                 // Отправить отчёт о приёме здесь
 
@@ -296,7 +296,7 @@ public class Processor extends Service {
 //                // Добавьте вызов:
 //                sendSmsFromReceivedFile(resultString, config.getPreferenceS("TEL", "")); // Укажите нужный номер
             } else {
-                PostToTerminal("\n " + AndFlmsg.myContext.getString(R.string.txt_BadCrcFileContent) +
+                PostToTerminal("\n " + Digichat.myContext.getString(R.string.txt_BadCrcFileContent) +
                         "\n" + Message.geterrtext());
                 //Save file anyway into a Blank form file for further usage
                 String resultString = Message.geterrtext();
@@ -314,8 +314,8 @@ public class Processor extends Service {
                 out = new FileWriter(msgReceivedFile, true);
                 out.write(resultString);
                 out.close();
-                PostToTerminal("\n\n" + AndFlmsg.myContext.getString(R.string.txt_SavedRecoveredData));
-                Message.addEntryToLog(AndFlmsg.myContext.getString(R.string.txt_SavedRecoveredData));
+                PostToTerminal("\n\n" + Digichat.myContext.getString(R.string.txt_SavedRecoveredData));
+                Message.addEntryToLog(Digichat.myContext.getString(R.string.txt_SavedRecoveredData));
 
 //                // Добавьте вызов:
 //                sendSmsFromReceivedFile(resultString, "+79580000000"); // Укажите нужный номер
@@ -354,20 +354,20 @@ public class Processor extends Service {
         }
 
         //debug
-        //Toast toast = Toast.makeText(AndFlmsg.myContext, "Default: " + HomePath, Toast.LENGTH_LONG);
+        //Toast toast = Toast.makeText(Digichat.myContext, "Default: " + HomePath, Toast.LENGTH_LONG);
         //toast.show();
 
         //Choose the location of the base directory if not defined yet (first run or after de-install)
         HomePath = config.getPreferenceS("BASEPATH", "");
         if (HomePath.length() == 0) {
-            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.myContext);
-            myAlertDialog.setMessage(AndFlmsg.myContext.getString(R.string.txt_ChooseLocForNbemsFiles));
+            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.myContext);
+            myAlertDialog.setMessage(Digichat.myContext.getString(R.string.txt_ChooseLocForNbemsFiles));
             myAlertDialog.setCancelable(false);
-            myAlertDialog.setPositiveButton(AndFlmsg.myContext.getString(R.string.txt_UseDefault),
+            myAlertDialog.setPositiveButton(Digichat.myContext.getString(R.string.txt_UseDefault),
                     new DialogInterface.OnClickListener() {
                         public void onClick(DialogInterface dialog, int id) {
                             //Save new Home Folder
-                            SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
+                            SharedPreferences.Editor editor = Digichat.mysp.edit();
                             editor.putString("BASEPATH", defaultPath);
                             // Commit the edits!
                             editor.commit();
@@ -375,10 +375,10 @@ public class Processor extends Service {
                             makeDirectoriesAndCopyForms(defaultPath);
                         }
                     });
-            myAlertDialog.setNegativeButton(AndFlmsg.myContext.getString(R.string.txt_UseThisFolder),
+            myAlertDialog.setNegativeButton(Digichat.myContext.getString(R.string.txt_UseThisFolder),
                     new DialogInterface.OnClickListener() {
                         public void onClick(DialogInterface dialog, int id) {
-                            FileChooserDialog folderDialog = new FileChooserDialog(AndFlmsg.myContext);
+                            FileChooserDialog folderDialog = new FileChooserDialog(Digichat.myContext);
                             folderDialog.loadFolder(defaultPath);
                             folderDialog.setFolderMode(true);
                             folderDialog.addListener(onFileSelectedListener);
@@ -396,10 +396,10 @@ public class Processor extends Service {
     private static FileChooserDialog.OnFileSelectedListener onFileSelectedListener = new FileChooserDialog.OnFileSelectedListener() {
         public void onFileSelected(Dialog source, File file) {
             source.hide();
-            //Toast toast = Toast.makeText(AndFlmsg.myContext, "Base Folder Selected: " + file.getAbsoluteFile().getAbsolutePath(), Toast.LENGTH_LONG);
+            //Toast toast = Toast.makeText(Digichat.myContext, "Base Folder Selected: " + file.getAbsoluteFile().getAbsolutePath(), Toast.LENGTH_LONG);
             //toast.show();
             //Save new Home Folder
-            SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
+            SharedPreferences.Editor editor = Digichat.mysp.edit();
             editor.putString("BASEPATH", file.getAbsoluteFile().getAbsolutePath());
             // Commit the edits!
             editor.commit();
@@ -429,7 +429,7 @@ public class Processor extends Service {
             //If different than default, make sure the default is removed first if present
             //if (!HomePath.equals(newHomePath)) {
             //File HomePathFile = new File(HomePath + Dirprefix);
-            //Toast toast = Toast.makeText(AndFlmsg.myContext, "Please remove the old Folder: " + HomePath + Dirprefix, Toast.LENGTH_LONG);
+            //Toast toast = Toast.makeText(Digichat.myContext, "Please remove the old Folder: " + HomePath + Dirprefix, Toast.LENGTH_LONG);
             //toast.show();
             //Not used: check permission and security issues if the sdcards is seletected
             //deleteRecursive(HomePathFile);
@@ -527,11 +527,11 @@ public class Processor extends Service {
                 int size;
                 byte[] buffer = new byte[2048];
                 try {
-                    list = AndFlmsg.myContext.getAssets().list("entryforms"); //All asset subfolders must be lower case
+                    list = Digichat.myContext.getAssets().list("entryforms"); //All asset subfolders must be lower case
                     if (list.length > 0) {
                         // This is a folder
                         for (String file : list) {
-                            InputStream is = AndFlmsg.myContext.getAssets().open("entryforms" + "/" + file);
+                            InputStream is = Digichat.myContext.getAssets().open("entryforms" + "/" + file);
                             FileOutputStream fout = new FileOutputStream(HomePath + Dirprefix + DirEntryForms + Separator + file);
                             BufferedOutputStream bufferOut = new BufferedOutputStream(fout, buffer.length);
                             //Copy file content
@@ -544,11 +544,11 @@ public class Processor extends Service {
                             fout.close();
                         }
                     }
-                    list = AndFlmsg.myContext.getAssets().list("displayforms"); //All asset subfolders must be lower case
+                    list = Digichat.myContext.getAssets().list("displayforms"); //All asset subfolders must be lower case
                     if (list.length > 0) {
                         // This is a folder
                         for (String file : list) {
-                            InputStream is = AndFlmsg.myContext.getAssets().open("displayforms" + "/" + file);
+                            InputStream is = Digichat.myContext.getAssets().open("displayforms" + "/" + file);
                             FileOutputStream fout = new FileOutputStream(HomePath + Dirprefix + DirDisplayForms + Separator + file);
                             BufferedOutputStream bufferOut = new BufferedOutputStream(fout, buffer.length);
                             //Copy file content
@@ -563,7 +563,7 @@ public class Processor extends Service {
                     }
                     //Now save the flag that we have copied once (this is to avoid overwritting forms that would have been
                     //  modified or copied into the NBEMS.files subfolders
-                    SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
+                    SharedPreferences.Editor editor = Digichat.mysp.edit();
                     editor.putBoolean("HAVERUNONCEBEFORE", true);
                     // Commit the edits!
                     editor.commit();
@@ -572,7 +572,7 @@ public class Processor extends Service {
                 }
             }
         } catch (Exception ex) {
-            loggingclass.writelog("Problem when handling AndFlmsg folder structure.", ex, true);
+            loggingclass.writelog("Problem when handling Digichat folder structure.", ex, true);
         }
     }
 

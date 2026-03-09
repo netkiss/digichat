@@ -178,8 +178,8 @@ public class Message {
                 int serNbr = config.getPreferenceI("SERNBR", 1);
                 config.setPreferenceS("SERNBR", Integer.toString(++serNbr));
             }
-            AndFlmsg.topToastText(AndFlmsg.myContext.getString(R.string.txt_SavedFile) + ": " + fileName);
-            addEntryToLog(Message.dateTimeStamp() + " - " + AndFlmsg.myContext.getString(R.string.txt_SavedFile) + ": " + fileName);
+            Digichat.topToastText(Digichat.myContext.getString(R.string.txt_SavedFile) + ": " + fileName);
+            addEntryToLog(Message.dateTimeStamp() + " - " + Digichat.myContext.getString(R.string.txt_SavedFile) + ": " + fileName);
         } catch (IOException e) {
             loggingclass.writelog("Error creating file", e, true);
             return false;
@@ -199,8 +199,8 @@ public class Message {
             out = new FileWriter(fileToSave, true);
             out.write(dataString);
             out.close();
-            AndFlmsg.topToastText(AndFlmsg.myContext.getString(R.string.txt_SavedFile) + ": " + fileName + "\n");
-            addEntryToLog(Message.dateTimeStamp() + " - " + AndFlmsg.myContext.getString(R.string.txt_SavedFile) + ": " + fileName);
+            Digichat.topToastText(Digichat.myContext.getString(R.string.txt_SavedFile) + ": " + fileName + "\n");
+            addEntryToLog(Message.dateTimeStamp() + " - " + Digichat.myContext.getString(R.string.txt_SavedFile) + ": " + fileName);
         } catch (IOException e) {
             loggingclass.writelog("Error creating file", e, true);
             return false;
@@ -219,8 +219,8 @@ public class Message {
         } else {
             n.delete();
             if (adviseDeletion) {
-                AndFlmsg.middleToastText(AndFlmsg.myContext.getString(R.string.txt_DocumentDeleted));
-                addEntryToLog(Message.dateTimeStamp() + " - " + AndFlmsg.myContext.getString(R.string.txt_DocumentDeleted) + ": " + fileName);
+                Digichat.middleToastText(Digichat.myContext.getString(R.string.txt_DocumentDeleted));
+                addEntryToLog(Message.dateTimeStamp() + " - " + Digichat.myContext.getString(R.string.txt_DocumentDeleted) + ": " + fileName);
             }
             return true;
         }
@@ -266,8 +266,8 @@ public class Message {
                     }
                 }
                 if (adviseCopy)
-                    addEntryToLog(Message.dateTimeStamp() + " - " + AndFlmsg.myContext.getString(R.string.txt_CopiedFile) + ": " + fileName +
-                            " " + AndFlmsg.myContext.getString(R.string.txt_ToFolder) + ": " + destinationFolder);
+                    addEntryToLog(Message.dateTimeStamp() + " - " + Digichat.myContext.getString(R.string.txt_CopiedFile) + ": " + fileName +
+                            " " + Digichat.myContext.getString(R.string.txt_ToFolder) + ": " + destinationFolder);
                 return true;
             }
         } else {
@@ -325,8 +325,8 @@ public class Message {
             result = false;
         }
         if (result)
-            addEntryToLog(Message.dateTimeStamp() + " - " + AndFlmsg.myContext.getString(R.string.txt_CopiedFile) + " " + newFileName +
-                    " " + AndFlmsg.myContext.getString(R.string.txt_ToFolder) + " " + destinationFolder);
+            addEntryToLog(Message.dateTimeStamp() + " - " + Digichat.myContext.getString(R.string.txt_CopiedFile) + " " + newFileName +
+                    " " + Digichat.myContext.getString(R.string.txt_ToFolder) + " " + destinationFolder);
         return result;
     }
 
@@ -357,7 +357,7 @@ public class Message {
             loggingclass.writelog("Error creating temporary file in Temp folder", e, true);
         }
         Intent share = null;
-        if (sharingAction == AndFlmsg.FORSENDINGASATTACHMENT) {
+        if (sharingAction == Digichat.FORSENDINGASATTACHMENT) {
             share = new Intent(Intent.ACTION_SEND);
             share.setType("text/plain");
             share.putExtra(Intent.EXTRA_TEXT, "Form attached\n");
@@ -365,7 +365,7 @@ public class Message {
             //share.putExtra(Intent.EXTRA_TEXT, mDisplayForm);
             //API 24+ does not allow revealing file location
             // share.putExtra(Intent.EXTRA_STREAM, Uri.fromFile(new File(tempFileName)));
-            share.putExtra(Intent.EXTRA_STREAM, FileProvider.getUriForFile(AndFlmsg.myContext, AndFlmsg.myContext.getApplicationContext().getPackageName() + ".provider", new File(tempFileName)));
+            share.putExtra(Intent.EXTRA_STREAM, FileProvider.getUriForFile(Digichat.myContext, Digichat.myContext.getApplicationContext().getPackageName() + ".provider", new File(tempFileName)));
             share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             //startActivity(Intent.createChooser(share, "Share Form"));
             //Intent emailIntent = new Intent(Intent.ACTION_SENDTO,
@@ -375,7 +375,7 @@ public class Message {
             // emailIntent.putExtra(android.content.Intent.EXTRA_TEXT,"Body text here");
             // or get fancy with HTML like this
             // share.putExtra(Intent.EXTRA_TEXT, Html.fromHtml(myDisplayForm));
-        } else if (sharingAction == AndFlmsg.FORSENDINGASTEXT) {
+        } else if (sharingAction == Digichat.FORSENDINGASTEXT) {
             share = new Intent(Intent.ACTION_SEND);
             share.setType("text/plain");
             //share.putExtra(Intent.EXTRA_TEXT, "Form attached\n");
@@ -383,7 +383,7 @@ public class Message {
             share.putExtra(Intent.EXTRA_TEXT, mDisplayForm);
             //API 24+ does not allow revealing file location
             // share.putExtra(Intent.EXTRA_STREAM, Uri.fromFile(new File(tempFileName)));
-            //share.putExtra(Intent.EXTRA_STREAM, FileProvider.getUriForFile(AndFlmsg.myContext, AndFlmsg.myContext.getApplicationContext().getPackageName() + ".provider", new File(tempFileName)));
+            //share.putExtra(Intent.EXTRA_STREAM, FileProvider.getUriForFile(Digichat.myContext, Digichat.myContext.getApplicationContext().getPackageName() + ".provider", new File(tempFileName)));
             //share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             //startActivity(Intent.createChooser(share, "Share Form"));
             //Intent emailIntent = new Intent(Intent.ACTION_SENDTO,
@@ -396,11 +396,11 @@ public class Message {
             // emailIntent.putExtra(android.content.Intent.EXTRA_TEXT,"Body text here");
             // or get fancy with HTML like this
             // share.putExtra(Intent.EXTRA_TEXT, Html.fromHtml(myDisplayForm));
-        } else { //Make sure there is a default: if (sharingAction == AndFlmsg.FORPRINTING) {
+        } else { //Make sure there is a default: if (sharingAction == Digichat.FORPRINTING) {
             share = new Intent(Intent.ACTION_VIEW);
             //API 24+ does not allow revealing file location
             //share.setDataAndType(Uri.fromFile(new File(tempFileName)), "text/html");
-            share.setDataAndType(FileProvider.getUriForFile(AndFlmsg.myContext, AndFlmsg.myContext.getApplicationContext().getPackageName() + ".provider", new File(tempFileName)), "text/html");
+            share.setDataAndType(FileProvider.getUriForFile(Digichat.myContext, Digichat.myContext.getApplicationContext().getPackageName() + ".provider", new File(tempFileName)), "text/html");
             share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         }
         return share;
@@ -421,7 +421,7 @@ public class Message {
             File fi = new File(Processor.HomePath + Processor.Dirprefix
                     + mDir + Processor.Separator + mFileName);
             if (!fi.isFile()) {
-                AndFlmsg.middleToastText(AndFlmsg.myContext.getString(R.string.txt_FileNotFound) + ": " + mFileName);
+                Digichat.middleToastText(Digichat.myContext.getString(R.string.txt_FileNotFound) + ": " + mFileName);
                 return "";
             }
             FileInputStream fileISi = new FileInputStream(fi);
@@ -468,7 +468,7 @@ public class Message {
             //Include error handling if form not valid or does not include a form
             //  name (typically for corrupted received messages)
             if (!found_flmsg || !found_form) {
-                AndFlmsg.middleToastText(AndFlmsg.myContext.getString(R.string.txt_NoFormNameFound));
+                Digichat.middleToastText(Digichat.myContext.getString(R.string.txt_NoFormNameFound));
                 //Convert the HTML reserved characters "&", "<" and ">" to their entity name
                 mDisplayForm = fullDataString.replaceAll("&", "&amp;");  //Do this first of course
                 mDisplayForm = mDisplayForm.replaceAll("<", "&lt;");
@@ -494,9 +494,9 @@ public class Message {
                 //If we found an image element, inject the javascript to display  the images
                 if (found_attachment) {
                     if (mDisplayForm.contains("</BODY>")) {
-                        mDisplayForm = mDisplayForm.replaceFirst("</BODY>", "</BODY>" + AndFlmsg.injectJSforImages);
+                        mDisplayForm = mDisplayForm.replaceFirst("</BODY>", "</BODY>" + Digichat.injectJSforImages);
                     } else if (mDisplayForm.contains("</body>")) {
-                        mDisplayForm = mDisplayForm.replaceFirst("</body>", "</body>" + AndFlmsg.injectJSforImages);
+                        mDisplayForm = mDisplayForm.replaceFirst("</body>", "</body>" + Digichat.injectJSforImages);
                     }
                 }
                 //Call Native code to format in HTML with updated VALUE and ReadOnly attributes
@@ -638,7 +638,7 @@ public class Message {
                 }
             }
         } catch (FileNotFoundException e) {
-            AndFlmsg.middleToastText(formName + " " + AndFlmsg.myContext.getString(R.string.txt_NotAnExistingForm));
+            Digichat.middleToastText(formName + " " + Digichat.myContext.getString(R.string.txt_NotAnExistingForm));
             //Convert the HTML reserved characters "&", "<" and ">" to their entity name
             mDisplayForm = fullDataString.replaceAll("&", "&amp;");  //Do this first of course
             //Minimize memory usage, allow GC of String
@@ -696,7 +696,7 @@ public class Message {
                     found_form = true;
                     formName = readString0.substring(1, readString0.lastIndexOf('>')) + ".html";
                     //Save header if we save draft message
-                    AndFlmsg.mHeader = dataString;
+                    Digichat.mHeader = dataString;
                     dataString = ""; //Reset dataString
                 }
                 if (found_form && formName.equals("customform.html")) {
@@ -714,7 +714,7 @@ public class Message {
             }
             //Include error handling if form not valid or does not include form name
             if (!found_flmsg || !found_form) {
-                AndFlmsg.middleToastText(formName + AndFlmsg.myContext.getString(R.string.txt_NoFormNameFound));
+                Digichat.middleToastText(formName + Digichat.myContext.getString(R.string.txt_NoFormNameFound));
                 return "";
             }
             //First read the form file into a string variable
@@ -732,9 +732,9 @@ public class Message {
                 //If we found an image element, inject the javascript to display  the images
                 if (found_attachment) {
                     if (mDisplayForm.contains("</BODY>")) {
-                        mDisplayForm = mDisplayForm.replaceFirst("</BODY>", "</BODY>" + AndFlmsg.injectJSforImages);
+                        mDisplayForm = mDisplayForm.replaceFirst("</BODY>", "</BODY>" + Digichat.injectJSforImages);
                     } else if (mDisplayForm.contains("</body>")) {
-                        mDisplayForm = mDisplayForm.replaceFirst("</body>", "</body>" + AndFlmsg.injectJSforImages);
+                        mDisplayForm = mDisplayForm.replaceFirst("</body>", "</body>" + Digichat.injectJSforImages);
                     }
                 }
             } else { //Hard coded forms format
@@ -836,8 +836,8 @@ public class Message {
             //Debug
             //Processor.PostToTerminal("\nReturned from C++ <" + mDisplayForm + ">\n\n");
         } catch (FileNotFoundException e) {
-            AndFlmsg.middleToastText(formName + AndFlmsg.myContext.getString(R.string.txt_NotAnExistingForm) +
-                    " " + AndFlmsg.myContext.getString(R.string.txt_CantEditThatMessage));
+            Digichat.middleToastText(formName + Digichat.myContext.getString(R.string.txt_NotAnExistingForm) +
+                    " " + Digichat.myContext.getString(R.string.txt_CantEditThatMessage));
         } catch (IOException e) {
             loggingclass.writelog("IO Exception Error in 'formatForEditing' " + e.getMessage(), null, true);
         }
@@ -901,12 +901,12 @@ public class Message {
             fileISi.close();
             //Include error handling if form not valid or does not include form name
             if (!found_flmsg) {
-                AndFlmsg.middleToastText(AndFlmsg.myContext.getString(R.string.txt_NoFlmsgStatement));
+                Digichat.middleToastText(Digichat.myContext.getString(R.string.txt_NoFlmsgStatement));
                 return "";
             }
             Message.saveEnv(); //To enable access to preferences
             //Update header
-            headerString = Message.updateHeader(headerString, AndFlmsg.header_reason_FROM, headerForm);
+            headerString = Message.updateHeader(headerString, Digichat.header_reason_FROM, headerForm);
             //Process message body
             if (allowCompression) dataString = Message.compressMaybe(dataString);
             txBuffer = /*"[W:fn " + mFileName + "]" +*/
@@ -915,7 +915,7 @@ public class Message {
             txBuffer = "[W:b][W:lf]" + txBuffer +
                     "[W:chksum " + chksumString + "][W:e]\n";
         } catch (FileNotFoundException e) {
-            AndFlmsg.middleToastText(AndFlmsg.myContext.getString(R.string.txt_FileNotFound) + ": " + mFileName);
+            Digichat.middleToastText(Digichat.myContext.getString(R.string.txt_FileNotFound) + ": " + mFileName);
         } catch (IOException e) {
             loggingclass.writelog("IO Exception Error in 'formatForTx' " + e.getMessage(), null, true);
         }
@@ -996,7 +996,7 @@ public class Message {
                 dataString += readString + "\n";
             }
         } catch (FileNotFoundException e) {
-            AndFlmsg.middleToastText(AndFlmsg.myContext.getString(R.string.txt_FileNotFound) + ": " + mFileName);
+            Digichat.middleToastText(Digichat.myContext.getString(R.string.txt_FileNotFound) + ": " + mFileName);
         } catch (IOException e) {
             loggingclass.writelog("IO Exception Error in 'readFile' " + e.getMessage(), null, true);
         }
@@ -1078,9 +1078,9 @@ public class Message {
                     }
                 });
             }
-            AndFlmsg.msgArrayAdapter.clear();
+            Digichat.msgArrayAdapter.clear();
             for (int i = 0; i < files.length; i++) {
-                AndFlmsg.msgArrayAdapter.add(files[i].getName());
+                Digichat.msgArrayAdapter.add(files[i].getName());
             }
         } catch (Exception e) {
             loggingclass.writelog("Error when showing Folder: " + mFolder + "\nDetails: ", e, true);

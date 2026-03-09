@@ -249,7 +249,7 @@
     <string name="pref_CONTESTIA" translatable="false">CONTESTIA</string>
     <string name="pref_PSK" translatable="false">PSK</string>
     <string name="pref_THOR" translatable="false">THOR</string>
-    <string name="txt_app_name" translatable="false">AndFlmsg</string>
+    <string name="txt_app_name" translatable="false">Digichat</string>
     <string name="txt_0000" translatable="false">0000</string>
     <string name="pref_ButtonTextSize">Button Text Size (default 12)</string>
     <string name="txt_BluetoothAudio">Bluetooth Audio</string>

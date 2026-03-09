@@ -34,8 +34,6 @@ import android.util.Log;
 import android.widget.Toast;
 import android.app.AlertDialog;
 
-import com.andflmsg.R;
-
 public class myPreferences extends PreferenceActivity {
   private static final int REQUEST_CODE_SMS_ROLE = 1001;
   private static final String TAG = "SMS_ROLE_DEBUG";
@@ -199,18 +197,18 @@ public class myPreferences extends PreferenceActivity {
     // Use instance field for listener
     // It will not be gc'd as long as this instance is kept referenced
 
-    AndFlmsg.splistener = new SharedPreferences.OnSharedPreferenceChangeListener() {
+    Digichat.splistener = new SharedPreferences.OnSharedPreferenceChangeListener() {
       public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
         // Implementation
         if (key.equals("AFREQUENCY") || key.equals("SLOWCPU") ||
             key.startsWith("USE") || key.equals("RSID_ERRORS") ||
             key.equals("RSIDWIDESEARCH")) {
-          AndFlmsg.RXParamsChanged = true;
+          Digichat.RXParamsChanged = true;
         }
       }
     };
 
-    AndFlmsg.mysp.registerOnSharedPreferenceChangeListener(AndFlmsg.splistener);
+    Digichat.mysp.registerOnSharedPreferenceChangeListener(Digichat.splistener);
 
   }
 
