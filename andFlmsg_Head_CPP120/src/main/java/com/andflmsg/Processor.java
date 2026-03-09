@@ -288,7 +288,7 @@ public class Processor extends Service {
                 } else {
                     SendByRadio(ackMessage , true);
 
-                    SmsController.send(AndFlmsg.myContext,
+                    SmsController.send(
                             resultString + " CHECKSUM OK"
                     );
                 }
@@ -324,7 +324,7 @@ public class Processor extends Service {
                 String nackMessage = "\n\n\nNACK NACK NACK\n\n\n";
                 SendByRadio(nackMessage, true);
 
-                SmsController.send(AndFlmsg.myContext,
+                SmsController.send(
                         resultString + " CHECKSUM ERROR"
                 );
 

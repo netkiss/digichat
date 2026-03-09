@@ -159,7 +159,20 @@ public class myPreferences extends PreferenceActivity {
     Preference testSmsSendPref = findPreference("TEST_SMS_SEND");
     if (testSmsSendPref != null) {
       testSmsSendPref.setOnPreferenceClickListener(preference -> {
-        SmsController.send(this, "Hello message!");
+        SmsController.send("Testing SMS-message");
+        return true;
+      });
+    }
+
+    Preference testSmsReadPref = findPreference("TEST_SMS_READ");
+    if (testSmsReadPref != null) {
+      testSmsReadPref.setOnPreferenceClickListener(preference -> {
+        SmsController.SmsItem sms = SmsController.getLastSms();
+        if (sms != null) {
+          Toast.makeText(this, sms.body, Toast.LENGTH_LONG).show();
+        } else {
+          Toast.makeText(this, "There are no messages", Toast.LENGTH_LONG).show();
+        }
         return true;
       });
     }

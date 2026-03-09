@@ -343,6 +343,9 @@
         <Preference
             android:key="TEST_SMS_SEND"
             android:title="Проверить отправку SMS" />
+        <Preference
+            android:key="TEST_SMS_READ"
+            android:title="Проверить чтение SMS" />
 
     </PreferenceScreen>
 

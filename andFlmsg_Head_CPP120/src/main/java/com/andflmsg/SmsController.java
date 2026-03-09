@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Set;
 
 // ============================================================================
-// 📱 SmsController: отправка и чтение SMS
+// SmsController: отправка и чтение SMS
 // ============================================================================
 public class SmsController {
 
@@ -43,23 +43,23 @@ public class SmsController {
   // ========================================================================
   // 1. ОТПРАВКА SMS
   // ========================================================================
-  public static void send(Context context, String message) {
+  public static void send(String message) {
     String recipient = config.getPreferenceS("GATE_TELEPHONE", "");
 
     if (recipient.isEmpty()) {
-      showToast(context, "Номер получателя не указан");
+      showToast("Номер получателя не указан");
       return;
     }
 
     if (message == null || message.isEmpty()) {
-      showToast(context, "Сообщение пустое");
+      showToast("Сообщение пустое");
       return;
     }
 
     // Проверка прав
-    if (!checkSmsPermission(context)) {
-      if (context instanceof Activity) {
-        requestSmsPermission((Activity) context);
+    if (!checkSmsPermission(appContext)) {
+      if (appContext instanceof Activity) {
+        requestSmsPermission((Activity) appContext);
       }
       return;
     }
@@ -77,11 +77,11 @@ public class SmsController {
         }
 
         Log.d(TAG, "SMS отправлен на: " + recipient);
-        showToast(context, "SMS отправлено");
+        showToast("SMS отправлено");
 
       } catch (Exception e) {
         Log.e(TAG, "Ошибка отправки SMS: " + e.getMessage(), e);
-        showToast(context, "Ошибка: " + e.getLocalizedMessage());
+        showToast("Ошибка: " + e.getLocalizedMessage());
       }
     }).start();
   }
@@ -103,27 +103,10 @@ public class SmsController {
   // ========================================================================
   // 3. TOAST из любого потока
   // ========================================================================
-  private static void showToast(Context context, String text) {
-    if (context == null)
+  private static void showToast(String text) {
+    if (appContext == null)
       return;
-    new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(context, text, Toast.LENGTH_SHORT).show());
-  }
-
-  // ========================================================================
-  // 4. ОБРАБОТКА РЕЗУЛЬТАТА ЗАПРОСА РАЗРЕШЕНИЙ
-  // ========================================================================
-  public static void onRequestPermissionsResult(int requestCode,
-      int[] grantResults,
-      Context context,
-      String pendingMessage) {
-    if (requestCode == SMS_PERMISSION_CODE) {
-      if (grantResults.length > 0 &&
-          grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-        send(context, pendingMessage);
-      } else {
-        showToast(context, "Разрешение на отправку SMS не получено");
-      }
-    }
+    new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(appContext, text, Toast.LENGTH_SHORT).show());
   }
 
   // ========================================================================
