@@ -181,7 +181,6 @@ public class Digichat extends AppCompatActivity {
     private static final int BOTTOM = 4;
 
     // Views values
-    private final static int TERMVIEW = 1;
     private final static int MODEMVIEWnoWF = 3;
     public final static int MODEMVIEWwithWF = 4;
     private final static int INBOXVIEW = 5;
@@ -750,16 +749,10 @@ public class Digichat extends AppCompatActivity {
         if (flingDirection > 0) { // swipe/fling right
 
             switch (currentview) {
-
-                case TERMVIEW:
-                    displayMessages(RIGHT, lastMsgScreen);
-                    break;
-
                 case MODEMVIEWnoWF:
                 case MODEMVIEWwithWF:
-                    displayTerminal(RIGHT);
+                    displayMessages(RIGHT, lastMsgScreen);
                     break;
-
                 case INBOXVIEW:
                 case DRAFTSVIEW:
                 case OUTBOXVIEW:
@@ -774,16 +767,11 @@ public class Digichat extends AppCompatActivity {
                 // break;
 
                 default:
-                    displayTerminal(RIGHT); // Just in case
+                    displayMessages(RIGHT, lastMsgScreen);
 
             }
         } else { // swipe/fling left
             switch (currentview) {
-
-                case TERMVIEW:
-                    displayModem(LEFT, false);
-                    break;
-
                 case MODEMVIEWnoWF:
                 case MODEMVIEWwithWF:
                     // displayAPRS(LEFT);
@@ -796,7 +784,7 @@ public class Digichat extends AppCompatActivity {
                 case FORMSVIEW:
                 case TEMPLATESVIEW:
                 case SENTITEMSVIEW:
-                    displayTerminal(LEFT);
+                    displayModem(LEFT, false);
                     break;
 
                 // case NEWMSGVIEW :
@@ -804,7 +792,7 @@ public class Digichat extends AppCompatActivity {
                 // break;
 
                 default:
-                    displayTerminal(LEFT); // Just in case
+                    displayMessages(LEFT, lastMsgScreen);
 
             }
 
@@ -1206,10 +1194,10 @@ public class Digichat extends AppCompatActivity {
         Modem.updateModemCapabilityList();
 
         //If we do not have a last mode, this is the first time in the app (use NBEMS safest default: MT63-2000-Long)
-        if (Processor.RxModem == -1) Processor.RxModem = Modem.getMode("MT63_2000_LG");
+        if (Processor.RxModem == -1) Processor.RxModem = Modem.getMode("OLIVIA_4_125");
 
         // We start with the Terminal screen
-        displayTerminal(NORMAL);
+        displayMessages(RIGHT, INBOXVIEW);
     }
 
     /**
@@ -2339,7 +2327,7 @@ public class Digichat extends AppCompatActivity {
         }
         */
         // Change layout and remember which one we are on
-        currentview = TERMVIEW;
+        currentview = INBOXVIEW;
         setContentView(R.layout.terminal);
         screenAnimation((ViewGroup) findViewById(R.id.termscreen),
                 screenMovement);
