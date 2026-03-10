@@ -184,12 +184,13 @@ public class Digichat extends AppCompatActivity {
     private final static int MODEMVIEWnoWF = 3;
     public final static int MODEMVIEWwithWF = 4;
     private final static int INBOXVIEW = 5;
-    private final static int DRAFTSVIEW = 6;
-    private final static int OUTBOXVIEW = 7;
-    private final static int FORMSVIEW = 8;
-    private final static int TEMPLATESVIEW = 9;
+    // private final static int DRAFTSVIEW = 6;
+    // private final static int OUTBOXVIEW = 7;
+    private final static int NEWMESSAGE = 7;
+    // private final static int FORMSVIEW = 8;
+    // private final static int TEMPLATESVIEW = 9;
     private final static int SENTITEMSVIEW = 10;
-    private final static int LOGSVIEW = 20;
+    // private final static int LOGSVIEW = 20;
     private final static int ABOUTVIEW = 21;
 
     static ProgressBar SignalQuality = null;
@@ -600,7 +601,7 @@ public class Digichat extends AppCompatActivity {
         public void run() {
             runOnUiThread(new Runnable() {
                 public void run() {
-                    if (currentview == OUTBOXVIEW && !inFormDisplay) {
+                    if (currentview == NEWMESSAGE && !inFormDisplay) {
                         displayMessages(BOTTOM, currentview);
                     }
                 }
@@ -754,10 +755,7 @@ public class Digichat extends AppCompatActivity {
                     displayMessages(RIGHT, lastMsgScreen);
                     break;
                 case INBOXVIEW:
-                case DRAFTSVIEW:
-                case OUTBOXVIEW:
-                case FORMSVIEW:
-                case TEMPLATESVIEW:
+                case NEWMESSAGE:
                 case SENTITEMSVIEW:
                     displayModem(RIGHT, false);
                     break;
@@ -779,10 +777,7 @@ public class Digichat extends AppCompatActivity {
                     break;
 
                 case INBOXVIEW:
-                case DRAFTSVIEW:
-                case OUTBOXVIEW:
-                case FORMSVIEW:
-                case TEMPLATESVIEW:
+                case NEWMESSAGE:
                 case SENTITEMSVIEW:
                     displayModem(LEFT, false);
                     break;
@@ -3432,9 +3427,6 @@ public class Digichat extends AppCompatActivity {
 
         switch (msgScreen) {
             case INBOXVIEW:
-                // Disable the send all messages button
-                myButton = (Button) findViewById(R.id.button_sendall);
-                myButton.setEnabled(false);
                 // Load Received Messages
                 Message.loadFileListFromFolder(Processor.DirInbox, Message.SORTBYDATEREVERSED);
                 msgListView.setSelection(0);
@@ -3622,305 +3614,7 @@ public class Digichat extends AppCompatActivity {
                 });
                 break;
 
-            case FORMSVIEW:
-                // Disable the send all messages button
-                myButton = (Button) findViewById(R.id.button_sendall);
-                myButton.setEnabled(false);
-                // Load Html forms for edit of new messages
-                Message.loadFileListFromFolder(Processor.DirEntryForms, Message.SORTBYNAME);
-                //Scroll to top
-                msgListView.setSelection(0);
-                msgListView.performHapticFeedback(MODE_APPEND);
-                // Advise user of long pressed required
-                middleToastText(getString(R.string.txt_ComposeViewLongPress));
-                // Set listener for item selection
-                msgListView.setOnItemLongClickListener(new OnItemLongClickListener() {
-                    public boolean onItemLongClick(AdapterView<?> parent,
-                                                   View view, final int position, long id) {
-                        // When LONG clicked, display the file
-                        try {
-                            // Prevent swipping out of the WebView
-                            inFormDisplay = true;
-                            //Show the form and associated buttons
-                            setContentView(R.layout.formsmenupopup);
-                            // Initialize the return button
-                            myButton = (Button) findViewById(R.id.button_return);
-                            setTextSize(myButton);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    returnFromFormView();
-                                }
-                            });
-                            // Initialize the transfer over the radio button
-                            myButton = (Button) findViewById(R.id.button_transferoverradio);
-                            setTextSize(myButton);
-                            //myButton.setEnabled(false);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    //Check that we are dealing with a custom form. There is no value in
-                                    //    transfering pre-defined aka "hard-coded" forms without editing them first.
-                                    if (Message.isCustomForm(Message.getExtension(Message.formName, false))) {
-                                        //Prompt to confirm that we want to send the raw form, not to submit the data entered
-                                        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
-                                        myAlertDialog.setMessage(getString(R.string.txt_WarningSharingFormOnly));
-                                        myAlertDialog.setCancelable(false);
-                                        myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
-                                            public void onClick(DialogInterface dialog, int id) {
-                                                //Wrap the HTML form in an "html_form" Flmsg format
-                                                // Build message header first
-                                                String rawForm = Message.createHardCodedHeader("", header_reason_NEW, "html_form");
-                                                //Then add the html form itself
-                                                //rawForm += mDisplayForm; //Can't use this as it has the Submit buttons added in
-                                                try {
-                                                    // Read the form into a string
-                                                    File f = new File(Processor.HomePath + Processor.Dirprefix
-                                                            + Processor.DirEntryForms + Processor.Separator
-                                                            + mFileName);
-                                                    FileInputStream fileIS = new FileInputStream(f);
-                                                    BufferedReader buf = new BufferedReader(new InputStreamReader(fileIS));
-                                                    String readString = new String();
-                                                    while ((readString = buf.readLine()) != null) {
-                                                        rawForm += readString + "\n";
-                                                    }
-                                                } catch (FileNotFoundException e) {
-                                                    loggingclass.writelog("File Not Found Error in 'Send Raw Form' " + e.getMessage(), null, true);
-                                                } catch (IOException e) {
-                                                    loggingclass.writelog("IO Exception Error in 'Send Raw Form' " + e.getMessage(), null, true);
-                                                }
-                                                //Copy the result into the Outbox folder ready for TXing
-                                                String filePath = Processor.HomePath + Processor.Dirprefix
-                                                        + Processor.DirOutbox + Processor.Separator;
-                                                Message.saveDataStringAsFile(filePath, mFileName, rawForm);
-                                                returnFromFormView();
-                                            }
-                                        });
-                                        myAlertDialog.setNegativeButton(getString(R.string.txt_No), new DialogInterface.OnClickListener() {
-                                            public void onClick(DialogInterface dialog, int id) {
-                                                dialog.cancel();
-                                            }
-                                        });
-                                        myAlertDialog.show();
-                                    } else {
-                                        //Let the user know that we can't transfer that form
-                                        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
-                                        myAlertDialog.setMessage(getString(R.string.txt_SorryHardCodedForm));
-                                        myAlertDialog.setCancelable(false);
-                                        myAlertDialog.setNegativeButton(getString(R.string.txt_Ok), new DialogInterface.OnClickListener() {
-                                            public void onClick(DialogInterface dialog, int id) {
-                                                dialog.cancel();
-                                            }
-                                        });
-                                        myAlertDialog.show();
-                                    }
-                                }
-                            });
-                            // Initialize the Share over the Internet button
-                            myButton = (Button) findViewById(R.id.button_shareoverinternet);
-                            setTextSize(myButton);
-                            myButton.setEnabled(false);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    returnFromFormView();
-                                }
-                            });
-                            mWebView = (WebView) findViewById(R.id.htmlwebview1);
-                            setTextSize(myButton);
-                            // JD check if warranted or not
-                            // Prevent thread exception
-                            Activity activityBaseContext = Digichat.this;
-                            while (activityBaseContext.getParent() != null) {
-                                Log.i("ActivityTree", activityBaseContext.getClass().getSimpleName());
-                                activityBaseContext = activityBaseContext.getParent();
-                            }
-                            mWebView.getSettings().setJavaScriptEnabled(true);
-                            mWebView.setWebViewClient(new WebViewClient()); // wouldn't work without this!
-                            // Not needed yet (No Discard Button in form)
-                            //mWebView.setWebChromeClient(new WebChromeClient());
-                            mWebView.addJavascriptInterface(new JavascriptAccess(activityBaseContext), "JavascriptAccess");
-                            //Prevent caching of pictures
-                            mWebView.clearCache(false);
-                            // Android horizontal scroll issue
-                            // mWebView.getSettings().setLoadWithOverviewMode(false);
-                            // mWebView.getSettings().setUseWideViewPort(true);
-                            // JD debug webview not updating on orientation change sometimes
-                            // mWebView.getSettings().setRenderPriority(RenderPriority.HIGH);
-                            // mWebView.getSettings().setLoadWithOverviewMode(false);
-                            // mWebView.getSettings().setUseWideViewPort(true);
-
-                            // Pre-load a "Formating..." Message
-                            mWebView.loadData(getString(R.string.txt_FormattingWait), "text/html", "UTF-8");
-                            // Format for entering new message
-                            mFileName = (String) parent.getItemAtPosition(position);
-                            new backgroundNewFormDisplay().execute();
-                        } catch (Exception e) {
-                            loggingclass.writelog("Error in 'FORMSVIEW' " + e.getMessage(), null, true);
-                        }
-                        return false;
-                    }
-                });
-                break;
-
-            case DRAFTSVIEW:
-                // Disable the send all messages button
-                myButton = (Button) findViewById(R.id.button_sendall);
-                myButton.setEnabled(false);
-                // Load Draft Messages
-                Message.loadFileListFromFolder(Processor.DirDrafts, Message.SORTBYDATEREVERSED);
-                //Scroll to top
-                msgListView.setSelection(0);
-                msgListView.performHapticFeedback(MODE_APPEND);
-                // Advise user of long pressed required for web pages
-                middleToastText(getString(R.string.txt_DraftViewLongPress));
-                // Set listener for item selection
-                msgListView.setOnItemLongClickListener(new OnItemLongClickListener() {
-                    public boolean onItemLongClick(AdapterView<?> parent,
-                                                   // msgListView.setOnItemClickListener(new
-                                                   // OnItemClickListener() {
-                                                   // public boolean onItemLongClick(AdapterView<?> parent,
-                                                   View view, final int position, long id) {
-                        // When LONG clicked, display the message
-                        try {
-                            // Prevent swipping out of the WebView
-                            inFormDisplay = true;
-                            //Show the form and associated buttons
-                            setContentView(R.layout.draftsmenupopup);
-
-                            // Delete button
-                            myButton = (Button) findViewById(R.id.button_delete);
-                            setTextSize(myButton);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(
-                                            Digichat.this);
-                                    myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteMessage));
-                                    myAlertDialog.setCancelable(false);
-                                    myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
-                                        public void onClick(DialogInterface dialog, int id) {
-                                            Message.deleteFile(Processor.DirDrafts, mFileName, true);// Advise deletion
-                                            returnFromFormView();
-                                        }
-                                    });
-                                    myAlertDialog.setNegativeButton(getString(R.string.txt_No), new DialogInterface.OnClickListener() {
-                                        public void onClick(DialogInterface dialog, int id) {
-                                            dialog.cancel();
-                                        }
-                                    });
-                                    myAlertDialog.show();
-                                }
-                            });
-                            // Return button
-                            myButton = (Button) findViewById(R.id.button_return);
-                            setTextSize(myButton);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    returnFromFormView();
-                                }
-                            });
-                            mWebView = (WebView) findViewById(R.id.htmlwebview1);
-                            mWebView.getSettings().setJavaScriptEnabled(true);
-                            mWebView.setWebViewClient(new WebViewClient()); // wouldn't work without this!
-                            // mWebView.setWebChromeClient(new WebChromeClient());
-                            mWebView.addJavascriptInterface(new JavascriptAccess(Digichat.myContext), "JavascriptAccess");
-                            // Android horizontal scroll issue
-                            mWebView.getSettings().setLoadWithOverviewMode(false);
-                            mWebView.getSettings().setUseWideViewPort(true);
-                            //Prevent caching of pictures
-                            mWebView.clearCache(false);
-                            // Pre-load a "Formating..." Message
-                            mWebView.loadData(getString(R.string.txt_FormattingWait), "text/html", "UTF-8");
-                            // Get the file name selected in the list
-                            mFileName = (String) parent.getItemAtPosition(position);
-                            new backgroundFormatForEditing(Processor.DirDrafts, jsSendDraftFormDataInject).execute();
-                        } catch (Exception e) {
-                            loggingclass.writelog("Error in 'DRAFTSVIEW' " + e.getMessage(), null, true);
-                        }
-                        return false;
-                    }
-                });
-                break;
-
-            case TEMPLATESVIEW:
-                // Disable the send all messages button
-                myButton = (Button) findViewById(R.id.button_sendall);
-                myButton.setEnabled(false);
-                // Load Template Messages
-                Message.loadFileListFromFolder(Processor.DirTemplates, Message.SORTBYNAME);
-                //Scroll to top
-                msgListView.setSelection(0);
-                msgListView.performHapticFeedback(MODE_APPEND);
-                // Advise user of long pressed required for web pages
-                middleToastText(getString(R.string.txt_TemplatesView));
-                // Set listener for item selection
-                msgListView.setOnItemLongClickListener(new OnItemLongClickListener() {
-                    public boolean onItemLongClick(AdapterView<?> parent,
-                                                   View view, final int position, long id) {
-                        // When LONG clicked, display the message
-                        try {
-                            // Prevent swipping out of the WebView
-                            inFormDisplay = true;
-                            //Show the form and associated buttons
-                            setContentView(R.layout.draftsmenupopup);
-
-                            // Delete button
-                            myButton = (Button) findViewById(R.id.button_delete);
-                            setTextSize(myButton);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
-                                    myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteMessage));
-                                    myAlertDialog.setCancelable(false);
-                                    myAlertDialog.setPositiveButton(getString(R.string.txt_Yes),
-                                            new DialogInterface.OnClickListener() {
-                                                public void onClick(DialogInterface dialog, int id) {
-                                                    Message.deleteFile(Processor.DirTemplates, mFileName, true);// Advise deletion
-                                                    returnFromFormView();
-                                                }
-                                            });
-                                    myAlertDialog
-                                            .setNegativeButton(getString(R.string.txt_No), new DialogInterface.OnClickListener() {
-                                                public void onClick(DialogInterface dialog, int id) {
-                                                    dialog.cancel();
-                                                }
-                                            });
-                                    myAlertDialog.show();
-                                }
-                            });
-                            // Return button
-                            myButton = (Button) findViewById(R.id.button_return);
-                            setTextSize(myButton);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    returnFromFormView();
-                                }
-                            });
-                            mWebView = (WebView) findViewById(R.id.htmlwebview1);
-                            mWebView.getSettings().setJavaScriptEnabled(true);
-                            mWebView.setWebViewClient(new WebViewClient()); // wouldn't work without this!
-                            // mWebView.setWebChromeClient(new WebChromeClient());
-                            // Android horizontal scroll issue
-                            mWebView.getSettings().setLoadWithOverviewMode(false);
-                            mWebView.getSettings().setUseWideViewPort(true);
-                            //Prevent caching of pictures
-                            mWebView.clearCache(false);
-                            mWebView.addJavascriptInterface(new JavascriptAccess(Digichat.myContext),
-                                    "JavascriptAccess");
-                            mWebView.loadData(getString(R.string.txt_FormattingWait), "text/html", "UTF-8");
-                            // Get the file name selected in the list
-                            mFileName = (String) parent.getItemAtPosition(position);
-                            new backgroundFormatForEditing(Processor.DirTemplates,
-                                    jsSendNewFormDataInject).execute();
-                        } catch (Exception e) {
-                            loggingclass.writelog("Error in 'TEMPLATESVIEW' " + e.getMessage(), null, true);
-                        }
-                        return false;
-                    }
-                });
-                break;
-
-            case OUTBOXVIEW:
-                // Enable the send all messages button
-                myButton = (Button) findViewById(R.id.button_sendall);
-                myButton.setEnabled(true);
+            case NEWMESSAGE:
                 // Load list of messages in outbox
                 Message.loadFileListFromFolder(Processor.DirOutbox, Message.SORTBYDATEREVERSED);
                 //Scroll to top
@@ -3978,80 +3672,6 @@ public class Digichat extends AppCompatActivity {
                                                     topToastText(getString(R.string.txt_PleaseWaitTxing));
                                                 }
                                             }
-                                        }
-                                    });
-                                    // Initialize the Share over the Internet button
-                                    myButton = (Button) findViewById(R.id.button_shareoverinternet);
-                                    setTextSize(myButton);
-                                    myButton.setOnClickListener(new OnClickListener() {
-                                        //Added options in wrap and raw format
-                                        public void onClick(View v) {
-                                            //Prompt for sharing format
-                                            sharingAction = FORPRINTING; //To match the default in the sharedialog layout
-                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
-                                            myAlertDialog.setView(((Activity) Digichat.myContext).getLayoutInflater()
-                                                    .inflate(R.layout.sharedialog, null));
-                                            myAlertDialog.setPositiveButton(getString(R.string.txt_HTML), new DialogInterface.OnClickListener() {
-                                                public void onClick(DialogInterface dialog, int id) {
-                                                    mDisplayForm = Message.formatForDisplay(Processor.DirOutbox, mFileName, ".html");
-                                                    Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, ".html", sharingAction);
-                                                    //Save file name in global variable in case we need it in onActivityResult
-                                                    Digichat.lastSharedFileName = mFileName;
-                                                    startActivityForResult(Intent.createChooser(shareIntent, getString(R.string.txt_SendForm)), SHARE_OUTBOX_MESSAGE_RESULT);
-                                                    Message.addEntryToLog(Message.dateTimeStamp() + ": " + getString(R.string.txt_Shared) + " " + mFileName);
-                                                }
-                                            });
-                                            myAlertDialog.setNegativeButton(getString(R.string.txt_RawFlmsg), new DialogInterface.OnClickListener() {
-                                                public void onClick(DialogInterface dialog, int id) {
-                                                    mDisplayForm = Message.readFile(Processor.DirOutbox, mFileName);
-                                                    //Extract extension for the shareInfoIntent method
-                                                    String extension = ".raw";
-                                                    if (mFileName.indexOf(".") != -1) { //any dot
-                                                        //if (mFileName.lastIndexOf(".") != mFileName.length()) //Dot is not last character
-                                                        extension = mFileName.substring(mFileName.lastIndexOf("."));
-                                                    }
-                                                    Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, extension, sharingAction);
-                                                    //Save file name in global variable in case we need it in onActivityResult
-                                                    Digichat.lastSharedFileName = mFileName;
-                                                    startActivityForResult(Intent.createChooser(shareIntent, getString(R.string.txt_SendForm)), SHARE_OUTBOX_MESSAGE_RESULT);
-                                                    Message.addEntryToLog(Message.dateTimeStamp() + ": " + getString(R.string.txt_Shared) + " " + mFileName);
-                                                }
-                                            });
-                                            myAlertDialog.setNeutralButton(getString(R.string.txt_WRAP), new DialogInterface.OnClickListener() {
-                                                public void onClick(DialogInterface dialog, int id) {
-                                                    mDisplayForm = Message.formatForTx(Processor.DirOutbox, mFileName, true, false);//Images in digital form, NO compression
-                                                    Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, ".wrap", sharingAction);
-                                                    //Save file name in global variable in case we need it in onActivityResult
-                                                    Digichat.lastSharedFileName = mFileName;
-                                                    startActivityForResult(Intent.createChooser(shareIntent, getString(R.string.txt_SendForm)), SHARE_OUTBOX_MESSAGE_RESULT);
-                                                    Message.addEntryToLog(Message.dateTimeStamp() + ": " + getString(R.string.txt_Shared) + " " + mFileName);
-                                                }
-                                            });
-                                            myAlertDialog.show();
-                                        }
-                                    });
-                                    // Delete button
-                                    myButton = (Button) findViewById(R.id.button_delete);
-                                    setTextSize(myButton);
-                                    myButton.setOnClickListener(new OnClickListener() {
-                                        public void onClick(View v) {
-                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
-                                            myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteMessage));
-                                            myAlertDialog.setCancelable(false);
-                                            myAlertDialog.setPositiveButton(getString(R.string.txt_Yes),
-                                                    new DialogInterface.OnClickListener() {
-                                                        public void onClick(DialogInterface dialog, int id) {
-                                                            Message.deleteFile(Processor.DirOutbox, mFileName, true);// Advise deletion
-                                                            returnFromFormView();
-                                                        }
-                                                    });
-                                            myAlertDialog.setNegativeButton(getString(R.string.txt_No),
-                                                    new DialogInterface.OnClickListener() {
-                                                        public void onClick(DialogInterface dialog, int id) {
-                                                            dialog.cancel();
-                                                        }
-                                                    });
-                                            myAlertDialog.show();
                                         }
                                     });
 
@@ -4306,9 +3926,6 @@ public class Digichat extends AppCompatActivity {
                 break;
 
             case SENTITEMSVIEW:
-                // Disable the send all messages button
-                myButton = (Button) findViewById(R.id.button_sendall);
-                myButton.setEnabled(false);
                 // Load list of messages in Sent folder
                 Message.loadFileListFromFolder(Processor.DirSent, Message.SORTBYDATEREVERSED);
                 //Scroll to top
@@ -4444,93 +4061,6 @@ public class Digichat extends AppCompatActivity {
                         });
                 break;
 
-            case LOGSVIEW:
-                // Disable the send all messages button
-                myButton = (Button) findViewById(R.id.button_sendall);
-                myButton.setEnabled(false);
-                // Load log text file
-                Message.loadFileListFromFolder(Processor.DirLogs, Message.SORTBYDATEREVERSED);
-                //Scroll to top
-                msgListView.setSelection(0);
-                // Set listener for item selection
-                msgListView.performHapticFeedback(MODE_APPEND);
-                // Advise user of long pressed required
-                middleToastText(getString(R.string.txt_LogsView));
-                msgListView.setOnItemLongClickListener(new OnItemLongClickListener() {
-                    public boolean onItemLongClick(AdapterView<?> parent,
-                                                   View view, final int position, long id) {
-                        String mLogText = "";
-                        // When LONG clicked, display the file
-                        try {
-                            // Prevent swipping out of the WebView
-                            inFormDisplay = true;
-                            //Show the form and associated buttons
-                            setContentView(R.layout.logsmenupopup);
-
-                            // TextView emailText = (TextView)
-                            // layout.findViewById(R.id.emailtext);
-                            // String myDisplayForm = new String();
-                            mDisplayForm = "";
-                            try {
-                                String mFileName = (String) parent.getItemAtPosition(position);
-                                // Read the log file
-                                File f = new File(Processor.HomePath + Processor.Dirprefix
-                                        + Processor.DirLogs + Processor.Separator + mFileName);
-                                FileInputStream fileIS = new FileInputStream(f);
-                                BufferedReader buf = new BufferedReader(
-                                        new InputStreamReader(fileIS));
-                                String readString = new String();
-                                while ((readString = buf.readLine()) != null) {
-                                    mLogText += readString + "\n";
-                                }
-                            } catch (FileNotFoundException e) {
-                                loggingclass.writelog("File Not Found Error in 'LOGSVIEW' " + e.getMessage(), null, true);
-                            } catch (IOException e) {
-                                loggingclass.writelog("IO Exception Error in 'LOGSVIEW' " + e.getMessage(), null, true);
-                            }
-                            TextView logTextView = (TextView) findViewById(R.id.logtext);
-                            logTextView.setText(mLogText);
-                            // Delete button
-                            myButton = (Button) findViewById(R.id.button_delete);
-                            setTextSize(myButton);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(
-                                            Digichat.this);
-                                    myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteLogFile));
-                                    myAlertDialog.setCancelable(false);
-                                    myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
-                                        public void onClick(DialogInterface dialog, int id) {
-                                            Message.deleteFile(Processor.DirLogs, Processor.messageLogFile, true);
-                                            returnFromFormView();
-                                        }
-                                    });
-                                    myAlertDialog.setNegativeButton(getString(R.string.txt_No), new DialogInterface.OnClickListener() {
-                                        public void onClick(
-                                                DialogInterface dialog,
-                                                int id) {
-                                            dialog.cancel();
-                                        }
-                                    });
-                                    myAlertDialog.show();
-                                }
-                            });
-                            // Initialize the return button
-                            myButton = (Button) findViewById(R.id.button_return);
-                            setTextSize(myButton);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    returnFromFormView();
-                                }
-                            });
-                        } catch (Exception e) {
-                            loggingclass.writelog("Error in 'LOGSVIEW' " + e.getMessage(), null, true);
-                        }
-                        return false;
-                    }
-                });
-                break;
-
             default:
                 break;
 
@@ -4547,39 +4077,13 @@ public class Digichat extends AppCompatActivity {
             }
         });
 
-        // Initialize the Forms view button
-        myButton = (Button) findViewById(R.id.button_forms);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                displayMessages(BOTTOM, FORMSVIEW);
-            }
-        });
-
-        // Initialize the Template view button
-        myButton = (Button) findViewById(R.id.button_templates);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                displayMessages(BOTTOM, TEMPLATESVIEW);
-            }
-        });
-
-        // Initialize the Drafts view button
-        myButton = (Button) findViewById(R.id.button_drafts);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                displayMessages(BOTTOM, DRAFTSVIEW);
-            }
-        });
 
         // Initialize the Outbox view button
-        myButton = (Button) findViewById(R.id.button_outbox);
+        myButton = (Button) findViewById(R.id.button_newmessage);
         setTextSize(myButton);
         myButton.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
-                displayMessages(BOTTOM, OUTBOXVIEW);
+                displayMessages(BOTTOM, NEWMESSAGE);
             }
         });
 
@@ -4591,43 +4095,6 @@ public class Digichat extends AppCompatActivity {
                 displayMessages(BOTTOM, SENTITEMSVIEW);
             }
         });
-
-        // Initialize the Template view button
-        myButton = (Button) findViewById(R.id.button_logs);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                displayMessages(BOTTOM, LOGSVIEW);
-
-                // EmailReceiver.receiveLatestEmail();
-
-//                EmailSender.sendEmail(
-//                        "Тестовое письмо",
-//                        "Привет! Это письмо отправлено из Android приложения."
-//                );
-            }
-        });
-
-        // Initialize the send all messages button
-        myButton = (Button) findViewById(R.id.button_sendall);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                //Check that we can use the current mode to send messages
-                int mIndex = Modem.getModeIndexFullList(Processor.RxModem);
-                String modemStr = Modem.modemCapListString[mIndex];
-                if (modemStr.startsWith("CONTESTIA")) {
-                    middleToastText(getString(R.string.txt_PleaseChangeMode));
-                } else {
-                    if (!Processor.TXActive && !Digichat.SendingAllMessages) {
-                        new backgroundSendAllMessages().execute();
-                    } else {
-                        topToastText(getString(R.string.txt_PleaseWaitTxing));
-                    }
-                }
-            }
-        });
-
     }
 
 
@@ -4643,88 +4110,6 @@ public class Digichat extends AppCompatActivity {
             } else if(view.getId() ==R.id.forSendingAsText) {
                 if (checked) sharingAction = FORSENDINGASTEXT;
             }
-    }
-
-
-    //Send all Outbox messages in sequence automatically
-    class backgroundSendAllMessages extends AsyncTask<Void, Integer, String> {
-
-        public backgroundSendAllMessages() {
-        }
-
-        @Override
-        protected void onPreExecute() {
-            SendingAllMessages = true;
-        }
-
-        @Override
-        protected String doInBackground(Void... arg0) {
-            // Send sequentially all messages in the outbox
-            String[] msgToSend = Message.createFileListFromFolder(Processor.DirOutbox);
-            if (msgToSend != null) {
-                for (int i = 0; i < msgToSend.length; i++) {
-                    if (!Modem.stopTX) {
-                        txMessageCount = ": " + Integer.toString(i + 1) + "/"
-                                + Integer.toString(msgToSend.length);
-                        //Use the last selection of methid, modes, speed and color for sending all attached images
-                        String imgModeForAllMsg = "MFSK64";
-                        digitalImages = true;
-                        if (Processor.imageTxModemIndex >= Modem.minImageModeIndex) {
-                            digitalImages = false;
-                            imgModeForAllMsg = Modem.modemCapListString[Processor.imageTxModemIndex];
-                        }
-                        String bufferToTx = Message.formatForTx(Processor.DirOutbox, msgToSend[i], digitalImages, true); //Allow compression
-                        displayMessagesRunnable = new DisplayMessagesRunner();
-                        //Need to send Station ID with message
-                        String preamble = "";
-                        if (config.getPreferenceB("PREPENDID", false)) {
-                            preamble = "\n\n" +  "...de " +  config.getPreferenceS("CALL", "NoCall") + "\n... start\n";
-                        } else {
-                            preamble = "\n";
-                        }
-                        //Attached Images addition
-                        Modem.txData(Processor.DirOutbox, msgToSend[i], preamble
-                                        + bufferToTx + "\n", (digitalImages ? 0 : Message.attachedPictureCount),
-                                Message.attachedPictureTxSPP, Message.attachedPictureColour, imgModeForAllMsg);
-                        // Wait until the end of Transmission to queue the next file
-                        try {
-                            Thread.sleep(500);
-                        } catch (InterruptedException e) {
-                            // TODO Auto-generated catch block
-                            e.printStackTrace();
-                        }
-                        //Added condition waiting for RX to have properly stopped
-                        while ((Processor.TXActive || (Modem.modemState != Modem.RXMODEMRUNNING)) && !Modem.stopTX) {
-                            try {
-                                Thread.sleep(500);
-                            } catch (InterruptedException e) {
-                                // TODO Auto-generated catch block
-                                e.printStackTrace();
-                            }
-                        }
-                        //Wait 1 second for the RX modem thread to settle again before the next transmission
-                        try {
-                            Thread.sleep(1000);
-                        } catch (InterruptedException e) {
-                            // TODO Auto-generated catch block
-                            e.printStackTrace();
-                        }
-                    }
-                }
-            }
-            return "";
-        }
-
-        protected void onProgressUpdate(Integer... a) {
-        }
-
-        protected void onPostExecute(String result) {
-            //Reset flags so that "send all messages" can be re-launched
-            Modem.stopTX = false;
-            SendingAllMessages = false;
-            txMessageCount = "";
-            Digichat.mHandler.post(Digichat.updatetitle);
-        }
     }
 
     //Save last mode used for next app start

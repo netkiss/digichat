@@ -14,10 +14,9 @@
     <string name="bt_HtmlFileCopy">Copie Html</string>
     <string name="bt_ImageMode">Mode Image</string>
     <string name="bt_Inbox">Reçus</string>
-    <string name="bt_Logs">Journal</string>
     <string name="bt_ModemOnOff">Modem On/Off</string>
     <string name="bt_NextMode">Mode Proc.</string>
-    <string name="bt_Outbox">A Envoyer</string>
+    <string name="bt_NewMessage">New message</string>
     <string name="bt_PlainText">Text Brut</string>
     <string name="bt_PrevMode">Mode Prec.</string>
     <string name="bt_Return">Retour</string>
@@ -28,7 +27,6 @@
     <string name="bt_SaveToDrafts">Sauver dans Brouillons</string>
     <string name="bt_SaveToOutbox">Sauver dans A Envoyer</string>
     <string name="bt_SaveToTemplates">Sauver dans Modèles</string>
-    <string name="bt_SendAllMessages">Envoyer Tous</string>
     <string name="bt_SendText">Env. Text</string>
     <string name="bt_Sent">Envoyés</string>
     <string name="bt_Share">Partage</string>

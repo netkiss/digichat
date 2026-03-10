@@ -14,10 +14,9 @@
     <string name="bt_HtmlFileCopy">Html Kopiuj</string>
     <string name="bt_ImageMode">Mod Obrazu</string>
     <string name="bt_Inbox">Odebrane</string>
-    <string name="bt_Logs">Logi</string>
     <string name="bt_ModemOnOff">Modem Włącz/Wyłącz</string>
     <string name="bt_NextMode">Następny Mod</string>
-    <string name="bt_Outbox">Nadawcza</string>
+    <string name="bt_NewMessage">New message</string>
     <string name="bt_PlainText">Czysty Tekst</string>
     <string name="bt_PrevMode">Poprzedni Mod</string>
     <string name="bt_Return">Powrót</string>
@@ -28,7 +27,6 @@
     <string name="bt_SaveToDrafts">Zapisz do Robocze</string>
     <string name="bt_SaveToOutbox">Zapisz do Nadawcza</string>
     <string name="bt_SaveToTemplates">Zapisz do Szablony</string>
-    <string name="bt_SendAllMessages">Wyślij Wszystkie</string>
     <string name="bt_SendText">Wyślij Tekst</string>
     <string name="bt_Sent">Wysłane</string>
     <string name="bt_Share">Udostępnij</string>

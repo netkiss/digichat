@@ -14,10 +14,9 @@
     <string name="bt_HtmlFileCopy">Html F.Cpy</string>
     <string name="bt_ImageMode">图像模式</string>
     <string name="bt_Inbox">收件箱</string>
-    <string name="bt_Logs">日志</string>
     <string name="bt_ModemOnOff">解码器\n开/关</string>
     <string name="bt_NextMode">下一模式</string>
-    <string name="bt_Outbox">发件箱</string>
+    <string name="bt_NewMessage">New message</string>
     <string name="bt_PlainText">纯文本</string>
     <string name="bt_PrevMode">上一模式</string>
     <string name="bt_Return">返回</string>
@@ -28,7 +27,6 @@
     <string name="bt_SaveToDrafts">保存到草稿箱</string>
     <string name="bt_SaveToOutbox">保存到发件箱</string>
     <string name="bt_SaveToTemplates">保存到模板</string>
-    <string name="bt_SendAllMessages">发送所有消息</string>
     <string name="bt_SendText">发送</string>
     <string name="bt_Sent">已发送</string>
     <string name="bt_Share">分享</string>

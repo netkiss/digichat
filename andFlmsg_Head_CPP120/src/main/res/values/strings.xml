@@ -14,10 +14,9 @@
     <string name="bt_HtmlFileCopy">Html F.Cpy</string>
     <string name="bt_ImageMode">Image Mode</string>
     <string name="bt_Inbox">Inbox</string>
-    <string name="bt_Logs">Logs</string>
     <string name="bt_ModemOnOff">Modem On/Off</string>
     <string name="bt_NextMode">Next Mode</string>
-    <string name="bt_Outbox">Outbox</string>
+    <string name="bt_NewMessage">New message</string>
     <string name="bt_PlainText">Plain Text</string>
     <string name="bt_PrevMode">Prev Mode</string>
     <string name="bt_Return">Return</string>
@@ -28,7 +27,6 @@
     <string name="bt_SaveToDrafts">Save To Drafts</string>
     <string name="bt_SaveToOutbox">Save To Outbox</string>
     <string name="bt_SaveToTemplates">Save To Templates</string>
-    <string name="bt_SendAllMessages">Send All Messages</string>
     <string name="bt_SendText">Send Text</string>
     <string name="bt_Sent">Sent</string>
     <string name="bt_Share">Share</string>
