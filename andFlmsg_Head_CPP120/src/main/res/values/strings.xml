@@ -18,6 +18,7 @@
     <string name="bt_NextMode">Next Mode</string>
     <string name="bt_NewMessage">New message</string>
     <string name="bt_PlainText">Plain Text</string>
+    <string name="bt_EnterMessage">Enter message</string>
     <string name="bt_PrevMode">Prev Mode</string>
     <string name="bt_Return">Return</string>
     <string name="bt_ReturnToModem">Return to Modem</string>

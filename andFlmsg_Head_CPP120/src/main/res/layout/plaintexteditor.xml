@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="match_parent"
+    android:background="#F0000040"
+    android:orientation="vertical"
+    android:weightSum="1" >
+
+    <!-- Верхняя панель: кнопки отправки и возврата -->
+    <LinearLayout
+        android:id="@+id/topButtons"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.02"
+        android:orientation="horizontal"
+        android:weightSum="1" >
+        
+        <Button
+            android:id="@+id/button_sendoverradio"
+            android:layout_width="87dp"
+            android:layout_height="70dp"
+            android:layout_gravity="fill_vertical"
+            android:text="@string/bt_TxOverRadio" />
+            
+        <Button
+            android:id="@+id/button_return"
+            android:layout_width="87dp"
+            android:layout_height="70dp"
+            android:layout_gravity="fill_vertical"
+            android:text="@string/bt_Return" />
+    </LinearLayout>
+
+    <!-- Панель выбора режима: Prev/Mode/Next -->
+    <LinearLayout
+        android:id="@+id/modeButtons"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.02"
+        android:orientation="horizontal"
+        android:weightSum="1" >
+        
+        <Button
+            android:id="@+id/button_prevmode"
+            android:layout_width="87dp"
+            android:layout_height="70dp"
+            android:layout_gravity="fill_vertical"
+            android:text="@string/bt_PrevMode" />
+            
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.6"
+            android:orientation="vertical" >
+            
+            <TextView
+                android:id="@+id/modetext"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:singleLine="true" />
+            <TextView
+                android:id="@+id/estimatetext"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:maxLines="2"
+                android:singleLine="false" />
+        </LinearLayout>
+        
+        <Button
+            android:id="@+id/button_nextmode"
+            android:layout_width="87dp"
+            android:layout_height="70dp"
+            android:layout_gravity="fill_vertical"
+            android:text="@string/bt_NextMode" />
+    </LinearLayout>
+
+    <!-- Поле ввода текста (занимает всё оставшееся место) -->
+    <EditText
+        android:id="@+id/edit_text_plain"
+        android:layout_width="fill_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.96"
+        android:gravity="top|start"
+        android:inputType="textMultiLine"
+        android:hint="@string/bt_EnterMessage"
+        android:background="#FFFFFF"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:padding="8dp" />
+
+</LinearLayout>
