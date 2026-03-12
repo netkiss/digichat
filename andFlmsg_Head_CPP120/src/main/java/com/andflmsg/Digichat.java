@@ -519,7 +519,7 @@ public class Digichat extends AppCompatActivity {
 
                 if (!Processor.TXActive && !Digichat.SendingAllMessages) {
                     // 1. Генерируем имя файла
-                    String fileName = "msg_" + Message.dateTimeStamp().replaceAll("[^0-9]", "_") + ".txt";
+                    String fileName = "msg_" + Message.dateTimeStamp() + ".txt";
                     String outboxPath = Processor.HomePath + Processor.Dirprefix + Processor.DirOutbox
                             + Processor.Separator;
 
@@ -529,10 +529,13 @@ public class Digichat extends AppCompatActivity {
                             : "\n";
 
                     // 3. Сохраняем файл в Outbox (как в оригинале)
-                    Message.saveDataStringAsFile(outboxPath, fileName, preamble + intext + "\n");
+                    // Message.saveDataStringAsFile(outboxPath, fileName, preamble + intext + "\n");
+                    Message.saveDataStringAsFile(outboxPath, fileName, intext);
 
                     // 4. Форматируем через formatForTx (КАК В ОРИГИНАЛЕ!)
-                    String bufferToTx = Message.formatForTx(Processor.DirOutbox, fileName, false, false);
+
+                    String bufferToTx = "\n[W:b][W:lf]" + intext +
+                            "[W:chksum " + CheckSum.Crc16(intext) + "][W:e]\n";
 
                     // 5. Очищаем поле и возвращаемся к списку
                     view.setText("");
@@ -1135,7 +1138,6 @@ public class Digichat extends AppCompatActivity {
         // Get a static copy of the activity instance
         this.myInstance = this;
 
-    
         // Request all permissions up-front and be done with it.
         // If the app can't perform properly with what is requested then
         // abort rather than have a crippled app running
