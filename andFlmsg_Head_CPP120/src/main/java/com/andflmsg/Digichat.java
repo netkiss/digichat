@@ -519,7 +519,11 @@ public class Digichat extends AppCompatActivity {
 
                 if (!Processor.TXActive && !Digichat.SendingAllMessages) {
                     // 1. Генерируем имя файла
-                    String fileName = "msg_" + Message.dateTimeStamp() + ".txt";
+                    java.util.Date now = new java.util.Date();
+                    java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.getDefault());
+                    String timestamp = sdf.format(now);
+                    String fileName = "msg_" + timestamp + ".txt"; // Результат: msg_20260312-091228.txt
+
                     String outboxPath = Processor.HomePath + Processor.Dirprefix + Processor.DirOutbox
                             + Processor.Separator;
 
@@ -4039,6 +4043,15 @@ public class Digichat extends AppCompatActivity {
         myButton.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
                 displayMessages(BOTTOM, INBOXVIEW);
+            }
+        });
+
+        // Initialize the Request view button
+        myButton = (Button) findViewById(R.id.button_request);
+        setTextSize(myButton);
+        myButton.setOnClickListener(new OnClickListener() {
+            public void onClick(View v) {
+                Processor.SendByRadio("REQUEST", false);
             }
         });
 

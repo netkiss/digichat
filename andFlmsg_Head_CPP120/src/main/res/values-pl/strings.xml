@@ -17,6 +17,7 @@
     <string name="bt_ModemOnOff">Modem Włącz/Wyłącz</string>
     <string name="bt_NextMode">Następny Mod</string>
     <string name="bt_NewMessage">New message</string>
+    <string name="bt_RequestMessage">Request message</string>
     <string name="bt_PlainText">Czysty Tekst</string>
     <string name="bt_PrevMode">Poprzedni Mod</string>
     <string name="bt_Return">Powrót</string>

@@ -17,6 +17,7 @@
     <string name="bt_ModemOnOff">解码器\n开/关</string>
     <string name="bt_NextMode">下一模式</string>
     <string name="bt_NewMessage">New message</string>
+    <string name="bt_RequestMessage">Request message</string>
     <string name="bt_PlainText">纯文本</string>
     <string name="bt_PrevMode">上一模式</string>
     <string name="bt_Return">返回</string>
