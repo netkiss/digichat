@@ -281,7 +281,7 @@ public class Processor extends Service {
                     if (sms != null) {
                         SendByRadio(sms.body, false);
                     } else {
-                        SendByRadio("There are no messages", true);
+                        SendByRadio("There are no messages", false);
                     }
 //                    SmsReceiver.onReceive("");
 
@@ -299,12 +299,10 @@ public class Processor extends Service {
                 PostToTerminal("\n " + Digichat.myContext.getString(R.string.txt_BadCrcFileContent) +
                         "\n" + Message.geterrtext());
                 //Save file anyway into a Blank form file for further usage
-                String resultString = Message.geterrtext();
+                String resultString = Blockline;
+                // String resultString = Message.geterrtext();
                 //Remove the WRAP section and try to store as a normal form
-                int formStart = resultString.indexOf("]<flmsg>");
-                if (formStart != -1) {
-                    resultString = resultString.substring(formStart + 1);
-                }
+
                 File msgReceivedFile = new File(Processor.HomePath +
                         Processor.Dirprefix + Processor.DirInbox + Processor.Separator
                         + "Last_Bad_CrC_Rx");
