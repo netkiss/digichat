@@ -389,7 +389,7 @@ public class Message {
             //Intent emailIntent = new Intent(Intent.ACTION_SENDTO,
             //								Uri.fromParts("mailto", mailId, null));
             //Add file name information if the format is not a wrap format
-            if (!mDisplayForm.startsWith("[W:b]")) {
+            if (!mDisplayForm.startsWith("[b]")) {
                 share.putExtra(Intent.EXTRA_SUBJECT, "Message " + mFileName + "\n");
             }
             // you can use simple text like this
@@ -912,8 +912,8 @@ public class Message {
             txBuffer = /*"[W:fn " + mFileName + "]" +*/
                     /*headerString +*/ dataString;
             chksumString = CheckSum.Crc16(txBuffer);
-            txBuffer = "[W:b][W:lf]" + txBuffer +
-                    "[W:chksum " + chksumString + "][W:e]\n";
+            txBuffer = "[b]" + txBuffer +
+                    "[c" + chksumString + "][e]\n";
         } catch (FileNotFoundException e) {
             Digichat.middleToastText(Digichat.myContext.getString(R.string.txt_FileNotFound) + ": " + mFileName);
         } catch (IOException e) {

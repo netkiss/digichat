@@ -945,14 +945,12 @@ public class Modem {
                     BlockString += inChar;
                     //Did we receive a new start of block before the end
                     //of the previous block? If so, restart reception
-                    if (BlockString.endsWith("[W:b]")) {
-                        BlockString = "[W:b]";
+                    WrapLF = true;
+
+                    if (BlockString.endsWith("[b]")) {
+                        BlockString = "[b]";
                         Processor.PostToTerminal(Digichat.myContext.getString(R.string.txt_ReceivingNewMessageDiscardingOld));
-                    } else if (BlockString.endsWith("[W:lf]")) {
-                        WrapLF = true;
-                    } else if (BlockString.endsWith("[W:crlf]")) {
-                        WrapLF = false;
-                    } else if (BlockString.endsWith("[W:e]")) {
+                    } else if (BlockString.endsWith("[e]")) {
                         //We have a complete block, process it
                         //Processor.PostToTerminal("End of Message. Processing...\n");
                         Processor.processWrapBlock(BlockString);
@@ -962,7 +960,7 @@ public class Modem {
                         FirstBracketReceived = false;
                     } else {
                         //Check for CRC section
-                        Pattern psc = Pattern.compile("WRAP:chksum ([0-9A-F]{4})");
+                        Pattern psc = Pattern.compile("WRAP:c ([0-9A-F]{4})");
                         Matcher msc = psc.matcher(BlockString);
                         if (msc.find()) {
                             Processor.CrcString = msc.group(1);
@@ -981,9 +979,9 @@ public class Modem {
                     }
                 } else {
                     BlockString += inChar;
-                    if (BlockString.endsWith("[W:b]")) {
+                    if (BlockString.endsWith("[b]")) {
                         FirstBracketReceived = true;
-                        BlockString = "[W:b]";
+                        BlockString = "[b]";
                         Processor.ReceivingForm = true;
                         Processor.PostToTerminal(Digichat.myContext.getString(R.string.txt_ReceivingNewMessage));
                     }

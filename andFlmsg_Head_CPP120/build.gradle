@@ -10,6 +10,8 @@ android {
 
     compileSdkVersion 29
 
+    ndkVersion "27.0.12077973"
+
     defaultConfig {
         applicationId "com.andflmsg"
         minSdkVersion 23

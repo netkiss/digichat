@@ -538,8 +538,8 @@ public class Digichat extends AppCompatActivity {
 
                     // 4. Форматируем через formatForTx (КАК В ОРИГИНАЛЕ!)
 
-                    String bufferToTx = "\n[W:b][W:lf]" + intext +
-                            "[W:chksum " + CheckSum.Crc16(intext) + "][W:e]\n";
+                    String bufferToTx = "\n[b]" + intext +
+                            "[c" + CheckSum.Crc16(intext) + "][e]\n";
 
                     // 5. Очищаем поле и возвращаемся к списку
                     view.setText("");

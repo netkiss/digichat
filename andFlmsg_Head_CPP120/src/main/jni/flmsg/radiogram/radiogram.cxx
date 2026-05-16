@@ -509,7 +509,7 @@ void cb_rg_wrap_import(string wrapfilename, string inpbuffer)
 int eval_rg_fsize()
 {
 	Ccrc16 chksum;
-	evalstr.assign("[W:b][W:lf][W:fn ");
+	evalstr.assign("[b][W:fn ");
 	evalstr.append(base_rg_filename).append("]");
 	update_rgfields();
 	update_header(FROM);
@@ -518,7 +518,7 @@ int eval_rg_fsize()
 	make_rg_buffer(true);
 	if (buffer.empty()) return 0;
 	evalstr.append( buffer );
-	evalstr.append("[W:chksum ").append(chksum.scrc16(evalstr)).append("][W:e]");
+	evalstr.append("[c").append(chksum.scrc16(evalstr)).append("][e]");
 	return evalstr.length();
 }
 

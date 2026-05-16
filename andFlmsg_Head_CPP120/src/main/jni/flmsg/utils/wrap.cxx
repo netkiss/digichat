@@ -114,11 +114,9 @@ using namespace std;
 //Socket *tcpip = (Socket *)0;
 //Address *localaddr = (Address *)0;
 
-const char *wrap_beg = "[W:b]";
-const char *wrap_end = "[W:e]";
-const char *wrap_crlf = "[W:crlf]";
-const char *wrap_lf = "[W:lf]";
-const char *wrap_chksum = "[W:chksum ";
+const char *wrap_beg = "[b]";
+const char *wrap_end = "[e]";
+const char *wrap_chksum = "[c";
 
 const char *b64_start = "[b64:start]";
 const char *b64_end = "[b64:end]";
@@ -448,7 +446,7 @@ bool wrapfile(bool with_ext)
 	check = chksum.scrc16(inptext);
 
 	string ostr(wrap_beg);
-	ostr.append(iscrlf ? wrap_crlf : wrap_lf);
+//	ostr.append(iscrlf ? wrap_crlf : wrap_lf);
 	ostr.append(inptext).append(wrap_chksum).append(check).append("]");
 	ostr.append(wrap_end);
 
@@ -484,19 +482,20 @@ bool unwrapfile(string inputBuffer)
 		return false;
 	}
 
-	p1 = inptext.find(wrap_crlf);
-	if (p1 != string::npos) { // original text had crlf pairs
-		iscrlf = true;
-		p1 += strlen(wrap_crlf);
-	} else {
-		p1 = inptext.find(wrap_lf);
-		if (p1 == string::npos) {
-			errtext = "Invalid file";
-			//Android temp LOG_INFO("%s", errtext.c_str());
-			return false;
-		}
-		p1 += strlen(wrap_lf);
-	}
+	p1 += strlen(wrap_beg);
+//	p1 = inptext.find(wrap_crlf);
+//	if (p1 != string::npos) { // original text had crlf pairs
+//		iscrlf = true;
+//		p1 += strlen(wrap_crlf);
+//	} else {
+//		p1 = inptext.find(wrap_lf);
+//		if (p1 == string::npos) {
+//			errtext = "Invalid file";
+//			//Android temp LOG_INFO("%s", errtext.c_str());
+//			return false;
+//		}
+//		p1 += strlen(wrap_lf);
+//	}
 
 	p2 = inptext.find(wrap_chksum, p1);
 	if (p2 == string::npos) return false;
@@ -535,19 +534,22 @@ bool unwrapfile(string inputBuffer)
 			//Android temp LOG_INFO("%s", errtext.c_str());
 			return false;
 		}
-		p1 = inptext.find(wrap_crlf);
-		if (p1 != string::npos) { // original text had crlf pairs
-			iscrlf = true;
-			p1 += strlen(wrap_crlf);
-		} else {
-			p1 = inptext.find(wrap_lf);
-			if (p1 == string::npos) {
-				errtext = "Invalid file";
-				//Android temp LOG_INFO("%s", errtext.c_str());
-				return false;
-			}
-			p1 += strlen(wrap_lf);
-		}
+
+		p1 += strlen(wrap_beg);
+
+//		p1 = inptext.find(wrap_crlf);
+//		if (p1 != string::npos) { // original text had crlf pairs
+//			iscrlf = true;
+//			p1 += strlen(wrap_crlf);
+//		} else {
+//			p1 = inptext.find(wrap_lf);
+//			if (p1 == string::npos) {
+//				errtext = "Invalid file";
+//				//Android temp LOG_INFO("%s", errtext.c_str());
+//				return false;
+//			}
+//			p1 += strlen(wrap_lf);
+//		}
 
 		p2 = inptext.find(wrap_chksum, p1);
 		if (p2 == string::npos) return false;
@@ -713,7 +715,7 @@ void xfr_via_socket(string basename, string inptext)
 // socket interface
 	string autosend;
 	autosend.assign("\n\n").append(wrap_beg);
-	autosend.append(iscrlf ? wrap_crlf : wrap_lf);
+//	autosend.append(iscrlf ? wrap_crlf : wrap_lf);
 	autosend.append(payload);
 	autosend.append(wrap_chksum).append(check).append("]");
 	autosend.append(wrap_end).append("\n\n");

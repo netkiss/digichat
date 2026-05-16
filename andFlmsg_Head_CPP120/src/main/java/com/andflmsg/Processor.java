@@ -211,8 +211,8 @@ public class Processor extends Service {
                 if(raw) {
                     bufferToTx = message;
                 } else {
-                    bufferToTx = "\n[W:b][W:lf]" + message +
-                            "[W:chksum " + CheckSum.Crc16(message) + "][W:e]\n";
+                    bufferToTx = "\n[b]" + message +
+                            "[c" + CheckSum.Crc16(message) + "][e]\n";
                 }
 
                 // Имитация передачи через модем
