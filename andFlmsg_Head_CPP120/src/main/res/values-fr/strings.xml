@@ -15,11 +15,9 @@
     <string name="bt_ImageMode">Mode Image</string>
     <string name="bt_Inbox">Reçus</string>
     <string name="bt_ModemOnOff">Modem On/Off</string>
-    <string name="bt_NextMode">Mode Proc.</string>
     <string name="bt_NewMessage">New message</string>
     <string name="bt_RequestMessage">Request message</string>
     <string name="bt_PlainText">Text Brut</string>
-    <string name="bt_PrevMode">Mode Prec.</string>
     <string name="bt_Return">Retour</string>
     <string name="bt_ReturnToModem">Retour ecran Modem</string>
     <string name="bt_ReturnToTerminal">Retour à l\'écran Console</string>
@@ -86,7 +84,7 @@
     <string name="pref_MaxPictureSizeBeforeAutoDownsize">Taille Max. d\'Image avant Reduction Automatique</string>
     <string name="pref_MaximunMegaPixels">Nombre de Mega Pixel Max.</string>
     <string name="pref_MessageWordsPerLine">Nombre de Mots par Ligne</string>
-    <string name="pref_ModeList">Liste de Modes</string>
+    <string name="pref_Modulation">Modulation</string>
     <string name="pref_ModemVolume">Volume Modem</string>
     <string name="pref_ModesSpecificSettings">Paramètres des Modes</string>
     <string name="pref_MultiPSKCompatibleFEC">FEC Compatible Version MultiPSK</string>
@@ -118,7 +116,6 @@
     <string name="pref_TransmitLowerStartTone">Tonalité Basse en Preambule (Tx)</string>
     <string name="pref_TuneMargin">Tolérance en fréquence (2 à 128, 8 par défaut)</string>
     <string name="pref_UseCompression">Compresser les Données à Transmettre</string>
-    <string name="pref_UseCustomListOfModes">Utiliser Liste Personnalisée de Modes</string>
     <string name="pref_UseGPSTime">Utiliser l\'Heure GPS</string>
     <string name="pref_UserInterface">INTERFACE UTILISATEUR</string>
     <string name="pref_WhenNewBWOrTonesSelected">Au Changement de Largeure de Bande / Tonalités</string>

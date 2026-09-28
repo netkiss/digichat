@@ -15,12 +15,10 @@
     <string name="bt_ImageMode">Image Mode</string>
     <string name="bt_Inbox">Inbox</string>
     <string name="bt_ModemOnOff">Modem On/Off</string>
-    <string name="bt_NextMode">Next Mode</string>
     <string name="bt_NewMessage">New message</string>
     <string name="bt_RequestMessage">Request message</string>
     <string name="bt_PlainText">Plain Text</string>
     <string name="bt_EnterMessage">Enter message</string>
-    <string name="bt_PrevMode">Prev Mode</string>
     <string name="bt_Return">Return</string>
     <string name="bt_ReturnToModem">Return to Modem</string>
     <string name="bt_ReturnToTerminal">Return To Terminal</string>
@@ -86,7 +84,7 @@
     <string name="pref_MaxPictureSizeBeforeAutoDownsize">Max Picture Size Before Auto-Downsize</string>
     <string name="pref_MaximunMegaPixels">Maximun Mega Pixels</string>
     <string name="pref_MessageWordsPerLine">Message Words/Line</string>
-    <string name="pref_ModeList">Mode List</string>
+    <string name="pref_Modulation">Modulation</string>
     <string name="pref_ModemVolume">Modem Volume</string>
     <string name="pref_ModesSpecificSettings">Modes Specific Settings</string>
     <string name="pref_MultiPSKCompatibleFEC">MultiPSK-compatible FEC</string>
@@ -118,7 +116,6 @@
     <string name="pref_TransmitLowerStartTone">Transmit Lower Start Tone</string>
     <string name="pref_TuneMargin">Tune Margin (2 to 128, default 8)</string>
     <string name="pref_UseCompression">Use Compression for Data Exchange</string>
-    <string name="pref_UseCustomListOfModes">Use Custom List Of Modes</string>
     <string name="pref_UseGPSTime">Use GPS Time</string>
     <string name="pref_UserInterface">USER INTERFACE</string>
     <string name="pref_WhenNewBWOrTonesSelected">When new BW/Tones selected</string>

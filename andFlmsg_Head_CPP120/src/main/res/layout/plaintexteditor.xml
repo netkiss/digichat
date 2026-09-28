@@ -30,7 +30,7 @@
             android:text="@string/bt_Return" />
     </LinearLayout>
 
-    <!-- Панель выбора режима: Prev/Mode/Next -->
+    <!-- Панель с текущим режимом и оценкой времени передачи -->
     <LinearLayout
         android:id="@+id/modeButtons"
         android:layout_width="fill_parent"
@@ -38,14 +38,7 @@
         android:layout_weight="0.02"
         android:orientation="horizontal"
         android:weightSum="1" >
-        
-        <Button
-            android:id="@+id/button_prevmode"
-            android:layout_width="87dp"
-            android:layout_height="70dp"
-            android:layout_gravity="fill_vertical"
-            android:text="@string/bt_PrevMode" />
-            
+
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -66,13 +59,6 @@
                 android:maxLines="2"
                 android:singleLine="false" />
         </LinearLayout>
-        
-        <Button
-            android:id="@+id/button_nextmode"
-            android:layout_width="87dp"
-            android:layout_height="70dp"
-            android:layout_gravity="fill_vertical"
-            android:text="@string/bt_NextMode" />
     </LinearLayout>
 
     <!-- Поле ввода текста (занимает всё оставшееся место) -->

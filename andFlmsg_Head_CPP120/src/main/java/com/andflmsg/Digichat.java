@@ -588,38 +588,6 @@ public class Digichat extends AppCompatActivity {
             }
         });
 
-        // === PREV MODE button ===
-        myButton = (Button) findViewById(R.id.button_prevmode);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                if (!Processor.ReceivingForm && ProcessorON && !Processor.TXActive
-                        && Modem.modemState == Modem.RXMODEMRUNNING) {
-                    Processor.TxModem = Processor.RxModem = Modem.getModeUpDown(Processor.RxModem, -1);
-                    Modem.changemode(Processor.RxModem);
-                    saveLastModeUsed(Processor.RxModem);
-                    updateModeDisplay();
-                    Digichat.mHandler.post(Digichat.updatetitle);
-                }
-            }
-        });
-
-        // === NEXT MODE button ===
-        myButton = (Button) findViewById(R.id.button_nextmode);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                if (!Processor.ReceivingForm && ProcessorON && !Processor.TXActive
-                        && Modem.modemState == Modem.RXMODEMRUNNING) {
-                    Processor.TxModem = Processor.RxModem = Modem.getModeUpDown(Processor.RxModem, +1);
-                    Modem.changemode(Processor.RxModem);
-                    saveLastModeUsed(Processor.RxModem);
-                    updateModeDisplay();
-                    Digichat.mHandler.post(Digichat.updatetitle);
-                }
-            }
-        });
-
         // Initialize text field
         EditText myView = (EditText) findViewById(R.id.edit_text_plain);
         myView.setText(savedTextMessage);
@@ -1347,9 +1315,6 @@ public class Digichat extends AppCompatActivity {
          * }
          */
 
-        // Get last mode (if not set, returns -1)
-        Processor.TxModem = Processor.RxModem = config.getPreferenceI("LASTMODEUSED", -1);
-
         // Get the RSID flags from stored preferences
         Modem.rxRsidOn = config.getPreferenceB("RXRSID", true);
         Modem.txRsidOn = config.getPreferenceB("TXRSID", true);
@@ -1357,10 +1322,12 @@ public class Digichat extends AppCompatActivity {
         // Update the list of available modems
         Modem.updateModemCapabilityList();
 
-        // If we do not have a last mode, this is the first time in the app (use NBEMS
-        // safest default: MT63-2000-Long)
-        if (Processor.RxModem == -1)
-            Processor.RxModem = Modem.getMode("OLIVIA_4_125");
+        // Get the single modulation selected in the preferences (default: Olivia 4-125)
+        String modeName = config.getPreferenceS("MODULATION", "OLIVIA_4_125");
+        if (!Modem.isModeAvailable(modeName)) {
+            modeName = "OLIVIA_4_125";
+        }
+        Processor.TxModem = Processor.RxModem = Modem.getMode(modeName);
 
         // We start with the Terminal screen
         displayMessages(RIGHT, INBOXVIEW);
@@ -1416,9 +1383,8 @@ public class Digichat extends AppCompatActivity {
             // RAM devices
             System.gc();
 
-            // Get current mode index (returns first position if not in list
-            // anymore in case we changed to custom mode list on the current
-            // mode)
+            // Make sure the current mode is still a valid one (returns first
+            // position in the list otherwise)
             Processor.RxModem = Processor.TxModem = Modem.customModeListInt[Modem.getModeIndex(Processor.RxModem)];
 
             startService(new Intent(Digichat.this, Processor.class));
@@ -4092,15 +4058,6 @@ public class Digichat extends AppCompatActivity {
         }
     }
 
-    // Save last mode used for next app start
-    public static void saveLastModeUsed(int modemCode) {
-        SharedPreferences.Editor editor = Digichat.mysp.edit();
-        editor.putString("LASTMODEUSED", Integer.toString(modemCode));
-        // Commit the edits!
-        editor.commit();
-
-    }
-
     private void setVolume(int sliderValue) {
         AudioManager audioManager = (AudioManager) Digichat.myContext.getSystemService(Context.AUDIO_SERVICE);
         try {
@@ -4330,52 +4287,6 @@ public class Digichat extends AppCompatActivity {
                     }
                     Digichat.mHandler.post(Digichat.updatetitle);
                 } catch (Exception ex) {
-                    loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
-                }
-            }
-        });
-
-        // JD Initialize the MODE UP button
-        myButton = (Button) findViewById(R.id.button_modeUP);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                try {
-                    if (!Processor.ReceivingForm && ProcessorON
-                            && !Processor.TXActive
-                            && Modem.modemState == Modem.RXMODEMRUNNING) {
-                        Processor.TxModem = Processor.RxModem = Modem
-                                .getModeUpDown(Processor.RxModem, +1);
-                        Modem.changemode(Processor.RxModem); // to make the changes effective
-                        saveLastModeUsed(Processor.RxModem);
-                        Digichat.mHandler.post(Digichat.updatetitle);
-                    }
-                }
-                // JD fix this catch action
-                catch (Exception ex) {
-                    loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
-                }
-            }
-        });
-
-        // JD Initialize the MODE DOWN button
-        myButton = (Button) findViewById(R.id.button_modeDOWN);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                try {
-                    if (!Processor.ReceivingForm && ProcessorON
-                            && !Processor.TXActive
-                            && Modem.modemState == Modem.RXMODEMRUNNING) {
-                        Processor.TxModem = Processor.RxModem = Modem
-                                .getModeUpDown(Processor.RxModem, -1);
-                        Modem.changemode(Processor.RxModem); // to make the changes effective
-                        saveLastModeUsed(Processor.RxModem);
-                        Digichat.mHandler.post(Digichat.updatetitle);
-                    }
-                }
-                // JD fix this catch action
-                catch (Exception ex) {
                     loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
                 }
             }

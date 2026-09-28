@@ -1,18 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <CheckBoxPreference
-        android:defaultValue="false"
-        android:key="USEMODELIST"
-        android:title="@string/pref_UseCustomListOfModes"></CheckBoxPreference>
-
-    <PreferenceScreen
-        android:dependency="USEMODELIST"
-        android:key="modelistPS"
-        android:title="@string/pref_ModeList">
-        <PreferenceCategory android:key="listofmodestouse"></PreferenceCategory>
-    </PreferenceScreen>
-
     <PreferenceScreen
         android:key="userInterfacePS"
         android:title="@string/pref_UserInterface">

@@ -98,8 +98,8 @@ public class Modem {
     public static int[] modemCapListInt = new int[MAXMODES];
     public static String[] modemCapListString = new String[MAXMODES];
     public static int numModes = 0;
-    //Custom list of modes as slected in the preferences (can include all modes above if 
-    //  "Custom List" is not selected, or alternatively all modes manually selected in preferences)
+    //List of modes used for TX/RX (mirrors the full capability list above; the single
+    //  modulation actually used is selected in the preferences with key MODULATION)
     public static int[] customModeListInt = new int[MAXMODES];
     public static String[] customModeListString = new String[MAXMODES];
     public static int customNumModes = 0;
@@ -132,8 +132,6 @@ public class Modem {
 
     //Declaration of native classes
     private native static String createCModem(int modemCode);
-
-    private native static void changeCModem(int modemCode, double newFrequency);
 
     private native static String initCModem(double frequency);
 
@@ -532,23 +530,11 @@ public class Modem {
                 }
             }
         }
-        //Do we want to use a custom list of modes?
-        boolean useModeList = config.getPreferenceB("USEMODELIST", false);
-        if (useModeList) {
-            customNumModes = 0;
-            boolean thatmode;
-            for (int i = 0; i < numModes; i++) {
-                thatmode = config.getPreferenceB("USE" + modemCapListString[i], false);
-                if (thatmode) {
-                    customModeListInt[customNumModes] = modemCapListInt[i];
-                    customModeListString[customNumModes++] = modemCapListString[i];
-                }
-            }
-        } else {
-            customModeListInt = modemCapListInt;
-            customModeListString = modemCapListString;
-            customNumModes = numModes;
-        }
+        //Single modulation is selected in the preferences (key MODULATION),
+        //the list always contains all modes supplied by the C++ modems
+        customModeListInt = modemCapListInt;
+        customModeListString = modemCapListString;
+        customNumModes = numModes;
         //Check that we have at least one mode (if not, take the first in the capability list)
         if (customNumModes < 1) {
             customNumModes = 1;
@@ -573,10 +559,18 @@ public class Modem {
     //Returns the modem code given a modem name (String)
     public static int getMode(String mstring) {
         int j = 0;
-        for (int i = 0; i < modemCapListInt.length; i++) {
+        for (int i = 0; i < numModes; i++) {
             if (modemCapListString[i].equals(mstring)) j = i;
         }
         return modemCapListInt[j];
+    }
+
+    //Returns true if the mode name is present in the capability list
+    public static boolean isModeAvailable(String mstring) {
+        for (int i = 0; i < numModes; i++) {
+            if (modemCapListString[i] != null && modemCapListString[i].equals(mstring)) return true;
+        }
+        return false;
     }
 
     //Returns the modem index in the array of modes available given a modem code
@@ -604,18 +598,6 @@ public class Modem {
             j = 0;
         }
         return j;
-    }
-
-
-    //Return the new mode code or the same if it hits the end of list either way
-    public static int getModeUpDown(int currentMode, int increment) {
-        //Find position of current mode
-        int j = getModeIndex(currentMode);
-        j += increment;
-        //Circular list
-        if (j < 0) j = customNumModes - 1;
-        if (j >= customNumModes) j = 0;
-        return customModeListInt[j];
     }
 
 
@@ -798,15 +780,14 @@ public class Modem {
                                 }
                                 if (rxRsidOn) {
                                     //if (rsidReturnedString.startsWith("\nRSID:")) {
-                                    if (rsidReturnedString.contains("\nRSID:")) {
-                                        //We have a new modem and/or centre frequency
-                                        //Modem.rxModemBuffer += rsidReturnedString; //Done elsewhere now
-                                        //Update the RSID waterfall frequency too
-                                        frequency = getCurrentFrequency();
-                                        Processor.RxModem = getCurrentMode();
-                                        Digichat.saveLastModeUsed(Processor.RxModem);
-                                        Digichat.mHandler.post(Digichat.updatetitle);
-                                    }
+                                     if (rsidReturnedString.contains("\nRSID:")) {
+                                         //We have a new centre frequency
+                                         //Modem.rxModemBuffer += rsidReturnedString; //Done elsewhere now
+                                         //Update the RSID waterfall frequency too
+                                         //The modulation itself is fixed by the MODULATION preference
+                                         frequency = getCurrentFrequency();
+                                         Digichat.mHandler.post(Digichat.updatetitle);
+                                     }
                                 }
                                 //Sets the latest squelch level for the modem to use
                                 setSquelchLevel(squelch);
@@ -876,14 +857,6 @@ public class Modem {
 
     public static void unPauseRxModem() {
         Processor.restartRxModem.release(1);
-    }
-
-    static void changemode(int newMode) {
-        //Stop the modem receiving side to prevent using the wrong values
-        pauseRxModem();
-        //Restart modem reception
-        unPauseRxModem();
-
     }
 
     static void setFrequency(double rxfreq) {

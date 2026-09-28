@@ -301,7 +301,7 @@ public class config {
                         editor.putBoolean("TXRSID", true);
 
                         //General and GUI
-                        editor.putBoolean("USEMODELIST", false);
+                        editor.putString("MODULATION", "OLIVIA_4_125");
                         editor.putString("BUTTONTEXTSIZE", "12");
                         //Modem - General
                         editor.putString("VOLUME", "10");

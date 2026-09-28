@@ -15,11 +15,9 @@
     <string name="bt_ImageMode">图像模式</string>
     <string name="bt_Inbox">收件箱</string>
     <string name="bt_ModemOnOff">解码器\n开/关</string>
-    <string name="bt_NextMode">下一模式</string>
     <string name="bt_NewMessage">New message</string>
     <string name="bt_RequestMessage">Request message</string>
     <string name="bt_PlainText">纯文本</string>
-    <string name="bt_PrevMode">上一模式</string>
     <string name="bt_Return">返回</string>
     <string name="bt_ReturnToModem">返回解码界面</string>
     <string name="bt_ReturnToTerminal">返回\n终端界面</string>
@@ -85,7 +83,7 @@
     <string name="pref_MaxPictureSizeBeforeAutoDownsize">自动缩小插入的图片</string>
     <string name="pref_MaximunMegaPixels">最大像素</string>
     <string name="pref_MessageWordsPerLine">消息 字/行</string>
-    <string name="pref_ModeList">模式列表</string>
+    <string name="pref_Modulation">调制方式</string>
     <string name="pref_ModemVolume">调制解调器音量</string>
     <string name="pref_ModesSpecificSettings">模式特定设置</string>
     <string name="pref_MultiPSKCompatibleFEC">兼容MultiPSK前向纠错</string>
@@ -117,7 +115,6 @@
     <string name="pref_TransmitLowerStartTone">传送较低的开始音</string>
     <string name="pref_TuneMargin">音调间距 (2 to 128, 默认 8)</string>
     <string name="pref_UseCompression">使用压缩进行数据交换</string>
-    <string name="pref_UseCustomListOfModes">使用自定义模式列表</string>
     <string name="pref_UseGPSTime">使用GPS时间</string>
     <string name="pref_UserInterface">用户界面</string>
     <string name="pref_WhenNewBWOrTonesSelected">选择新的BW /音调时</string>

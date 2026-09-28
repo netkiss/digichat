@@ -15,11 +15,9 @@
     <string name="bt_ImageMode">Mod Obrazu</string>
     <string name="bt_Inbox">Odebrane</string>
     <string name="bt_ModemOnOff">Modem Włącz/Wyłącz</string>
-    <string name="bt_NextMode">Następny Mod</string>
     <string name="bt_NewMessage">New message</string>
     <string name="bt_RequestMessage">Request message</string>
     <string name="bt_PlainText">Czysty Tekst</string>
-    <string name="bt_PrevMode">Poprzedni Mod</string>
     <string name="bt_Return">Powrót</string>
     <string name="bt_ReturnToModem">Powrót do Modemu</string>
     <string name="bt_ReturnToTerminal">Powrót Do Terminala</string>
@@ -86,7 +84,7 @@
     <string name="pref_MaxPictureSizeBeforeAutoDownsize">Maksymalny Rozmiar Obrazu Przed Auto-Zmniejszeniem</string>
     <string name="pref_MaximunMegaPixels">Maksimum Mega Pikseli</string>
     <string name="pref_MessageWordsPerLine">Wiadomość,Słowa w linii</string>
-    <string name="pref_ModeList">Lista Modów</string>
+    <string name="pref_Modulation">Modulacja</string>
     <string name="pref_ModemVolume">Głośność Modemu</string>
     <string name="pref_ModesSpecificSettings">Specyficzne Ustawienie Modów</string>
     <string name="pref_MultiPSKCompatibleFEC">MultiPSK-kompatybilne FEC</string>
@@ -118,7 +116,6 @@
     <string name="pref_TransmitLowerStartTone">Nadaj Niski Ton Startowy</string>
     <string name="pref_TuneMargin">Margines Strojenia (2 do 128, domyślny 8)</string>
     <string name="pref_UseCompression">Użyj Kompresji do Wymiany Danych</string>
-    <string name="pref_UseCustomListOfModes">Użyj Własnej Listy Modów</string>
     <string name="pref_UseGPSTime">Użyj Czasu GPS</string>
     <string name="pref_UserInterface">INTERFEJS UŻYTKOWNIKA</string>
     <string name="pref_WhenNewBWOrTonesSelected">Kiedy Wybrane Nowe Pasmo/Ton </string>

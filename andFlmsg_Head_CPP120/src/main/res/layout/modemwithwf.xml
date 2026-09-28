@@ -181,12 +181,6 @@
 		android:layout_height="49dp"
 		android:weightSum="1" 
 		android:layout_weight="0.03">
-		<Button android:id="@+id/button_modeUP"
-			android:text="@string/bt_NextMode"
-			android:layout_height="fill_parent"
-			android:layout_weight="0.25"
-			android:layout_width="0dp">
-		</Button>
 		<Button android:id="@+id/button_squelchUP"
 			android:text="@string/bt_SqlchUp"
 			android:layout_height="fill_parent"
@@ -211,12 +205,6 @@
 		android:layout_height="49dp"
 		android:layout_weight="0.03" 
 		android:weightSum="1">
-		<Button android:id="@+id/button_modeDOWN"
-			android:text="@string/bt_PrevMode"
-			android:layout_height="fill_parent"
-			android:layout_weight="0.25"
-			android:layout_width="0dp">
-		</Button>
 		<Button android:id="@+id/button_squelchDOWN"
 			android:text="@string/bt_SqlchDown"
 			android:layout_height="fill_parent"

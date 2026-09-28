@@ -49,13 +49,6 @@
 			    android:layout_weight="0.02"
 			    android:orientation="horizontal"
 			    android:weightSum="1" >
-			    <Button
-			        android:id="@+id/button_prevmode"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_PrevMode" >
-			    </Button>
 				<LinearLayout
 				    android:id="@+id/FrameLayout5"
 				    android:layout_width="wrap_content"
@@ -79,13 +72,6 @@
 					    android:singleLine="false"  >
 			        </TextView>
 			    </LinearLayout>
-			    <Button
-			        android:id="@+id/button_nextmode"
-			        android:layout_width="87dp"
-			        android:layout_height="70dp"
-			        android:layout_gravity="fill_vertical"
-			        android:text="@string/bt_NextMode" >
-			    </Button>
 			</LinearLayout>
 			
 			<LinearLayout 

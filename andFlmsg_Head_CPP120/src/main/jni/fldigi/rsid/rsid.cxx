@@ -750,7 +750,10 @@ void cRsId::apply(int iBin, int iSymbol, int extended)
 		REQ(init_modem, mbin, progdefaults.disable_rsid_freq_change ? currfreq : rsidfreq);
 */
 
-	change_CModem(p_rsid[n].mode, rsidfreq);
+	//The modulation is fixed by the MODULATION preference (no automatic mode switching),
+	//but follow the center frequency of the detected RSID
+	if (active_modem)
+		active_modem->set_freq(rsidfreq);
 
 }
 
