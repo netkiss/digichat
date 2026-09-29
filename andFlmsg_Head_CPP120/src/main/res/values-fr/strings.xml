@@ -21,7 +21,6 @@
     <string name="bt_Return">Retour</string>
     <string name="bt_ReturnToModem">Retour ecran Modem</string>
     <string name="bt_ReturnToTerminal">Retour à l\'écran Console</string>
-    <string name="bt_RxRsID">Rx RsID</string>
     <string name="bt_SaveAgain">Sauvé à Nouveau</string>
     <string name="bt_SaveToDrafts">Sauver dans Brouillons</string>
     <string name="bt_SaveToOutbox">Sauver dans A Envoyer</string>
@@ -32,21 +31,17 @@
     <string name="bt_SlantLeft">Incline à Gauche</string>
     <string name="bt_SlantRight">Incline à Droite</string>
     <string name="bt_SpeedColor">Vitesse/Couleur</string>
-    <string name="bt_SqlchDown">Sqlch -</string>
-    <string name="bt_SqlchUp">Sqlch +</string>
     <string name="bt_StopTx">Stop Trans.</string>
     <string name="bt_Templates">Modèles</string>
     <string name="bt_ToOutbox">à Envoyer</string>
     <string name="bt_TransferFormOnly">Envoi Formulaire</string>
     <string name="bt_Tune">Régler</string>
     <string name="bt_TxOverRadio">Envoi par Radio</string>
-    <string name="bt_TxRsID">Tx RsID</string>
     <string name="bt_WFallOnOff">W.Fall On/Off</string>
 
     <string name="pref_2To256">2,4,8,16,32,64,128 or 256</string>
     <string name="pref_8BitExtendedCharSet">Jeu de Charactères Etendu 8-Bit (UTF-8)</string>
     <string name="pref_AbortFormRxAfter">Abandonner la Réception aprés NN Secondes d\'inativité</string>
-    <string name="pref_AllowErrors">Taux d\'Erreur Permis</string>
     <string name="pref_AllowManualTuning">Ajustage Manuel de Fréquence Permis</string>
     <string name="pref_AlsoTransmitUpperStartTone">Aussi Transmètre la Tonalité de Départ Supérieure</string>
     <string name="pref_AndFlushRxPipeline">(et Nettoye le Pipeline de Réception)</string>
@@ -64,7 +59,6 @@
     <string name="pref_MyPhone">Adresse Courrier Electronique</string>
     <string name="pref_GatePhone">Adresse e-mail de la passerelle</string>
     <string name="pref_EncoderForCompression">Encodeur de Compression</string>
-    <string name="pref_EndOfXmtID">Envoi RSID après Transmission</string>
     <string name="pref_ExtractTimesOut">Délai Max. Entre Charatères</string>
     <string name="pref_FILENAME">NOM DE FICHIER</string>
     <string name="pref_FilterBandwidthFactor">Ratio de Bande Passante (1.0 à 2.0)</string>
@@ -74,7 +68,6 @@
     <string name="pref_ForceIntegrationReset">Forcer une Mise à Zero de l\'Integration (FEC)</string>
     <string name="pref_GPSTIME">HEURE GPS</string>
     <string name="pref_GeneralSettings">Paramètres Généraux</string>
-    <string name="pref_IDs">RSID</string>
     <string name="pref_IMAGEATTACHMENT">ATTACHEMENT D\'IMAGE</string>
     <string name="pref_IfItSavesTxCharacters">(Seulement si cela réduit les charactères à envoyer)</string>
     <string name="pref_IntegrationPeriod">Périodes d\'Intégration (2 à 128, 4 par défaut)</string>
@@ -84,7 +77,7 @@
     <string name="pref_MaxPictureSizeBeforeAutoDownsize">Taille Max. d\'Image avant Reduction Automatique</string>
     <string name="pref_MaximunMegaPixels">Nombre de Mega Pixel Max.</string>
     <string name="pref_MessageWordsPerLine">Nombre de Mots par Ligne</string>
-    <string name="pref_Modulation">Modulation</string>
+    <string name="pref_Modulation">MODULATION</string>
     <string name="pref_ModemVolume">Volume Modem</string>
     <string name="pref_ModesSpecificSettings">Paramètres des Modes</string>
     <string name="pref_MultiPSKCompatibleFEC">FEC Compatible Version MultiPSK</string>
@@ -103,7 +96,6 @@
     <string name="pref_PilotTone">Tonalité Pilote</string>
     <string name="pref_RADIOGRAM">RADIOGRAM</string>
     <string name="pref_SaveCpuResources">Economise le CPU</string>
-    <string name="pref_SearchesPassband">Cherche Toute la Bande Passante</string>
     <string name="pref_SerialInFileName">Numéro de Série dans le Nom du Fichier</string>
     <string name="pref_ShowARLDescription">Affiche la Description ARL des Codes</string>
     <string name="pref_SlowCpu">CPU Lent</string>
@@ -188,7 +180,6 @@
     <string name="txt_ReceivingFile">Reception en Cour</string>
     <string name="txt_ReceivingNewMessage">\n\nNouveau Message en Cour de Réception</string>
     <string name="txt_ReceivingNewMessageDiscardingOld">\n\nNouveau Message Reçu. Message Précédent Reçu Partiellement est Abandonné\n</string>
-    <string name="txt_RxRsID">Rx RsId</string>
     <string name="txt_S2N">S/B</string>
     <string name="txt_Save">Sauvegarder</string>
     <string name="txt_SavedFile">Fichier Sauvegardé</string>
@@ -212,7 +203,6 @@
     <string name="txt_ToFolder">Dans</string>
     <string name="txt_ToOutboxFolder">dans dossier d\'Envoi</string>
     <string name="txt_Transmitting">Transmission</string>
-    <string name="txt_TxRsID">Tx RsId</string>
     <string name="txt_UpdateForms">MàJ Formulaires</string>
     <string name="txt_UseDefault">Par Défaut</string>
     <string name="txt_UseGalleryToView">Utiliser la Galerie pour Afficher et Partager</string>

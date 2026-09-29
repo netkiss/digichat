@@ -296,10 +296,6 @@ public class config {
                     public void onClick(DialogInterface dialog, int id) {
                         SharedPreferences.Editor editor = Digichat.mysp.edit();
 
-                        //Restore RX and TX RSID in case they were disabled by error
-                        editor.putBoolean("RXRSID", true);
-                        editor.putBoolean("TXRSID", true);
-
                         //General and GUI
                         editor.putString("MODULATION", "OLIVIA_4_125");
                         editor.putString("BUTTONTEXTSIZE", "12");
@@ -307,10 +303,6 @@ public class config {
                         editor.putString("VOLUME", "10");
                         editor.putString("AFREQUENCY", "1500");
                         editor.putBoolean("SLOWCPU", false);
-                        //RSID
-                        editor.putBoolean("TXPOSTRSID",false);
-                        editor.putBoolean("RSIDWIDESEARCH",true);
-                        editor.putString("RSID_ERRORS", "2");
                         //8PSK
                         editor.putBoolean("8PSKPILOT",true);
                         editor.putString("8PSKPILOTPOWER", "-30");

@@ -21,7 +21,6 @@
     <string name="bt_Return">返回</string>
     <string name="bt_ReturnToModem">返回解码界面</string>
     <string name="bt_ReturnToTerminal">返回\n终端界面</string>
-    <string name="bt_RxRsID">接收RsID</string>
     <string name="bt_SaveAgain">再次保存</string>
     <string name="bt_SaveToDrafts">保存到草稿箱</string>
     <string name="bt_SaveToOutbox">保存到发件箱</string>
@@ -32,20 +31,16 @@
     <string name="bt_SlantLeft">向左倾斜</string>
     <string name="bt_SlantRight">向右倾斜</string>
     <string name="bt_SpeedColor">速率/色彩</string>
-    <string name="bt_SqlchDown">静噪 降</string>
-    <string name="bt_SqlchUp">静噪 升</string>
     <string name="bt_StopTx">停止发射</string>
     <string name="bt_Templates">模板</string>
     <string name="bt_ToOutbox">到发件箱</string>
     <string name="bt_TransferFormOnly">仅限Tfer表格</string>
     <string name="bt_Tune">调谐</string>
     <string name="bt_TxOverRadio">发送</string>
-    <string name="bt_TxRsID">发送RsID</string>
     <string name="bt_WFallOnOff">频谱图\n开/关</string>
     <string name="pref_2To256">2,4,8,16,32,64,128 或 256</string>
     <string name="pref_8BitExtendedCharSet">8位扩展字符(UTF-8)</string>
     <string name="pref_AbortFormRxAfter">若干秒无信号终止邮件接收</string>
-    <string name="pref_AllowErrors">允许错误</string>
     <string name="pref_AllowManualTuning">允许手动调整</string>
     <string name="pref_AlsoTransmitUpperStartTone">同时传送上限音</string>
     <string name="pref_AndFlushRxPipeline">(和刷新接收通道)</string>
@@ -63,7 +58,6 @@
     <string name="pref_MyPhone">电子邮件地址</string>
     <string name="pref_GatePhone">网关电子邮件地址</string>
     <string name="pref_EncoderForCompression">压缩编码器</string>
-    <string name="pref_EndOfXmtID">邮件结束时发送RSID</string>
     <string name="pref_ExtractTimesOut">提取超时</string>
     <string name="pref_FILENAME">文件名称</string>
     <string name="pref_FilterBandwidthFactor">滤波器带宽系数(1.0 to 2.0)</string>
@@ -73,7 +67,6 @@
     <string name="pref_ForceIntegrationReset">重置力集成（前向纠错）深度</string>
     <string name="pref_GPSTIME">GPS时间</string>
     <string name="pref_GeneralSettings">通用设置</string>
-    <string name="pref_IDs">RSID</string>
     <string name="pref_IMAGEATTACHMENT">图像附件</string>
     <string name="pref_IfItSavesTxCharacters">(注意：是否保存发送字符数)</string>
     <string name="pref_IntegrationPeriod">整合期 (2 to 128, 默认 4)</string>
@@ -102,7 +95,6 @@
     <string name="pref_PilotTone">提示音</string>
     <string name="pref_RADIOGRAM">电文</string>
     <string name="pref_SaveCpuResources">节省CPU资源</string>
-    <string name="pref_SearchesPassband">搜索通带</string>
     <string name="pref_SerialInFileName">文件名包含序列号</string>
     <string name="pref_ShowARLDescription">显示ARL说明</string>
     <string name="pref_SlowCpu">低速CPU</string>
@@ -211,7 +203,6 @@
     <string name="txt_ReceivingNewMessageDiscardingOld">
 \"\n\n接收新消息，有部分数据丢失\n\"
     </string>
-    <string name="txt_RxRsID">接收RsId</string>
     <string name="txt_S2N">S2N</string>
     <string name="txt_Save">保存</string>
     <string name="txt_SavedFile">保存的文件</string>
@@ -245,7 +236,6 @@
     <string name="txt_ToFolder">至</string>
     <string name="txt_ToOutboxFolder">到发件箱文件夹</string>
     <string name="txt_Transmitting">传送中</string>
-    <string name="txt_TxRsID">发送 RsId</string>
     <string name="txt_UpdateForms">更新表格</string>
     <string name="txt_UseDefault">默认文件夹</string>
     <string name="txt_UseGalleryToView">使用图库查看和共享</string>

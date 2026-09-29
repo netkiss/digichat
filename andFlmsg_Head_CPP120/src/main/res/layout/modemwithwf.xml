@@ -30,25 +30,6 @@
 		    android:minHeight="8dp"
 		    android:progress="0" />
 	</LinearLayout>
-    <LinearLayout
-        android:id="@+id/FrameLayout1A"
-        android:layout_width="fill_parent"
-        android:layout_height="18dp"
-        android:layout_weight="0.01" >
-        android:weightSum="1" >
-        <CheckBox
-            android:id="@+id/rxrsid"
-            android:layout_width="wrap_content"
-            android:layout_height="fill_parent"
-            android:layout_weight="0.5"
-            android:text="@string/txt_RxRsID" />
-        <CheckBox
-            android:id="@+id/txrsid"
-            android:layout_width="wrap_content"
-            android:layout_height="fill_parent"
-            android:layout_weight="0.5"
-            android:text="@string/txt_TxRsID" />
-    </LinearLayout>
 	<LinearLayout
 		android:id="@+id/FrameLayout1A1"
 		android:orientation="horizontal"
@@ -181,23 +162,17 @@
 		android:layout_height="49dp"
 		android:weightSum="1" 
 		android:layout_weight="0.03">
-		<Button android:id="@+id/button_squelchUP"
-			android:text="@string/bt_SqlchUp"
-			android:layout_height="fill_parent"
-			android:layout_weight="0.25"
-			android:layout_width="0dp">
-		</Button>
 		<Button android:id="@+id/button_modemONOFF"
 			android:text="@string/bt_ModemOnOff"
 			android:layout_height="fill_parent"
 			android:layout_width="0dp"
-			android:layout_weight="0.25">
+			android:layout_weight="0.5">
 		</Button>
 		<Button android:id="@+id/button_stopTX"
 			android:text="@string/bt_StopTx"
 			android:layout_height="fill_parent"
 			android:layout_width="0dp"
-			android:layout_weight="0.25">
+			android:layout_weight="0.5">
 		</Button>
 	</LinearLayout>
 	<LinearLayout android:id="@+id/FrameLayout4B"
@@ -205,22 +180,16 @@
 		android:layout_height="49dp"
 		android:layout_weight="0.03" 
 		android:weightSum="1">
-		<Button android:id="@+id/button_squelchDOWN"
-			android:text="@string/bt_SqlchDown"
-			android:layout_height="fill_parent"
-			android:layout_weight="0.25"
-			android:layout_width="0dp">
-		</Button>
 		<Button android:id="@+id/button_tune"
 			android:text="@string/bt_Tune"
 			android:layout_height="fill_parent"
 			android:layout_width="0dp"
-			android:layout_weight="0.25">
+			android:layout_weight="0.5">
 		</Button>
 		<Button android:id="@+id/button_waterfallONOFF"
 			android:text="@string/bt_WFallOnOff"
 			android:layout_width="0dp"
-			android:layout_weight="0.25"
+			android:layout_weight="0.5"
 			android:layout_height="fill_parent">
 		</Button>
 	</LinearLayout>

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- <PreferenceScreen
+        android:key="modulationPS"
+        android:title="@string/pref_Modulation">
+    </PreferenceScreen> -->
+
     <PreferenceScreen
         android:key="userInterfacePS"
         android:title="@string/pref_UserInterface">
@@ -64,24 +69,6 @@
         <PreferenceCategory
             android:key="modesspecificsCAT"
             android:title="@string/pref_ModesSpecificSettings">
-            <PreferenceScreen
-                android:key="rsidPS"
-                android:title="@string/pref_IDs">
-                <CheckBoxPreference
-                    android:defaultValue="false"
-                    android:key="TXPOSTRSID"
-                    android:title="@string/pref_EndOfXmtID" />
-                <CheckBoxPreference
-                    android:defaultValue="true"
-                    android:key="RSIDWIDESEARCH"
-                    android:title="@string/pref_SearchesPassband" />
-                <ListPreference
-                    android:defaultValue="2"
-                    android:entries="@array/rsid_errors_list"
-                    android:entryValues="@array/rsid_errors_values"
-                    android:key="RSID_ERRORS"
-                    android:title="@string/pref_AllowErrors" />
-            </PreferenceScreen>
             <PreferenceScreen
                 android:key="pskPS"
                 android:title="@string/pref_PSK">

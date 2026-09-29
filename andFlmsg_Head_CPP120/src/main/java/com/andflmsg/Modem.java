@@ -80,9 +80,10 @@ public class Modem {
     //	private static SampleRateConversion myResampler;
 
     public static double frequency = 1500.0;
-    public static double rsidFrequency = 0;
-    static double squelch = 20.0;
     static double metric = 50; //midrange
+
+    //Squelch was removed from the UI: keep the C++ squelch always open with a very low threshold
+    public static final double SQUELCH_ALWAYS_OPEN = -100.0;
 
     //Waterfall interaction
     public static double[] WaterfallAmpl = new double[RSID_FFT_SIZE];
@@ -113,10 +114,6 @@ public class Modem {
     public static AudioTrack txAt = null;
     public static boolean modemIsTuning = false;
 
-    //RSID Flags
-    public static boolean rxRsidOn;
-    public static boolean txRsidOn;
-
     //JD debug
     private static boolean CModemInitialized = false;
 
@@ -141,11 +138,7 @@ public class Modem {
 
     private native static double getMetric();
 
-    private native static double getCurrentFrequency();
-
-    private native static int getCurrentMode();
-
-    private native static String RsidCModemReceive(float[] myfbuffer, int length, boolean doSearch);
+    private native static void RsidCModemReceive(float[] myfbuffer, int length);
 
     private native static String createRsidModem();
 
@@ -158,8 +151,6 @@ public class Modem {
     private native static boolean txCProcess(byte[] buffer, int length);
 
     private native static void saveEnv();
-
-    private native static void txRSID();
 
     public native static int getTxProgressPercent();
 
@@ -691,7 +682,6 @@ public class Modem {
                     // Java methods while in C++
                     Modem.saveEnv();
 
-                    String rsidReturnedString;
                     String modemReturnedString;
                     modemState = RXMODEMSTARTING;
                     double startproctime = 0;
@@ -761,36 +751,13 @@ public class Modem {
                             startproctime = System.currentTimeMillis();
                             //Process only if Rx is ON, otherwise discard (we have already decided to TX)
                             if (RxON) {
-                                if (rxRsidOn || (Digichat.currentview == Digichat.MODEMVIEWwithWF)) {
-                                    //Re-sample to 11025Hz for RSID, THOR and MFSK modems
+                                if (Digichat.currentview == Digichat.MODEMVIEWwithWF) {
+                                    //Re-sample to 11025Hz and feed the waterfall display (FFT processing)
                                     int numSamples12K = SampleRateConversion.Process(so8K, numSamples8K, so12K, size12Kbuf);
-                                    //Conditional Rx RSID (keep the FFT processing for the waterfall)
-                                    rsidReturnedString = RsidCModemReceive(so12K, numSamples12K, rxRsidOn);
-                                    //As we flushed the RX pipe automatically, we need to process
-                                    // any left-over characters from the previous modem (critical
-                                    // for MT63 and Olivia in particular)
-                                    //Done in processRxChar() below now
-                                    //Modem.rxModemBuffer += rsidReturnedString;
-                                    //Processing of the characters received
-                                    for (int i = 0; i < rsidReturnedString.length(); i++) {
-                                        processRxChar(rsidReturnedString.charAt(i));
-                                    }
-                                } else {
-                                    rsidReturnedString = "";
+                                    RsidCModemReceive(so12K, numSamples12K);
                                 }
-                                if (rxRsidOn) {
-                                    //if (rsidReturnedString.startsWith("\nRSID:")) {
-                                     if (rsidReturnedString.contains("\nRSID:")) {
-                                         //We have a new centre frequency
-                                         //Modem.rxModemBuffer += rsidReturnedString; //Done elsewhere now
-                                         //Update the RSID waterfall frequency too
-                                         //The modulation itself is fixed by the MODULATION preference
-                                         frequency = getCurrentFrequency();
-                                         Digichat.mHandler.post(Digichat.updatetitle);
-                                     }
-                                }
-                                //Sets the latest squelch level for the modem to use
-                                setSquelchLevel(squelch);
+                                //Keep the squelch always open on the C++ side
+                                setSquelchLevel(SQUELCH_ALWAYS_OPEN);
                                 //Then process the RX data
                                 modemReturnedString = rxCProcess(so8K, numSamples8K);
                                 //Retreive latest signal quality for display
@@ -868,22 +835,6 @@ public class Modem {
         frequency = Integer.parseInt(frequencySTR);
         if (frequency < 500) frequency = 500;
         if (frequency > 2500) frequency = 2500;
-        squelch = Digichat.mysp.getFloat("SQUELCHVALUE", (float) 20.0);
-    }
-
-
-    /**
-     * @param squelchdiff the delta to add to squelch
-     */
-    public static void AddtoSquelch(double squelchdiff) {
-        squelch += (squelch > 10) ? squelchdiff : squelchdiff / 2;
-        if (squelch < 0) squelch = 0;
-        if (squelch > 100) squelch = 100;
-        //store value into preferences
-        SharedPreferences.Editor editor = Digichat.mysp.edit();
-        editor.putFloat("SQUELCHVALUE", (float) squelch);
-        // Commit the edits!
-        editor.commit();
     }
 
     public static void processRxChar(char inChar) {
@@ -1112,9 +1063,6 @@ public class Modem {
                         Modem.saveEnv();
                         //Init current modem for Tx
                         Modem.txInit(frequency);
-                        if (txRsidOn) {
-                            Modem.txRSID();
-                        }
                         //Encode character buffer into sound
                         //Changed for Utf-8 variable length codes
                         //Modem.txCProcess(txSendline.getBytes(), txSendline.length());
@@ -1139,7 +1087,6 @@ public class Modem {
                             //			    Modem.initCModem(frequency);
                             //changeCModem(modemCode, frequency);
                             TxMFSKPicture picModem = new TxMFSKPicture(modemCode);
-                            //PictureTxRSID picRSIDTx = new PictureTxRSID();
                             //debugging only
                             //Message.addEntryToLog(Message.dateTimeStamp() + "Done 'changeCModem' with modem # " + modemCode);
                             for (int i = 0; i < txNumberOfImagesToTx; i++) {
@@ -1149,16 +1096,6 @@ public class Modem {
                                     //Modem.txInit(frequency);
                                     //debugging only
                                     //Message.addEntryToLog(Message.dateTimeStamp() + "Done 'txInit' at frequency: " + frequency);
-                                    //Always send RSID
-                                    //Bug found by Stan KG5CKK. Thanks Stan.
-                                    // String modemName = Modem.modemCapListString[getModeIndex(modemCode)];
-                                    //String modemName = Modem.customModeListString[getModeIndex(modemCode)];
-                                    //Bug found by Liu Xinnan (BH5HDE), thank you:
-                                    // RSID not sent when image mfsk mode not selected in list of custom modes
-                                    String modemName = Modem.modemCapListString[getModeIndexFullList(modemCode)];
-                                    PictureTxRSID.send(modemName);
-                                    //debugging only
-                                    //Message.addEntryToLog(Message.dateTimeStamp() + "Done 'txRSID' ");
                                     //Send picture
                                     picModem.txImageProcess("", Message.attachedPictureArray[i],
                                             Message.attachedPictureWidth[i], Message.attachedPictureHeight[i],
@@ -1173,20 +1110,6 @@ public class Modem {
                                     //Message.addEntryToLog(Message.dateTimeStamp() + "Done 'release array' ");
                                 }
                             }
-                            //Change back to the previous mode (for post-Tx-RSID purposes)
-                            //Message.addEntryToLog(Message.dateTimeStamp() + "About to execute 'changeCModem' with modem # " + currentMode);
-                            //Modem.createCModem(currentMode);
-                            //Modem.initCModem(frequency);
-                            //changeCModem(currentMode, frequency);
-                            //debugging only
-                            //Message.addEntryToLog(Message.dateTimeStamp() + "Done 'changeCModem' with modem # " + currentMode);
-                        }
-                        //Send TX RSID if required
-                        //Check and send post-transmission RSID
-                        if (txRsidOn && config.getPreferenceB("TXPOSTRSID", false)) {
-                            Modem.txRSID();
-                            //debugging only
-                            //Message.addEntryToLog(Message.dateTimeStamp() + "Done post 'txRSID'");
                         }
                         //Stop audio track
                         txAt.stop();

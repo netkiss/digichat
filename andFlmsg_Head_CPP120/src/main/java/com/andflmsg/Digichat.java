@@ -411,7 +411,6 @@ public class Digichat extends AppCompatActivity {
             if ((SignalQuality != null)
                     && ((currentview == MODEMVIEWnoWF) || (currentview == MODEMVIEWwithWF))) {
                 SignalQuality.setProgress((int) Modem.metric);
-                SignalQuality.setSecondaryProgress((int) Modem.squelch);
             }
         }
     };
@@ -1314,10 +1313,6 @@ public class Digichat extends AppCompatActivity {
          * //Do nothing
          * }
          */
-
-        // Get the RSID flags from stored preferences
-        Modem.rxRsidOn = config.getPreferenceB("RXRSID", true);
-        Modem.txRsidOn = config.getPreferenceB("TXRSID", true);
 
         // Update the list of available modems
         Modem.updateModemCapabilityList();
@@ -4111,7 +4106,7 @@ public class Digichat extends AppCompatActivity {
         // initialise CPU load bar display
         CpuLoad = (ProgressBar) findViewById(R.id.cpu_load);
 
-        // initialise squelch and signal quality dislay
+        // initialise signal quality display
         SignalQuality = (ProgressBar) findViewById(R.id.signal_quality);
 
         myModemSC = (ScrollView) findViewById(R.id.modemscrollview);
@@ -4180,42 +4175,6 @@ public class Digichat extends AppCompatActivity {
             });
 
         }
-
-        // Initialize the RxRSID check box
-        checkbox = (CheckBox) findViewById(R.id.rxrsid);
-        Modem.rxRsidOn = config.getPreferenceB("RXRSID", true);
-        checkbox.setChecked(Modem.rxRsidOn);
-        checkbox.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                if (((CheckBox) v).isChecked()) {
-                    // Store preference
-                    config.setPreferenceB("RXRSID", true);
-                    Modem.rxRsidOn = true;
-                } else {
-                    // Store preference
-                    config.setPreferenceB("RXRSID", false);
-                    Modem.rxRsidOn = false;
-                }
-            }
-        });
-
-        // Initialize the TxRSID check box
-        checkbox = (CheckBox) findViewById(R.id.txrsid);
-        Modem.txRsidOn = config.getPreferenceB("TXRSID", true);
-        checkbox.setChecked(Modem.txRsidOn);
-        checkbox.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                if (((CheckBox) v).isChecked()) {
-                    // Store preference
-                    config.setPreferenceB("TXRSID", true);
-                    Modem.txRsidOn = true;
-                } else {
-                    // Store preference
-                    config.setPreferenceB("TXRSID", false);
-                    Modem.txRsidOn = false;
-                }
-            }
-        });
 
         // Initialize the volume slider bar
         SeekBar volControl = (SeekBar) findViewById(R.id.volumeSlider);
@@ -4287,36 +4246,6 @@ public class Digichat extends AppCompatActivity {
                     }
                     Digichat.mHandler.post(Digichat.updatetitle);
                 } catch (Exception ex) {
-                    loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
-                }
-            }
-        });
-
-        // JD Initialize the Squelch UP button
-        myButton = (Button) findViewById(R.id.button_squelchUP);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                try {
-                    Modem.AddtoSquelch(5.0);
-                }
-                // JD fix this catch action
-                catch (Exception ex) {
-                    loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
-                }
-            }
-        });
-
-        // JD Initialize the Squelch DOWN button
-        myButton = (Button) findViewById(R.id.button_squelchDOWN);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                try {
-                    Modem.AddtoSquelch(-5.0);
-                }
-                // JD fix this catch action
-                catch (Exception ex) {
                     loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
                 }
             }
