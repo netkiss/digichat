@@ -37,8 +37,8 @@ import ar.com.daidalos.afiledialog.FileChooserDialog;
 public class Processor extends Service {
 
 
-    static String application = "Digichat 1.6.0.7"; // Used to preset an empty status
-    static String version = "Version 1.6.0.7, 20231208";
+    static String application = "Digichat 1.0.2"; // Used to preset an empty status
+    static String version = "Version 1.0.2, 2026.29.09";
 
     static boolean onWindows = true;
     static String ModemPreamble = "";  // String to send before any Tx Buffer

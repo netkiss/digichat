@@ -250,48 +250,6 @@
     </PreferenceCategory>
 </PreferenceScreen>
 
-<PreferenceScreen
-        android:key="imageattachmentPS"
-        android:title="@string/pref_IMAGEATTACHMENT">
-        <EditTextPreference
-            android:defaultValue="0.5"
-            android:key="TARGETMAXMEGAPIXELS"
-            android:summary="@string/pref_MaxPictureSizeBeforeAutoDownsize"
-            android:title="@string/pref_MaximunMegaPixels" />
-        <EditTextPreference
-            android:defaultValue="70"
-            android:key="JPEGQUALITY"
-            android:summary="0 (smallest file) to 100 (best quality)"
-            android:title="@string/pref_JpegCompressionQuality" />
-    </PreferenceScreen>
-
-    <PreferenceScreen
-        android:key="dataexchangePS"
-        android:title="@string/pref_DATAEXCHANGE">
-        <CheckBoxPreference
-            android:defaultValue="true"
-            android:key="USECOMPRESSION"
-            android:summary="@string/pref_IfItSavesTxCharacters"
-            android:title="@string/pref_UseCompression"></CheckBoxPreference>
-        <ListPreference
-            android:defaultValue="1"
-            android:entries="@array/compression_encoder_list"
-            android:entryValues="@array/compression_encoder_values"
-            android:key="COMPRESSIONENCODER"
-            android:title="@string/pref_EncoderForCompression" />
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:key="FORCECOMPRESSION"
-            android:title="@string/pref_ForceCompressionOnTx" />
-        <ListPreference
-            android:defaultValue="4"
-            android:entries="@array/rx_timeout"
-            android:entryValues="@array/rx_timeout"
-            android:key="EXTRACTTIMEOUT"
-            android:summary="@string/pref_AbortFormRxAfter"
-            android:title="@string/pref_ExtractTimesOut" />
-    </PreferenceScreen>
-
     <PreferenceScreen
         android:key="userPS"
         android:title="@string/pref_GATEWAY">
@@ -322,58 +280,6 @@
             android:key="TEST_SMS_READ"
             android:title="Проверить чтение SMS" />
 
-    </PreferenceScreen>
-
-    <PreferenceScreen
-        android:key="datetimePS"
-        android:title="@string/pref_DateTimeFormat">
-        <ListPreference
-            android:defaultValue="0"
-            android:entries="@array/dateformat"
-            android:entryValues="@array/dateformatvalues"
-            android:key="DTFORMAT"
-            android:title="@string/pref_DateFormat" />
-        <ListPreference
-            android:defaultValue="0"
-            android:entries="@array/timeformat"
-            android:entryValues="@array/timeformatvalues"
-            android:key="UTC"
-            android:title="@string/pref_TimeFormat" />
-    </PreferenceScreen>
-
-    <PreferenceScreen
-        android:key="filePS"
-        android:title="@string/pref_FILENAME">
-        <CheckBoxPreference
-            android:defaultValue="true"
-            android:key="CALL_FNAME"
-            android:title="@string/pref_CallSignInFileName" />
-        <CheckBoxPreference
-            android:defaultValue="true"
-            android:key="DT_FNAME"
-            android:title="@string/pref_TimeInFileName" />
-        <CheckBoxPreference
-            android:defaultValue="true"
-            android:key="SERNBR_FNAME"
-            android:title="@string/pref_SerialInFileName" />
-        <EditTextPreference
-            android:defaultValue="1"
-            android:key="SERNBR"
-            android:title="@string/pref_NextSerialNumber" />
-    </PreferenceScreen>
-
-    <PreferenceScreen
-        android:key="RadiogramPS"
-        android:title="@string/pref_RADIOGRAM">
-        <EditTextPreference
-            android:defaultValue="5"
-            android:key="RGWORDSPERLINE"
-            android:title="@string/pref_MessageWordsPerLine" />
-        <CheckBoxPreference
-            android:defaultValue="true"
-            android:key="SHOWARLDESC"
-            android:summary="@string/pref_OnHTMLDisplayForms"
-            android:title="@string/pref_ShowARLDescription" />
     </PreferenceScreen>
 
 </PreferenceScreen>

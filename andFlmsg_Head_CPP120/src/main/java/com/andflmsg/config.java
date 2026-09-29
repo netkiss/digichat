@@ -332,20 +332,7 @@ public class config {
                         editor.putBoolean("MT63TWOTONES",true);
                         editor.putString("MT63TONEDURATION", "4");
                         editor.putBoolean("MT63AT500",false);
-                        //Image Attachments
-                        editor.putString("TARGETMAXMEGAPIXELS", "0.5");
-                        editor.putString("JPEGQUALITY", "70");
-                        //Data exchange
-                        editor.putBoolean("USECOMPRESSION",true);
-                        editor.putString("COMPRESSIONENCODER", "1");
-                        editor.putBoolean("FORCECOMPRESSION",false);
-                        editor.putString("EXTRACTTIMEOUT", "4");
                         //Personnal data - No Change
-                        //Date-Time format - No change
-                        //File name format - No change
-                        //Radiogram
-                        //editor.putString("RGWORDSPERLINE", "5");
-                        //editor.putBoolean("SHOWARLDESC",true);
                         //GPS Time
                         //editor.putBoolean("USEGPSTIME",false);
                         //editor.putString("LEAPSECONDS","0");
