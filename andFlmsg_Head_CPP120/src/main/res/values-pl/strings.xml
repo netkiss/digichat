@@ -91,7 +91,7 @@
     <string name="pref_NumberOfFecBlocks">(Liczba bloków FEC)</string>
     <string name="pref_NumberOfTones">Liczba Tonów</string>
     <string name="pref_OnHTMLDisplayForms">(W formularzach HTML)</string>
-    <string name="pref_PERSONALDATA">DANE OSOBISTE</string>
+    <string name="pref_GATEWAY">BRAMKA SMS</string>
     <string name="pref_PilotPowerDb">Moc Pilota (dB)</string>
     <string name="pref_PilotTone">Ton Pilota</string>
     <string name="pref_RADIOGRAM">RADIOGRAM</string>

@@ -148,10 +148,17 @@ public class myPreferences extends PreferenceActivity {
      * }
      */
 
-    requestDefaultSmsRole();
-
     // Start from the fixed section of the preferences
     addPreferencesFromResource(R.xml.preferences);
+
+    // Предлагать сделать приложение дефолтным для SMS только при входе в раздел PERSONAL DATA
+    Preference personalDataPS = findPreference("userPS");
+    if (personalDataPS != null) {
+      personalDataPS.setOnPreferenceClickListener(preference -> {
+        requestDefaultSmsRole();
+        return false; // false — чтобы экран всё равно открылся
+      });
+    }
 
     // Находим кнопки проверки SMS по ключу из XML
     Preference testSmsSendPref = findPreference("TEST_SMS_SEND");

@@ -294,7 +294,7 @@
 
     <PreferenceScreen
         android:key="userPS"
-        android:title="@string/pref_PERSONALDATA">
+        android:title="@string/pref_GATEWAY">
         <EditTextPreference
             android:defaultValue="@string/pref_NOCAL"
             android:key="CALL"

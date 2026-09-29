@@ -91,7 +91,7 @@
     <string name="pref_NumberOfFecBlocks">Nombre de Blocks de Correction D\'erreur (FEC)</string>
     <string name="pref_NumberOfTones">Nombre de Tonalités</string>
     <string name="pref_OnHTMLDisplayForms">Dans les Formulaires HTML</string>
-    <string name="pref_PERSONALDATA">DONNEES PERSONNELLES</string>
+    <string name="pref_GATEWAY">Passerelle SMS</string>
     <string name="pref_PilotPowerDb">Puissange Pilote (dB)</string>
     <string name="pref_PilotTone">Tonalité Pilote</string>
     <string name="pref_RADIOGRAM">RADIOGRAM</string>

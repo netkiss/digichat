@@ -90,7 +90,7 @@
     <string name="pref_NumberOfFecBlocks">(前向纠错分段)</string>
     <string name="pref_NumberOfTones">音调数量</string>
     <string name="pref_OnHTMLDisplayForms">(在HTML显示表单上)</string>
-    <string name="pref_PERSONALDATA">个人资料</string>
+    <string name="pref_GATEWAY">短信网关</string>
     <string name="pref_PilotPowerDb">提示音功率 (dB)</string>
     <string name="pref_PilotTone">提示音</string>
     <string name="pref_RADIOGRAM">电文</string>
