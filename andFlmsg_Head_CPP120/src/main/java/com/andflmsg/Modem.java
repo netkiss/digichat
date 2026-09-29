@@ -80,9 +80,10 @@ public class Modem {
     //	private static SampleRateConversion myResampler;
 
     public static double frequency = 1500.0;
-    public static double rsidFrequency = 0;
-    static double squelch = 20.0;
     static double metric = 50; //midrange
+
+    //Squelch was removed from the UI: keep the C++ squelch always open with a very low threshold
+    public static final double SQUELCH_ALWAYS_OPEN = -100.0;
 
     //Waterfall interaction
     public static double[] WaterfallAmpl = new double[RSID_FFT_SIZE];
@@ -98,8 +99,8 @@ public class Modem {
     public static int[] modemCapListInt = new int[MAXMODES];
     public static String[] modemCapListString = new String[MAXMODES];
     public static int numModes = 0;
-    //Custom list of modes as slected in the preferences (can include all modes above if 
-    //  "Custom List" is not selected, or alternatively all modes manually selected in preferences)
+    //List of modes used for TX/RX (mirrors the full capability list above; the single
+    //  modulation actually used is selected in the preferences with key MODULATION)
     public static int[] customModeListInt = new int[MAXMODES];
     public static String[] customModeListString = new String[MAXMODES];
     public static int customNumModes = 0;
@@ -112,10 +113,6 @@ public class Modem {
     //Tx variables
     public static AudioTrack txAt = null;
     public static boolean modemIsTuning = false;
-
-    //RSID Flags
-    public static boolean rxRsidOn;
-    public static boolean txRsidOn;
 
     //JD debug
     private static boolean CModemInitialized = false;
@@ -133,8 +130,6 @@ public class Modem {
     //Declaration of native classes
     private native static String createCModem(int modemCode);
 
-    private native static void changeCModem(int modemCode, double newFrequency);
-
     private native static String initCModem(double frequency);
 
     private native static String rxCProcess(short[] buffer, int length);
@@ -143,11 +138,7 @@ public class Modem {
 
     private native static double getMetric();
 
-    private native static double getCurrentFrequency();
-
-    private native static int getCurrentMode();
-
-    private native static String RsidCModemReceive(float[] myfbuffer, int length, boolean doSearch);
+    private native static void RsidCModemReceive(float[] myfbuffer, int length);
 
     private native static String createRsidModem();
 
@@ -160,8 +151,6 @@ public class Modem {
     private native static boolean txCProcess(byte[] buffer, int length);
 
     private native static void saveEnv();
-
-    private native static void txRSID();
 
     public native static int getTxProgressPercent();
 
@@ -202,7 +191,7 @@ public class Modem {
     //Called from the C++ side to echo the transmitted characters
     public static void putEchoChar(int txedChar) {
         Processor.monitor += (char) txedChar;
-        AndFlmsg.mHandler.post(AndFlmsg.updateModemScreen);
+        Digichat.mHandler.post(Digichat.updateModemScreen);
     }
 
 
@@ -210,7 +199,7 @@ public class Modem {
     public static void updateWaterfall(double[] aFFTAmpl) {
         System.arraycopy(aFFTAmpl, 0, WaterfallAmpl, 0, RSID_FFT_SIZE);
         Modem.newAmplReady = true;
-        AndFlmsg.mHandler.post(AndFlmsg.updatewaterfall);
+        Digichat.mHandler.post(Digichat.updatewaterfall);
     }
 
 
@@ -232,10 +221,10 @@ public class Modem {
         //Reset pixel pointer
         pixelNumber = 0;
         //Open the popup window
-        ((Activity) AndFlmsg.myContext).runOnUiThread(new Runnable() {
+        ((Activity) Digichat.myContext).runOnUiThread(new Runnable() {
             public void run() {
                 // Display the RX picture popup window
-                ((AndFlmsg) AndFlmsg.myContext).rxPicturePopup(mpicW, mpicH);
+                ((Digichat) Digichat.myContext).rxPicturePopup(mpicW, mpicH);
             }
         });
     }
@@ -260,7 +249,7 @@ public class Modem {
             //    e.printStackTrace();
             //}
             //Display updated bitmap
-            AndFlmsg.mHandler.post(AndFlmsg.updateMfskPicture);
+            Digichat.mHandler.post(Digichat.updateMfskPicture);
 
         }
     }
@@ -283,14 +272,14 @@ public class Modem {
         //Make the de-salanting buttons visible and pre-set the de-slanting amount
         slantValue = 0;
         //Enable the edit buttons
-        ((Activity) AndFlmsg.myContext).runOnUiThread(new Runnable() {
+        ((Activity) Digichat.myContext).runOnUiThread(new Runnable() {
             public void run() {
                 Button editButton;
-                editButton = (Button) AndFlmsg.pwLayout.findViewById(R.id.button_slant_left);
+                editButton = (Button) Digichat.pwLayout.findViewById(R.id.button_slant_left);
                 if (editButton != null) editButton.setEnabled(true);
-                editButton = (Button) AndFlmsg.pwLayout.findViewById(R.id.button_slant_right);
+                editButton = (Button) Digichat.pwLayout.findViewById(R.id.button_slant_right);
                 if (editButton != null) editButton.setEnabled(true);
-                editButton = (Button) AndFlmsg.pwLayout.findViewById(R.id.button_save_again);
+                editButton = (Button) Digichat.pwLayout.findViewById(R.id.button_save_again);
                 if (editButton != null) editButton.setEnabled(true);
             }
         });
@@ -313,7 +302,7 @@ public class Modem {
                 FileOutputStream out = new FileOutputStream(imgFile);
                 File fi = new File(inboxFolderPath + Processor.lastReceivedMessageFname);
                 if (!fi.isFile()) {
-                    AndFlmsg.middleToastText(AndFlmsg.myContext.getString(R.string.txt_FileNotFound) + ": " +
+                    Digichat.middleToastText(Digichat.myContext.getString(R.string.txt_FileNotFound) + ": " +
                             Processor.lastReceivedMessageFname);
                     return;
                 }
@@ -384,11 +373,11 @@ public class Modem {
                 //Copy new temp file in place of original
                 Message.copyAnyFile(Processor.DirTemp, Processor.lastReceivedMessageFname, Processor.DirInbox, false);
                 //Display a message
-                AndFlmsg.topToastText(AndFlmsg.myContext.getString(R.string.txt_ImageInsertedInMessage) + ": " + Processor.lastReceivedMessageFname);
+                Digichat.topToastText(Digichat.myContext.getString(R.string.txt_ImageInsertedInMessage) + ": " + Processor.lastReceivedMessageFname);
             } else { //Arrived too late, don't attach automatically
                 if (newPicture && (Processor.lastMessageNoExpectedImages > 0) && !Processor.pictureRxInTime) {
                     //Display a message, but save the image as an independant picture
-                    AndFlmsg.topToastText(AndFlmsg.myContext.getString(R.string.txt_ImageReceivedTooLate));
+                    Digichat.topToastText(Digichat.myContext.getString(R.string.txt_ImageReceivedTooLate));
                 }
             }
 
@@ -418,10 +407,10 @@ public class Modem {
             } else {
                 values.put(Images.Media.DESCRIPTION, "Fldigi Image");
                 //Display a message
-                AndFlmsg.topToastText(AndFlmsg.myContext.getString(R.string.txt_SavedImage) + ": " + fileName +
-                        "\n\n" + AndFlmsg.myContext.getString(R.string.txt_UseGalleryToView));
+                Digichat.topToastText(Digichat.myContext.getString(R.string.txt_SavedImage) + ": " + fileName +
+                        "\n\n" + Digichat.myContext.getString(R.string.txt_UseGalleryToView));
             }
-            ContentResolver cr = AndFlmsg.myContext.getContentResolver();
+            ContentResolver cr = Digichat.myContext.getContentResolver();
             cr.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
         } catch (Exception e) {
             loggingclass.writelog("Exception Error in 'saveLastPicture' " + e.getMessage(), null, true);
@@ -495,7 +484,7 @@ public class Modem {
         }
         picBitmap = Bitmap.createBitmap(deSlantedPic, mfskPicWidth, mfskPicHeight, Bitmap.Config.ARGB_8888);
         deSlantedPic = null; //Release for GC
-        AndFlmsg.mHandler.post(AndFlmsg.updateMfskPicture);
+        Digichat.mHandler.post(Digichat.updateMfskPicture);
 
     }
 
@@ -532,23 +521,11 @@ public class Modem {
                 }
             }
         }
-        //Do we want to use a custom list of modes?
-        boolean useModeList = config.getPreferenceB("USEMODELIST", false);
-        if (useModeList) {
-            customNumModes = 0;
-            boolean thatmode;
-            for (int i = 0; i < numModes; i++) {
-                thatmode = config.getPreferenceB("USE" + modemCapListString[i], false);
-                if (thatmode) {
-                    customModeListInt[customNumModes] = modemCapListInt[i];
-                    customModeListString[customNumModes++] = modemCapListString[i];
-                }
-            }
-        } else {
-            customModeListInt = modemCapListInt;
-            customModeListString = modemCapListString;
-            customNumModes = numModes;
-        }
+        //Single modulation is selected in the preferences (key MODULATION),
+        //the list always contains all modes supplied by the C++ modems
+        customModeListInt = modemCapListInt;
+        customModeListString = modemCapListString;
+        customNumModes = numModes;
         //Check that we have at least one mode (if not, take the first in the capability list)
         if (customNumModes < 1) {
             customNumModes = 1;
@@ -573,10 +550,18 @@ public class Modem {
     //Returns the modem code given a modem name (String)
     public static int getMode(String mstring) {
         int j = 0;
-        for (int i = 0; i < modemCapListInt.length; i++) {
+        for (int i = 0; i < numModes; i++) {
             if (modemCapListString[i].equals(mstring)) j = i;
         }
         return modemCapListInt[j];
+    }
+
+    //Returns true if the mode name is present in the capability list
+    public static boolean isModeAvailable(String mstring) {
+        for (int i = 0; i < numModes; i++) {
+            if (modemCapListString[i] != null && modemCapListString[i].equals(mstring)) return true;
+        }
+        return false;
     }
 
     //Returns the modem index in the array of modes available given a modem code
@@ -607,18 +592,6 @@ public class Modem {
     }
 
 
-    //Return the new mode code or the same if it hits the end of list either way
-    public static int getModeUpDown(int currentMode, int increment) {
-        //Find position of current mode
-        int j = getModeIndex(currentMode);
-        j += increment;
-        //Circular list
-        if (j < 0) j = customNumModes - 1;
-        if (j >= customNumModes) j = 0;
-        return customModeListInt[j];
-    }
-
-
     //Return true if the mode can send a picture
     public static boolean canSendPicture(int thisMode) {
         //To check is the modem can TX pictures, use the mode name
@@ -642,7 +615,7 @@ public class Modem {
         }
         int ii = 20; //number of 1/4 seconds wait
         while (--ii > 0) {
-            if (AndFlmsg.toBluetooth) {
+            if (Digichat.toBluetooth) {
                 //Bluetooth hack (use voice call)
                 audiorecorder = new AudioRecord(AudioSource.MIC, 8000, android.media.AudioFormat.CHANNEL_IN_MONO,
                         android.media.AudioFormat.ENCODING_PCM_16BIT, bufferSize);
@@ -673,24 +646,24 @@ public class Modem {
 
     //Appends received string to modem buffer
     public static void appendToModemBuffer(String rxedCharacters) {
-        synchronized(AndFlmsg.lockObject) {
-            AndFlmsg.ModemBuffer.append(rxedCharacters);
+        synchronized(Digichat.lockObject) {
+            Digichat.ModemBuffer.append(rxedCharacters);
         }
     }
 
 
     //Appends received buffer to modem buffer
     public static void appendToModemBuffer(StringBuffer rxedBuffer) {
-        synchronized(AndFlmsg.lockObject) {
-            AndFlmsg.ModemBuffer.append(rxedBuffer);
+        synchronized(Digichat.lockObject) {
+            Digichat.ModemBuffer.append(rxedBuffer);
         }
     }
 
 
     //Same for single character
     public static void appendToModemBuffer(char rxedCharacter) {
-        synchronized(AndFlmsg.lockObject) {
-            AndFlmsg.ModemBuffer.append(rxedCharacter);
+        synchronized(Digichat.lockObject) {
+            Digichat.ModemBuffer.append(rxedCharacter);
         }
     }
 
@@ -709,7 +682,6 @@ public class Modem {
                     // Java methods while in C++
                     Modem.saveEnv();
 
-                    String rsidReturnedString;
                     String modemReturnedString;
                     modemState = RXMODEMSTARTING;
                     double startproctime = 0;
@@ -771,7 +743,7 @@ public class Modem {
                         if (numSamples8K > 0)
                             Processor.cpuload = (int) (((double) (endproctime - startproctime)) / buffertime * 100);
                         if (Processor.cpuload > 100) Processor.cpuload = 100;
-                        AndFlmsg.mHandler.post(AndFlmsg.updatecpuload);
+                        Digichat.mHandler.post(Digichat.updatecpuload);
                         //Android try faster mode changes by having a smaller buffer to process						numSamples8K = audiorecorder.read(so8K, 0, 8000/4); //process only part of the buffer to avoid lumpy processing
                         numSamples8K = audiorecorder.read(so8K, 0, 8000 / 8); //process only part of the buffer to avoid lumpy processing
                         if (numSamples8K > 0) {
@@ -779,44 +751,20 @@ public class Modem {
                             startproctime = System.currentTimeMillis();
                             //Process only if Rx is ON, otherwise discard (we have already decided to TX)
                             if (RxON) {
-                                if (rxRsidOn || (AndFlmsg.currentview == AndFlmsg.MODEMVIEWwithWF)) {
-                                    //Re-sample to 11025Hz for RSID, THOR and MFSK modems
+                                if (Digichat.currentview == Digichat.MODEMVIEWwithWF) {
+                                    //Re-sample to 11025Hz and feed the waterfall display (FFT processing)
                                     int numSamples12K = SampleRateConversion.Process(so8K, numSamples8K, so12K, size12Kbuf);
-                                    //Conditional Rx RSID (keep the FFT processing for the waterfall)
-                                    rsidReturnedString = RsidCModemReceive(so12K, numSamples12K, rxRsidOn);
-                                    //As we flushed the RX pipe automatically, we need to process
-                                    // any left-over characters from the previous modem (critical
-                                    // for MT63 and Olivia in particular)
-                                    //Done in processRxChar() below now
-                                    //Modem.rxModemBuffer += rsidReturnedString;
-                                    //Processing of the characters received
-                                    for (int i = 0; i < rsidReturnedString.length(); i++) {
-                                        processRxChar(rsidReturnedString.charAt(i));
-                                    }
-                                } else {
-                                    rsidReturnedString = "";
+                                    RsidCModemReceive(so12K, numSamples12K);
                                 }
-                                if (rxRsidOn) {
-                                    //if (rsidReturnedString.startsWith("\nRSID:")) {
-                                    if (rsidReturnedString.contains("\nRSID:")) {
-                                        //We have a new modem and/or centre frequency
-                                        //Modem.rxModemBuffer += rsidReturnedString; //Done elsewhere now
-                                        //Update the RSID waterfall frequency too
-                                        frequency = getCurrentFrequency();
-                                        Processor.RxModem = getCurrentMode();
-                                        AndFlmsg.saveLastModeUsed(Processor.RxModem);
-                                        AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
-                                    }
-                                }
-                                //Sets the latest squelch level for the modem to use
-                                setSquelchLevel(squelch);
+                                //Keep the squelch always open on the C++ side
+                                setSquelchLevel(SQUELCH_ALWAYS_OPEN);
                                 //Then process the RX data
                                 modemReturnedString = rxCProcess(so8K, numSamples8K);
                                 //Retreive latest signal quality for display
                                 //Remove averaging metric = misc.decayavg(metric, getMetric(), 20);
                                 metric = getMetric();
                                 //metric = getMetric();
-                                AndFlmsg.mHandler.post(AndFlmsg.updatesignalquality);
+                                Digichat.mHandler.post(Digichat.updatesignalquality);
                                 //Now process all the characters received
                                 for (int i = 0; i < modemReturnedString.length(); i++) {
                                     processRxChar(modemReturnedString.charAt(i));
@@ -832,7 +780,7 @@ public class Modem {
                                 rxModemBuffer.delete(0, rxModemBuffer.length());
                                 appendToModemBuffer(txModemBuffer);
                                 txModemBuffer.delete(0, txModemBuffer.length());
-                                AndFlmsg.mHandler.post(AndFlmsg.updateModemScreen);
+                                Digichat.mHandler.post(Digichat.updateModemScreen);
                             }
                         }
                     }//while (RxON)
@@ -878,14 +826,6 @@ public class Modem {
         Processor.restartRxModem.release(1);
     }
 
-    static void changemode(int newMode) {
-        //Stop the modem receiving side to prevent using the wrong values
-        pauseRxModem();
-        //Restart modem reception
-        unPauseRxModem();
-
-    }
-
     static void setFrequency(double rxfreq) {
         frequency = rxfreq;
     }
@@ -895,22 +835,6 @@ public class Modem {
         frequency = Integer.parseInt(frequencySTR);
         if (frequency < 500) frequency = 500;
         if (frequency > 2500) frequency = 2500;
-        squelch = AndFlmsg.mysp.getFloat("SQUELCHVALUE", (float) 20.0);
-    }
-
-
-    /**
-     * @param squelchdiff the delta to add to squelch
-     */
-    public static void AddtoSquelch(double squelchdiff) {
-        squelch += (squelch > 10) ? squelchdiff : squelchdiff / 2;
-        if (squelch < 0) squelch = 0;
-        if (squelch > 100) squelch = 100;
-        //store value into preferences
-        SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
-        editor.putFloat("SQUELCHVALUE", (float) squelch);
-        // Commit the edits!
-        editor.commit();
     }
 
     public static void processRxChar(char inChar) {
@@ -945,14 +869,12 @@ public class Modem {
                     BlockString += inChar;
                     //Did we receive a new start of block before the end
                     //of the previous block? If so, restart reception
-                    if (BlockString.endsWith("[W:b]")) {
-                        BlockString = "[W:b]";
-                        Processor.PostToTerminal(AndFlmsg.myContext.getString(R.string.txt_ReceivingNewMessageDiscardingOld));
-                    } else if (BlockString.endsWith("[W:lf]")) {
-                        WrapLF = true;
-                    } else if (BlockString.endsWith("[W:crlf]")) {
-                        WrapLF = false;
-                    } else if (BlockString.endsWith("[W:e]")) {
+                    WrapLF = true;
+
+                    if (BlockString.endsWith("[b]")) {
+                        BlockString = "[b]";
+                        Processor.PostToTerminal(Digichat.myContext.getString(R.string.txt_ReceivingNewMessageDiscardingOld));
+                    } else if (BlockString.endsWith("[e]")) {
                         //We have a complete block, process it
                         //Processor.PostToTerminal("End of Message. Processing...\n");
                         Processor.processWrapBlock(BlockString);
@@ -962,7 +884,7 @@ public class Modem {
                         FirstBracketReceived = false;
                     } else {
                         //Check for CRC section
-                        Pattern psc = Pattern.compile("WRAP:chksum ([0-9A-F]{4})");
+                        Pattern psc = Pattern.compile("WRAP:c ([0-9A-F]{4})");
                         Matcher msc = psc.matcher(BlockString);
                         if (msc.find()) {
                             Processor.CrcString = msc.group(1);
@@ -974,18 +896,18 @@ public class Modem {
                         if (msc.find()) {
                             if (BlockString.endsWith(msc.group(0))) {
                                 Processor.FileNameString = msc.group(1);
-                                Processor.PostToTerminal("\n" + AndFlmsg.myContext.getString(R.string.txt_ReceivingFile) + ": " + Processor.FileNameString);
+                                Processor.PostToTerminal("\n" + Digichat.myContext.getString(R.string.txt_ReceivingFile) + ": " + Processor.FileNameString);
                                 //Processor.PostToTerminal("\n" + msc.group(0) + "\n");
                             }
                         }
                     }
                 } else {
                     BlockString += inChar;
-                    if (BlockString.endsWith("[W:b]")) {
+                    if (BlockString.endsWith("[b]")) {
                         FirstBracketReceived = true;
-                        BlockString = "[W:b]";
+                        BlockString = "[b]";
                         Processor.ReceivingForm = true;
-                        Processor.PostToTerminal(AndFlmsg.myContext.getString(R.string.txt_ReceivingNewMessage));
+                        Processor.PostToTerminal(Digichat.myContext.getString(R.string.txt_ReceivingNewMessage));
                     }
 
                 }
@@ -1043,7 +965,7 @@ public class Modem {
                 Processor.FileNameString = "";
                 Processor.ReceivingForm = false;
                 FirstBracketReceived = false;
-                Processor.PostToTerminal(AndFlmsg.myContext.getString(R.string.txt_MsgRxTimeout));
+                Processor.PostToTerminal(Digichat.myContext.getString(R.string.txt_MsgRxTimeout));
             }
         }
     }
@@ -1093,8 +1015,8 @@ public class Modem {
                         Modem.stopTX = false;
                         //Set flags to TXing
                         Processor.TXActive = true;
-                        Processor.Status = AndFlmsg.myContext.getString(R.string.txt_Transmitting);
-                        AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+                        Processor.Status = Digichat.myContext.getString(R.string.txt_Transmitting);
+                        Digichat.mHandler.post(Digichat.updatetitle);
                         //Stop the modem receiving side
                         pauseRxModem();
 
@@ -1108,7 +1030,7 @@ public class Modem {
                         //Open and initialise the sound system
                         int intSize = 4 * android.media.AudioTrack.getMinBufferSize(8000,
                                 AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT); //Android check the multiplier value for the buffer size
-                        if (AndFlmsg.toBluetooth) {
+                        if (Digichat.toBluetooth) {
                             txAt = new AudioTrack(AudioManager.STREAM_VOICE_CALL, 8000, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT, intSize, AudioTrack.MODE_STREAM);
                         } else {
                             txAt = new AudioTrack(AudioManager.STREAM_MUSIC, 8000, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT, intSize, AudioTrack.MODE_STREAM);
@@ -1117,10 +1039,10 @@ public class Modem {
                         txAt.setStereoVolume(1.0f, 1.0f);
                         txAt.play();
                         //Set requested volume AFTER we open the audio track as some devices (e.g. Oppo have two different volumes for when in or out of audio track
-                        AudioManager audioManager = (AudioManager) AndFlmsg.myContext.getSystemService(Context.AUDIO_SERVICE);
+                        AudioManager audioManager = (AudioManager) Digichat.myContext.getSystemService(Context.AUDIO_SERVICE);
                         try {
                             int maxVolume;
-                            int stream = AndFlmsg.toBluetooth ? AndFlmsg.STREAM_BLUETOOTH_SCO : AudioManager.STREAM_MUSIC;
+                            int stream = Digichat.toBluetooth ? Digichat.STREAM_BLUETOOTH_SCO : AudioManager.STREAM_MUSIC;
                             maxVolume = audioManager.getStreamMaxVolume(stream);
                             int mediaVolume = config.getPreferenceI("MEDIAVOLUME", 100);
                             if (mediaVolume < 5) mediaVolume = 5;
@@ -1129,7 +1051,7 @@ public class Modem {
                             audioManager.setStreamVolume(stream,
                                     maxVolume, 0);  // 0 can also be changed to AudioManager.FLAG_PLAY_SOUND
                         } catch (Exception e) {
-                            AndFlmsg.middleToastText("Error Adjusting Volume");
+                            Digichat.middleToastText("Error Adjusting Volume");
                         }
                         //Initalise the C++ modem TX side
                         String frequencySTR = config.getPreferenceS("AFREQUENCY", "1500");
@@ -1141,9 +1063,6 @@ public class Modem {
                         Modem.saveEnv();
                         //Init current modem for Tx
                         Modem.txInit(frequency);
-                        if (txRsidOn) {
-                            Modem.txRSID();
-                        }
                         //Encode character buffer into sound
                         //Changed for Utf-8 variable length codes
                         //Modem.txCProcess(txSendline.getBytes(), txSendline.length());
@@ -1168,7 +1087,6 @@ public class Modem {
                             //			    Modem.initCModem(frequency);
                             //changeCModem(modemCode, frequency);
                             TxMFSKPicture picModem = new TxMFSKPicture(modemCode);
-                            //PictureTxRSID picRSIDTx = new PictureTxRSID();
                             //debugging only
                             //Message.addEntryToLog(Message.dateTimeStamp() + "Done 'changeCModem' with modem # " + modemCode);
                             for (int i = 0; i < txNumberOfImagesToTx; i++) {
@@ -1178,16 +1096,6 @@ public class Modem {
                                     //Modem.txInit(frequency);
                                     //debugging only
                                     //Message.addEntryToLog(Message.dateTimeStamp() + "Done 'txInit' at frequency: " + frequency);
-                                    //Always send RSID
-                                    //Bug found by Stan KG5CKK. Thanks Stan.
-                                    // String modemName = Modem.modemCapListString[getModeIndex(modemCode)];
-                                    //String modemName = Modem.customModeListString[getModeIndex(modemCode)];
-                                    //Bug found by Liu Xinnan (BH5HDE), thank you:
-                                    // RSID not sent when image mfsk mode not selected in list of custom modes
-                                    String modemName = Modem.modemCapListString[getModeIndexFullList(modemCode)];
-                                    PictureTxRSID.send(modemName);
-                                    //debugging only
-                                    //Message.addEntryToLog(Message.dateTimeStamp() + "Done 'txRSID' ");
                                     //Send picture
                                     picModem.txImageProcess("", Message.attachedPictureArray[i],
                                             Message.attachedPictureWidth[i], Message.attachedPictureHeight[i],
@@ -1202,20 +1110,6 @@ public class Modem {
                                     //Message.addEntryToLog(Message.dateTimeStamp() + "Done 'release array' ");
                                 }
                             }
-                            //Change back to the previous mode (for post-Tx-RSID purposes)
-                            //Message.addEntryToLog(Message.dateTimeStamp() + "About to execute 'changeCModem' with modem # " + currentMode);
-                            //Modem.createCModem(currentMode);
-                            //Modem.initCModem(frequency);
-                            //changeCModem(currentMode, frequency);
-                            //debugging only
-                            //Message.addEntryToLog(Message.dateTimeStamp() + "Done 'changeCModem' with modem # " + currentMode);
-                        }
-                        //Send TX RSID if required
-                        //Check and send post-transmission RSID
-                        if (txRsidOn && config.getPreferenceB("TXPOSTRSID", false)) {
-                            Modem.txRSID();
-                            //debugging only
-                            //Message.addEntryToLog(Message.dateTimeStamp() + "Done post 'txRSID'");
                         }
                         //Stop audio track
                         txAt.stop();
@@ -1251,9 +1145,9 @@ public class Modem {
                             //debugging only
                             //Message.addEntryToLog(Message.dateTimeStamp() + "Done 'deleteFile'");
                             //Ensure we are using the right env variable for this TX thread
-                            Message.addEntryToLog(Message.dateTimeStamp() + " - " + AndFlmsg.myContext.getString(R.string.txt_SentMessagefile)
+                            Message.addEntryToLog(Message.dateTimeStamp() + " - " + Digichat.myContext.getString(R.string.txt_SentMessagefile)
                                     + ": " + txFileName);
-                            Thread displayMessagesThread = new Thread(AndFlmsg.displayMessagesRunnable);
+                            Thread displayMessagesThread = new Thread(Digichat.displayMessagesRunnable);
                             displayMessagesThread.start();
                             //debugging only
                             //Message.addEntryToLog(Message.dateTimeStamp() + "Done 'displayMessagesThread.start'");
@@ -1263,10 +1157,10 @@ public class Modem {
                         loggingclass.writelog("Can't output sound. Is Sound device busy?", null, true);
                     } finally {
                         Processor.TXActive = false;
-                        Processor.Status = AndFlmsg.myContext.getString(R.string.txt_Listening);
+                        Processor.Status = Digichat.myContext.getString(R.string.txt_Listening);
                         //VK2ETA added to clear progress info during a tune
-                        AndFlmsg.txProgressCount = "";
-                        AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+                        Digichat.txProgressCount = "";
+                        Digichat.mHandler.post(Digichat.updatetitle);
                         //Restart modem reception
                         unPauseRxModem();
                         //debugging only
@@ -1284,12 +1178,12 @@ public class Modem {
     //Connect to USB Serial device if present
     private static void connectUsbDevice() {
 
-        synchronized (AndFlmsg.lockUSB) {
+        synchronized (Digichat.lockUSB) {
             // Find all available drivers from attached devices.
-            UsbManager manager = (UsbManager) AndFlmsg.myContext.getSystemService(Context.USB_SERVICE);
+            UsbManager manager = (UsbManager) Digichat.myContext.getSystemService(Context.USB_SERVICE);
             List<UsbSerialDriver> availableDrivers = UsbSerialProber.getDefaultProber().findAllDrivers(manager);
             if (availableDrivers.isEmpty()) {
-                AndFlmsg.middleToastText("PTT via Serial Port Requested, But No Supported Device Found");
+                Digichat.middleToastText("PTT via Serial Port Requested, But No Supported Device Found");
                 return;
             }
 
@@ -1306,33 +1200,33 @@ public class Modem {
             */
             //Processor.PostToModem("Connection :" + connection == null ? " Null" : connection.toString());
 
-            if (connection == null && AndFlmsg.usbPermission == AndFlmsg.UsbPermission.Unknown && !manager.hasPermission(driver.getDevice())) {
+            if (connection == null && Digichat.usbPermission == Digichat.UsbPermission.Unknown && !manager.hasPermission(driver.getDevice())) {
                 //Debug Processor.PostToModem("Requesting permission");
-                AndFlmsg.usbPermission = AndFlmsg.UsbPermission.Requested;
-                PendingIntent usbPermissionIntent = PendingIntent.getBroadcast(AndFlmsg.myContext, 0, new Intent(AndFlmsg.INTENT_ACTION_GRANT_USB), 0);
+                Digichat.usbPermission = Digichat.UsbPermission.Requested;
+                PendingIntent usbPermissionIntent = PendingIntent.getBroadcast(Digichat.myContext, 0, new Intent(Digichat.INTENT_ACTION_GRANT_USB), 0);
                 manager.requestPermission(driver.getDevice(), usbPermissionIntent);
                 return;
             }
             if (connection == null) {
                 if (!manager.hasPermission(driver.getDevice()))
-                    AndFlmsg.middleToastText("USB Permission Denied");
+                    Digichat.middleToastText("USB Permission Denied");
                 else
-                    AndFlmsg.middleToastText("USB connection failed");
+                    Digichat.middleToastText("USB connection failed");
                 return;
             }
 
             //debug always open regardless
-            //if (AndFlmsg.usbSerialPort == null || (AndFlmsg.usbSerialPort != null && !AndFlmsg.usbSerialPort.isOpen())) {
-                AndFlmsg.usbSerialPort = driver.getPorts().get(0); // Most devices have just one usbSerialPort (usbSerialPort 0)
+            //if (Digichat.usbSerialPort == null || (Digichat.usbSerialPort != null && !Digichat.usbSerialPort.isOpen())) {
+                Digichat.usbSerialPort = driver.getPorts().get(0); // Most devices have just one usbSerialPort (usbSerialPort 0)
                 try {
-                    AndFlmsg.usbSerialPort.open(connection);
-                    AndFlmsg.usbSerialPort.setParameters(115200, 8, UsbSerialPort.STOPBITS_1, UsbSerialPort.PARITY_NONE);
+                    Digichat.usbSerialPort.open(connection);
+                    Digichat.usbSerialPort.setParameters(115200, 8, UsbSerialPort.STOPBITS_1, UsbSerialPort.PARITY_NONE);
                     //usbSerialPort.setRTS(<default here>);
                     //Same for DTR
-                    AndFlmsg.middleToastText("USB Serial Initialised.");
+                    Digichat.middleToastText("USB Serial Initialised.");
                     //Debug  Processor.PostToModem("USB Serial Initialised.");
                 } catch (IOException e) {
-                    AndFlmsg.middleToastText("Error at USB serial init: " + e);
+                    Digichat.middleToastText("Error at USB serial init: " + e);
                     //Debug  Processor.PostToModem("Error at USB serial init: " + e);
                 }
             //}
@@ -1349,10 +1243,10 @@ public class Modem {
         String switchStr = PttOnOff ? "ON" : "OFF";
         try {
             if (pttViaRTS) {
-                AndFlmsg.usbSerialPort.setRTS(PttOnOff);
+                Digichat.usbSerialPort.setRTS(PttOnOff);
             }
             if (pttViaDTR) {
-                AndFlmsg.usbSerialPort.setDTR(PttOnOff);
+                Digichat.usbSerialPort.setDTR(PttOnOff);
             }
             if (pttViaCAT) {
                 //Send Cat PTT ON Command
@@ -1364,10 +1258,10 @@ public class Modem {
             connectUsbDevice();
             try {
                 if (pttViaRTS) {
-                    AndFlmsg.usbSerialPort.setRTS(PttOnOff);
+                    Digichat.usbSerialPort.setRTS(PttOnOff);
                 }
                 if (pttViaDTR) {
-                    AndFlmsg.usbSerialPort.setDTR(PttOnOff);
+                    Digichat.usbSerialPort.setDTR(PttOnOff);
                 }
                 if (pttViaCAT) {
                     //Send Cat PTT ON Command
@@ -1393,8 +1287,8 @@ public class Modem {
         boolean pttViaCAT = config.getPreferenceB("CATASPTT", false);
         if (pttViaRTS | pttViaDTR | pttViaCAT) {
             //Send PTT ON command if possible
-            if (AndFlmsg.usbSerialPort != null && AndFlmsg.usbSerialPort.isOpen()) {
-                //AndFlmsg.middleToastText("PTT ON");
+            if (Digichat.usbSerialPort != null && Digichat.usbSerialPort.isOpen()) {
+                //Digichat.middleToastText("PTT ON");
                 sendPttCommand(true);
            }
             //Delay Audio for required period
@@ -1436,8 +1330,8 @@ public class Modem {
                 }
             }
             //Send PTT OFF command if possible
-            if (AndFlmsg.usbSerialPort != null && AndFlmsg.usbSerialPort.isOpen()) {
-                //AndFlmsg.middleToastText("PTT OFF");
+            if (Digichat.usbSerialPort != null && Digichat.usbSerialPort.isOpen()) {
+                //Digichat.middleToastText("PTT OFF");
                 sendPttCommand(false);
             }
         }
@@ -1507,7 +1401,7 @@ public class Modem {
                 e1.printStackTrace();
             }
             Processor.TXActive = true;
-            AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+            Digichat.mHandler.post(Digichat.updatetitle);
 
             //Ptt ON
             setPtt();
@@ -1521,7 +1415,7 @@ public class Modem {
             int intSize = 4 * android.media.AudioTrack.getMinBufferSize(8000,
                     AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
 
-            if (AndFlmsg.toBluetooth) {
+            if (Digichat.toBluetooth) {
                 //Android Bluetooth hack test
                 //		        	at = new AudioTrack(AudioManager.STREAM_MUSIC, 8000, AudioFormat.CHANNEL_CONFIGURATION_MONO, AudioFormat.ENCODING_PCM_16BIT, intSize , AudioTrack.MODE_STREAM);
                 txAt = new AudioTrack(AudioManager.STREAM_VOICE_CALL, 8000, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT, intSize, AudioTrack.MODE_STREAM);
@@ -1534,10 +1428,10 @@ public class Modem {
             txAt.play();
 
             //Set requested volume AFTER we open the audio track as some devices (e.g. Oppo have two different volumes for when in or out of audio track
-            AudioManager audioManager = (AudioManager) AndFlmsg.myContext.getSystemService(Context.AUDIO_SERVICE);
+            AudioManager audioManager = (AudioManager) Digichat.myContext.getSystemService(Context.AUDIO_SERVICE);
             try {
                 int maxVolume;
-                int stream = AndFlmsg.toBluetooth ? AndFlmsg.STREAM_BLUETOOTH_SCO : AudioManager.STREAM_MUSIC;
+                int stream = Digichat.toBluetooth ? Digichat.STREAM_BLUETOOTH_SCO : AudioManager.STREAM_MUSIC;
                 maxVolume = audioManager.getStreamMaxVolume(stream);
                 int mediaVolume = config.getPreferenceI("MEDIAVOLUME", 100);
                 if (mediaVolume < 5) mediaVolume = 5;
@@ -1546,7 +1440,7 @@ public class Modem {
                 audioManager.setStreamVolume(stream,
                         maxVolume, 0);  // 0 can also be changed to AudioManager.FLAG_PLAY_SOUND
             } catch (Exception e) {
-                AndFlmsg.middleToastText("Error Adjusting Volume");
+                Digichat.middleToastText("Error Adjusting Volume");
             }
             //How long is the tune?
             int tuneLength = config.getPreferenceI("TUNEDURATION", 4);
@@ -1577,7 +1471,7 @@ public class Modem {
             //Restart the modem receiving side
             unPauseRxModem();
             modemIsTuning = false;
-            AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+            Digichat.mHandler.post(Digichat.updatetitle);
         }
     }
 

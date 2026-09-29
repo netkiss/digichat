@@ -20,10 +20,10 @@ package com.andflmsg;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.preference.CheckBoxPreference;
+import android.preference.ListPreference;
 import android.preference.Preference;
 import android.preference.PreferenceActivity;
-import android.preference.PreferenceCategory;
+import android.preference.PreferenceScreen;
 
 import android.app.role.RoleManager;
 import android.content.Intent;
@@ -33,8 +33,6 @@ import android.provider.Telephony;
 import android.util.Log;
 import android.widget.Toast;
 import android.app.AlertDialog;
-
-import com.andflmsg.R;
 
 public class myPreferences extends PreferenceActivity {
   private static final int REQUEST_CODE_SMS_ROLE = 1001;
@@ -150,10 +148,17 @@ public class myPreferences extends PreferenceActivity {
      * }
      */
 
-    requestDefaultSmsRole();
-
     // Start from the fixed section of the preferences
     addPreferencesFromResource(R.xml.preferences);
+
+    // Предлагать сделать приложение дефолтным для SMS только при входе в раздел PERSONAL DATA
+    Preference personalDataPS = findPreference("userPS");
+    if (personalDataPS != null) {
+      personalDataPS.setOnPreferenceClickListener(preference -> {
+        requestDefaultSmsRole();
+        return false; // false — чтобы экран всё равно открылся
+      });
+    }
 
     // Находим кнопки проверки SMS по ключу из XML
     Preference testSmsSendPref = findPreference("TEST_SMS_SEND");
@@ -177,17 +182,20 @@ public class myPreferences extends PreferenceActivity {
       });
     }
 
-    // Now add the dynamic part of the preferences (mode list etc...).
-    PreferenceCategory targetCategory = (PreferenceCategory) findPreference("listofmodestouse");
+    if (Modem.numModes > 0) {
+      ListPreference modulationPref = new ListPreference(this);
+      modulationPref.setKey("MODULATION");
+      modulationPref.setTitle(R.string.pref_Modulation);
+      String[] entries = new String[Modem.numModes];
+      for (int i = 0; i < Modem.numModes; i++) {
+          entries[i] = Modem.modemCapListString[i];
+      }
+      modulationPref.setEntries(entries);
+      modulationPref.setEntryValues(entries);
+      modulationPref.setDefaultValue("OLIVIA_4_125");
 
-    for (int i = 0; i < Modem.numModes; i++) {
-      // create one check box for each setting you need
-      CheckBoxPreference checkBoxPreference = new CheckBoxPreference(this);
-      // make sure each key is unique
-      checkBoxPreference.setKey("USE" + Modem.modemCapListString[i]);
-      checkBoxPreference.setTitle("Use " + Modem.modemCapListString[i]);
-      // checkBoxPreference.setChecked(true);
-      targetCategory.addPreference(checkBoxPreference);
+      // добавляем прямо в корневой PreferenceScreen
+      getPreferenceScreen().addPreference(modulationPref);
     }
 
   }
@@ -199,18 +207,17 @@ public class myPreferences extends PreferenceActivity {
     // Use instance field for listener
     // It will not be gc'd as long as this instance is kept referenced
 
-    AndFlmsg.splistener = new SharedPreferences.OnSharedPreferenceChangeListener() {
+    Digichat.splistener = new SharedPreferences.OnSharedPreferenceChangeListener() {
       public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
         // Implementation
         if (key.equals("AFREQUENCY") || key.equals("SLOWCPU") ||
-            key.startsWith("USE") || key.equals("RSID_ERRORS") ||
-            key.equals("RSIDWIDESEARCH")) {
-          AndFlmsg.RXParamsChanged = true;
+            key.equals("MODULATION")) {
+          Digichat.RXParamsChanged = true;
         }
       }
     };
 
-    AndFlmsg.mysp.registerOnSharedPreferenceChangeListener(AndFlmsg.splistener);
+    Digichat.mysp.registerOnSharedPreferenceChangeListener(Digichat.splistener);
 
   }
 

@@ -10,6 +10,8 @@ android {
 
     compileSdkVersion 29
 
+    ndkVersion "27.0.12077973"
+
     defaultConfig {
         applicationId "com.andflmsg"
         minSdkVersion 23
@@ -27,6 +29,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
+            debuggable true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.txt'
         }
     }

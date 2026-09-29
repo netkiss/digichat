@@ -14,42 +14,34 @@
     <string name="bt_HtmlFileCopy">Html F.Cpy</string>
     <string name="bt_ImageMode">Image Mode</string>
     <string name="bt_Inbox">Inbox</string>
-    <string name="bt_Logs">Logs</string>
     <string name="bt_ModemOnOff">Modem On/Off</string>
-    <string name="bt_NextMode">Next Mode</string>
-    <string name="bt_Outbox">Outbox</string>
+    <string name="bt_NewMessage">New message</string>
+    <string name="bt_RequestMessage">Request message</string>
     <string name="bt_PlainText">Plain Text</string>
-    <string name="bt_PrevMode">Prev Mode</string>
+    <string name="bt_EnterMessage">Enter message</string>
     <string name="bt_Return">Return</string>
     <string name="bt_ReturnToModem">Return to Modem</string>
     <string name="bt_ReturnToTerminal">Return To Terminal</string>
-    <string name="bt_RxRsID">Rx RsID</string>
     <string name="bt_SaveAgain">Save Again</string>
     <string name="bt_SaveToDrafts">Save To Drafts</string>
     <string name="bt_SaveToOutbox">Save To Outbox</string>
     <string name="bt_SaveToTemplates">Save To Templates</string>
-    <string name="bt_SendAllMessages">Send All Messages</string>
     <string name="bt_SendText">Send Text</string>
     <string name="bt_Sent">Sent</string>
     <string name="bt_Share">Share</string>
     <string name="bt_SlantLeft">Slant     Left</string>
     <string name="bt_SlantRight">Slant Right</string>
     <string name="bt_SpeedColor">Speed/Color</string>
-    <string name="bt_SqlchDown">Sqlch Down</string>
-    <string name="bt_SqlchUp">Sqlch   Up</string>
     <string name="bt_StopTx">Stop Tx</string>
     <string name="bt_Templates">Templates</string>
     <string name="bt_ToOutbox">To Outbox</string>
     <string name="bt_TransferFormOnly">Tfer Form Only</string>
     <string name="bt_Tune">Tune</string>
     <string name="bt_TxOverRadio">Tx over Radio</string>
-    <string name="bt_TxRsID">Tx RsID</string>
     <string name="bt_WFallOnOff">W.Fall On/Off</string>
 
     <string name="pref_2To256">2,4,8,16,32,64,128 or 256</string>
     <string name="pref_8BitExtendedCharSet">8-bit extended characters (UTF-8)</string>
-    <string name="pref_AbortFormRxAfter">Abort Form Rx after NN seconds of inactivity</string>
-    <string name="pref_AllowErrors">Allow Errors</string>
     <string name="pref_AllowManualTuning">Allow Manual Tuning</string>
     <string name="pref_AlsoTransmitUpperStartTone">Also transmit upper start tone</string>
     <string name="pref_AndFlushRxPipeline">(and flush Rx pipeline)</string>
@@ -59,34 +51,18 @@
     <string name="pref_BandwidthRelativeToSignalWidth">(Bandwidth Relative to Signal Width)</string>
     <string name="pref_CWIDetectionSuppression">CWI Detection and Suppression</string>
     <string name="pref_CWIThreshold">CWI threshold (0.0 to 1.0)</string>
-    <string name="pref_CallSignInFileName">Call Sign in File Name</string>
-    <string name="pref_DATAEXCHANGE">DATA EXCHANGE</string>
-    <string name="pref_DateFormat">Date Format</string>
-    <string name="pref_DateTimeFormat">DATE / TIME FORMAT</string>
     <string name="pref_DetectThorPreamble">Detect THOR preamble</string>
     <string name="pref_GateTelephone">Gate phone number</string>
-    <string name="pref_EncoderForCompression">Encoder For Compression</string>
-    <string name="pref_EndOfXmtID">Send Post Transmission RSID</string>
-    <string name="pref_ExtractTimesOut">Extract Times Out</string>
-    <string name="pref_FILENAME">FILE NAME</string>
     <string name="pref_FilterBandwidthFactor">Filter bandwidth factor (1.0 to 2.0)</string>
     <string name="pref_FilteringBeforeDecoding">Filtering Before Decoding</string>
     <string name="pref_ForSomeDevices">For Some Devices (typical 16 seconds)</string>
-    <string name="pref_ForceCompressionOnTx">Force Compression on Tx</string>
     <string name="pref_ForceIntegrationReset">Force Integration (FEC) depth to be Reset</string>
     <string name="pref_GPSTIME">GPS TIME</string>
     <string name="pref_GeneralSettings">General Settings</string>
-    <string name="pref_IDs">RSID</string>
-    <string name="pref_IMAGEATTACHMENT">IMAGE ATTACHMENT</string>
-    <string name="pref_IfItSavesTxCharacters">(Note: if it saves TX character count)</string>
     <string name="pref_IntegrationPeriod">Integration Period (2 to 128, default 4)</string>
-    <string name="pref_JpegCompressionQuality">Jpeg Compression Quality</string>
     <string name="pref_LeapSecondsCorrection">Leap Seconds Correction</string>
     <string name="pref_LongReceiveIntegration">Long Receive Integration</string>
-    <string name="pref_MaxPictureSizeBeforeAutoDownsize">Max Picture Size Before Auto-Downsize</string>
-    <string name="pref_MaximunMegaPixels">Maximun Mega Pixels</string>
-    <string name="pref_MessageWordsPerLine">Message Words/Line</string>
-    <string name="pref_ModeList">Mode List</string>
+    <string name="pref_Modulation">MODULATION</string>
     <string name="pref_ModemVolume">Modem Volume</string>
     <string name="pref_ModesSpecificSettings">Modes Specific Settings</string>
     <string name="pref_MultiPSKCompatibleFEC">MultiPSK-compatible FEC</string>
@@ -96,29 +72,19 @@
     <string name="pref_MyName">My Name</string>
     <string name="pref_MyTelephone">My Telephone</string>
     <string name="pref_NOCAL">NOCAL</string>
-    <string name="pref_NextSerialNumber">Next Serial Number</string>
     <string name="pref_NumberOfFecBlocks">(Number of FEC blocks)</string>
     <string name="pref_NumberOfTones">Number of Tones</string>
-    <string name="pref_OnHTMLDisplayForms">(On HTML Display Forms)</string>
-    <string name="pref_PERSONALDATA">PERSONAL DATA</string>
+    <string name="pref_GATEWAY">SMS GATEWAY</string>
     <string name="pref_PilotPowerDb">Pilot Power (dB)</string>
     <string name="pref_PilotTone">Pilot Tone</string>
-    <string name="pref_RADIOGRAM">RADIOGRAM</string>
     <string name="pref_SaveCpuResources">Save CPU Resources</string>
-    <string name="pref_SearchesPassband">Searches Passband</string>
-    <string name="pref_SerialInFileName">Serial # in File Name</string>
-    <string name="pref_ShowARLDescription">Show ARL Description</string>
     <string name="pref_SlowCpu">Slow CPU</string>
     <string name="pref_SoftBitDecoding">Soft-bit Decoding)</string>
     <string name="pref_SoftSymbolDecoding">Soft-symbol decoding</string>
-    <string name="pref_TimeFormat">Time Format</string>
-    <string name="pref_TimeInFileName">Time in File Name</string>
     <string name="pref_ToneDuration">Tone Duration</string>
     <string name="pref_ToneFrequencySpacing">(tone frequency spacing)</string>
     <string name="pref_TransmitLowerStartTone">Transmit Lower Start Tone</string>
     <string name="pref_TuneMargin">Tune Margin (2 to 128, default 8)</string>
-    <string name="pref_UseCompression">Use Compression for Data Exchange</string>
-    <string name="pref_UseCustomListOfModes">Use Custom List Of Modes</string>
     <string name="pref_UseGPSTime">Use GPS Time</string>
     <string name="pref_UserInterface">USER INTERFACE</string>
     <string name="pref_WhenNewBWOrTonesSelected">When new BW/Tones selected</string>
@@ -193,7 +159,6 @@
     <string name="txt_ReceivingFile">Receiving File</string>
     <string name="txt_ReceivingNewMessage">\"\n\nReceiving New Message\"</string>
     <string name="txt_ReceivingNewMessageDiscardingOld">\"\n\nReceiving New Message, discarding any partially received data\n\"</string>
-    <string name="txt_RxRsID">Rx RsId</string>
     <string name="txt_S2N">S2N</string>
     <string name="txt_Save">Save</string>
     <string name="txt_SavedFile">Saved File</string>
@@ -217,7 +182,6 @@
     <string name="txt_ToFolder">To</string>
     <string name="txt_ToOutboxFolder">to Outbox Folder</string>
     <string name="txt_Transmitting">Transmitting</string>
-    <string name="txt_TxRsID">Tx RsId</string>
     <string name="txt_UpdateForms">Update Forms</string>
     <string name="txt_UseDefault">Use Default</string>
     <string name="txt_UseGalleryToView">Use Gallery To View and Share</string>
@@ -249,7 +213,7 @@
     <string name="pref_CONTESTIA" translatable="false">CONTESTIA</string>
     <string name="pref_PSK" translatable="false">PSK</string>
     <string name="pref_THOR" translatable="false">THOR</string>
-    <string name="txt_app_name" translatable="false">AndFlmsg</string>
+    <string name="txt_app_name" translatable="false">Digichat</string>
     <string name="txt_0000" translatable="false">0000</string>
     <string name="pref_ButtonTextSize">Button Text Size (default 12)</string>
     <string name="txt_BluetoothAudio">Bluetooth Audio</string>

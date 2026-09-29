@@ -27,7 +27,7 @@ public class loggingclass {
         }
 
         Processor.TermWindow += msg;
-        AndFlmsg.mHandler.post(AndFlmsg.addtoterminal);
+        Digichat.mHandler.post(Digichat.addtoterminal);
 
     }
 

@@ -58,7 +58,7 @@ public class waterfallView extends AppCompatImageView {
         end = 1 + (int) (3000.0 * 2048.0 / Modem.RSID_SAMPLE_RATE);
         xDim = end - start;
         Buffer = new int[xDim * yDim];
-        maxvalue = AndFlmsg.mysp.getFloat("WFMAXVALUE", (float) 11.0);
+        maxvalue = Digichat.mysp.getFloat("WFMAXVALUE", (float) 11.0);
         myBmPaint = new Paint();
         myBmPaint.setColor(Color.WHITE);
         myBmPaint.setStyle(Paint.Style.STROKE);

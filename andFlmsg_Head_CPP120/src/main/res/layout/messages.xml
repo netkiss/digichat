@@ -19,31 +19,17 @@
         android:layout_weight="0.08"
         android:weightSum="1">
         <Button
-            android:id="@+id/button_inbox"
-            android:text="@string/bt_Inbox"
+            android:id="@+id/button_newmessage"
+            android:text="@string/bt_NewMessage"
             android:layout_height="fill_parent"
-            android:layout_weight="0.25"
+            android:layout_weight="0.5"
             android:layout_width="fill_parent">
         </Button>
         <Button
-            android:id="@+id/button_forms"
-            android:text="@string/bt_Compose"
+            android:id="@+id/button_request"
+            android:text="@string/bt_RequestMessage"
             android:layout_height="fill_parent"
-            android:layout_weight="0.25"
-            android:layout_width="fill_parent">
-        </Button>
-        <Button
-            android:id="@+id/button_templates"
-            android:text="@string/bt_Templates"
-            android:layout_height="fill_parent"
-            android:layout_weight="0.25"
-            android:layout_width="fill_parent">
-        </Button>
-        <Button
-            android:id="@+id/button_drafts"
-            android:text="@string/bt_Drafts"
-            android:layout_height="fill_parent"
-            android:layout_weight="0.25"
+            android:layout_weight="0.5"
             android:layout_width="fill_parent">
         </Button>
         </LinearLayout>
@@ -54,32 +40,17 @@
         android:layout_weight="0.08"
         android:weightSum="1">
         <Button
-            android:id="@+id/button_outbox"
-            android:text="@string/bt_Outbox"
+            android:id="@+id/button_inbox"
+            android:text="@string/bt_Inbox"
             android:layout_height="fill_parent"
-            android:layout_weight="0.25"
+            android:layout_weight="0.5"
             android:layout_width="fill_parent">
         </Button>
         <Button
             android:id="@+id/button_sentitems"
             android:text="@string/bt_Sent"
             android:layout_height="fill_parent"
-            android:layout_weight="0.25"
-            android:layout_width="fill_parent">
-        </Button>
-        <Button
-            android:id="@+id/button_logs"
-            android:text="@string/bt_Logs"
-            android:layout_height="fill_parent"
-            android:layout_weight="0.25"
-            android:layout_width="fill_parent">
-        </Button>
-        <Button
-            android:id="@+id/button_sendall"
-            android:text="@string/bt_SendAllMessages"
-            android:layout_height="fill_parent"
-            android:enabled="false"
-            android:layout_weight="0.25"
+            android:layout_weight="0.5"
             android:layout_width="fill_parent">
         </Button>
     </LinearLayout>

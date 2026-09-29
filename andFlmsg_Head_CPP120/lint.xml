@@ -15,6 +15,6 @@
         <ignore path="res/menu/menu.xml" />
     </issue>
     <issue id="NewApi">
-        <ignore path="src/com/AndFlmsg/AndFlmsg.java" />
+        <ignore path="src/com/andflmsg/AndFlmsg.java" />
     </issue>
 </lint>

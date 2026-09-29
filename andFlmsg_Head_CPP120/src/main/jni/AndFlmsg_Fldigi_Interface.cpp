@@ -402,42 +402,6 @@ void flushTxSoundBuffer() {
 }
 
 
-extern void change_CModem(int modemCode, double newFrequency) {
-	//Delete previously created modem to recover memory used
-	if (active_modem) {
-		delete active_modem;
-		active_modem = NULL;
-	}
-	//Now re-create with new mode
-	if (modemCode >= MODE_PSK_FIRST && modemCode <= MODE_PSK_LAST) {
-		active_modem = new psk(modemCode);
-	} else if (modemCode >= MODE_DOMINOEX_FIRST && modemCode <= MODE_DOMINOEX_LAST) {
-		active_modem = new dominoex(modemCode);
-	} else if (modemCode >= MODE_THOR_FIRST && modemCode <= MODE_THOR_LAST) {
-		active_modem = new thor(modemCode);
-	} else if (modemCode >= MODE_MFSK_FIRST && modemCode <= MODE_MFSK_LAST) {
-		active_modem = new mfsk(modemCode);
-	} else if (modemCode >= MODE_MT63_FIRST && modemCode <= MODE_MT63_LAST) {
-		active_modem = new mt63(modemCode);
-	} else if (modemCode >= MODE_OLIVIA_FIRST && modemCode <= MODE_OLIVIA_LAST) {
-		active_modem = new olivia(modemCode);
-	} else if (modemCode >= MODE_CONTESTIA_FIRST && modemCode <= MODE_CONTESTIA_LAST) {
-		active_modem = new contestia(modemCode);
-	}
-	//Do the initializations
-	if (active_modem != NULL) {
-		//First overall modem initilisation
-		active_modem->init();
-		//Moved before rx_init as per Fldigi
-		//Then set RX frequency
-		active_modem->set_freq(newFrequency);
-		//Then init of RX side
-		active_modem->rx_init();
-		//Reset UTF-8 sequence monitor
-		utfExpectedChars = utfFoundChars = 0;
-	}
-}
-
 //***************** FROM JAVA to C++  ******************
 
 
@@ -446,17 +410,6 @@ extern "C" JNIEXPORT void
 Java_com_andflmsg_Modem_saveEnv( JNIEnv* env, jclass thishere)
 {
 	gEnv = env;
-}
-
-
-//Fast modem change (for Txing image for example) change_CModem
-extern "C" JNIEXPORT void
-Java_com_andflmsg_Modem_changeCModem( JNIEnv* env, jclass thishere, jint modemCode, jdouble newFrequency)
-{
-	gEnv = env;
-
-	//change_CModem(modemCode, active_modem->get_freq()); //Same frequency as previous modem
-	change_CModem(modemCode, newFrequency); //Same frequency as previous modem
 }
 
 

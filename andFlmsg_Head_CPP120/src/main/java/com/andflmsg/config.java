@@ -38,7 +38,7 @@ public class config {
         String myReturn = "";
 
         try {
-            myReturn = AndFlmsg.mysp.getString(Key, "");
+            myReturn = Digichat.mysp.getString(Key, "");
         } catch (Exception e) {
             myReturn = "";
         }
@@ -56,7 +56,7 @@ public class config {
         String myReturn = "";
 
         try {
-            myReturn = AndFlmsg.mysp.getString(Key, Default);
+            myReturn = Digichat.mysp.getString(Key, Default);
             //if (myReturn.equals("")) myReturn = Default;
         } catch (Exception e) {
             myReturn = Default;
@@ -70,7 +70,7 @@ public class config {
         String myPref = "";
 
         try {
-            myPref = AndFlmsg.mysp.getString(Key, "");
+            myPref = Digichat.mysp.getString(Key, "");
             if (myPref.equals("")) {
                 myReturn = Default;
             } else {
@@ -96,7 +96,7 @@ public class config {
         String myPref = "";
 
         try {
-            myPref = AndFlmsg.mysp.getString(Key, "");
+            myPref = Digichat.mysp.getString(Key, "");
             if (myPref.equals("")) {
                 myReturn = Default;
             } else {
@@ -126,7 +126,7 @@ public class config {
         boolean myReturn = false;
 
         try {
-            myReturn = AndFlmsg.mysp.getBoolean(Key, false);
+            myReturn = Digichat.mysp.getBoolean(Key, false);
         } catch (Exception e) {
             myReturn = false;
         }
@@ -144,7 +144,7 @@ public class config {
         boolean myReturn = false;
 
         try {
-            myReturn = AndFlmsg.mysp.getBoolean(Key, Default);
+            myReturn = Digichat.mysp.getBoolean(Key, Default);
         } catch (Exception e) {
             myReturn = Default;
         }
@@ -165,7 +165,7 @@ public class config {
 
         try {
             //store value into preferences
-            SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
+            SharedPreferences.Editor editor = Digichat.mysp.edit();
             editor.putString(key, newValue);
             // Commit the edits!
             editor.commit();
@@ -181,7 +181,7 @@ public class config {
         Boolean myReturn = true;
         try {
             //store value into preferences
-            SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
+            SharedPreferences.Editor editor = Digichat.mysp.edit();
             editor.putBoolean(pref, flag);
             // Commit the edits!
             editor.commit();
@@ -201,7 +201,7 @@ public class config {
         ObjectOutputStream output = null;
         try {
             output = new ObjectOutputStream(new FileOutputStream(dst));
-            output.writeObject(AndFlmsg.mysp.getAll());
+            output.writeObject(Digichat.mysp.getAll());
             res = true;
         } catch (FileNotFoundException e) {
             e.printStackTrace();
@@ -229,14 +229,14 @@ public class config {
 
 
         AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(
-                AndFlmsg.myInstance);
-        myAlertDialog.setMessage(AndFlmsg.myContext.getString(R.string.txt_YouWantToOverwriteSettings));
+                Digichat.myInstance);
+        myAlertDialog.setMessage(Digichat.myContext.getString(R.string.txt_YouWantToOverwriteSettings));
         myAlertDialog.setCancelable(false);
-        myAlertDialog.setPositiveButton(AndFlmsg.myContext.getString(R.string.txt_Yes),
+        myAlertDialog.setPositiveButton(Digichat.myContext.getString(R.string.txt_Yes),
                 new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
                         ObjectInputStream input = null;
-                        SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
+                        SharedPreferences.Editor editor = Digichat.mysp.edit();
                         try {
                             editor.clear();
                             input = new ObjectInputStream(new FileInputStream(src));
@@ -258,7 +258,7 @@ public class config {
                             editor.commit();
                         } catch (FileNotFoundException e) {
                             //e.printStackTrace();
-                            AndFlmsg.myInstance.topToastText(AndFlmsg.myContext.getString(R.string.txt_NoBackupFileFound));
+                            Digichat.myInstance.topToastText(Digichat.myContext.getString(R.string.txt_NoBackupFileFound));
                         } catch (IOException e) {
                             e.printStackTrace();
                         } catch (ClassNotFoundException e) {
@@ -274,7 +274,7 @@ public class config {
                         }
                     }
                 });
-        myAlertDialog.setNegativeButton(AndFlmsg.myContext.getString(R.string.txt_Cancel), new DialogInterface.OnClickListener() {
+        myAlertDialog.setNegativeButton(Digichat.myContext.getString(R.string.txt_Cancel), new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int id) {
                 dialog.cancel();
             }
@@ -288,29 +288,21 @@ public class config {
     public static void restoreSettingsToDefault() {
 
         AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(
-                AndFlmsg.myInstance);
-        myAlertDialog.setMessage(AndFlmsg.myContext.getString(R.string.txt_YouWantToRestoreSettingsToDefault));
+                Digichat.myInstance);
+        myAlertDialog.setMessage(Digichat.myContext.getString(R.string.txt_YouWantToRestoreSettingsToDefault));
         myAlertDialog.setCancelable(false);
-        myAlertDialog.setPositiveButton(AndFlmsg.myContext.getString(R.string.txt_Yes),
+        myAlertDialog.setPositiveButton(Digichat.myContext.getString(R.string.txt_Yes),
                 new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
-                        SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
-
-                        //Restore RX and TX RSID in case they were disabled by error
-                        editor.putBoolean("RXRSID", true);
-                        editor.putBoolean("TXRSID", true);
+                        SharedPreferences.Editor editor = Digichat.mysp.edit();
 
                         //General and GUI
-                        editor.putBoolean("USEMODELIST", false);
+                        editor.putString("MODULATION", "OLIVIA_4_125");
                         editor.putString("BUTTONTEXTSIZE", "12");
                         //Modem - General
                         editor.putString("VOLUME", "10");
                         editor.putString("AFREQUENCY", "1500");
                         editor.putBoolean("SLOWCPU", false);
-                        //RSID
-                        editor.putBoolean("TXPOSTRSID",false);
-                        editor.putBoolean("RSIDWIDESEARCH",true);
-                        editor.putString("RSID_ERRORS", "2");
                         //8PSK
                         editor.putBoolean("8PSKPILOT",true);
                         editor.putString("8PSKPILOTPOWER", "-30");
@@ -340,20 +332,7 @@ public class config {
                         editor.putBoolean("MT63TWOTONES",true);
                         editor.putString("MT63TONEDURATION", "4");
                         editor.putBoolean("MT63AT500",false);
-                        //Image Attachments
-                        editor.putString("TARGETMAXMEGAPIXELS", "0.5");
-                        editor.putString("JPEGQUALITY", "70");
-                        //Data exchange
-                        editor.putBoolean("USECOMPRESSION",true);
-                        editor.putString("COMPRESSIONENCODER", "1");
-                        editor.putBoolean("FORCECOMPRESSION",false);
-                        editor.putString("EXTRACTTIMEOUT", "4");
                         //Personnal data - No Change
-                        //Date-Time format - No change
-                        //File name format - No change
-                        //Radiogram
-                        //editor.putString("RGWORDSPERLINE", "5");
-                        //editor.putBoolean("SHOWARLDESC",true);
                         //GPS Time
                         //editor.putBoolean("USEGPSTIME",false);
                         //editor.putString("LEAPSECONDS","0");
@@ -362,7 +341,7 @@ public class config {
 
                     }
                 });
-        myAlertDialog.setNegativeButton(AndFlmsg.myContext.getString(R.string.txt_Cancel), new DialogInterface.OnClickListener() {
+        myAlertDialog.setNegativeButton(Digichat.myContext.getString(R.string.txt_Cancel), new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int id) {
                 dialog.cancel();
             }

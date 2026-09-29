@@ -1,5 +1,5 @@
 /*
- * AndFlmsg.java
+ * Digichat.java
  *
  * Copyright (C) 2014 John Douyere (VK2ETA)
  *
@@ -145,14 +145,14 @@ import com.hoho.android.usbserial.driver.UsbSerialProber;
 import static android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION;
 import static android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
 
-//import com.AndFlmsg.ui.login.EmailLoginActivity;
+//import com.Digichat.ui.login.EmailLoginActivity;
 
 @SuppressLint("SetJavaScriptEnabled")
-public class AndFlmsg extends AppCompatActivity {
+public class Digichat extends AppCompatActivity {
 
     public static Context myContext;
 
-    public static AndFlmsg myInstance = null;
+    public static Digichat myInstance = null;
 
     private static boolean havePassedAllPermissionsTest = false;
 
@@ -165,8 +165,8 @@ public class AndFlmsg extends AppCompatActivity {
     // Last screen used (Messages, Terminal, Modem, etc...)
     private int lastMsgScreen = INBOXVIEW; // default to start with
     // private static ArrayList<email> emaillist;
-    //private static LayoutInflater inflater = null;
-    //private static PopupWindow pw;
+    // private static LayoutInflater inflater = null;
+    // private static PopupWindow pw;
     // Are we in an individual form display screen?
     private static boolean inFormDisplay = false;
     private static boolean hasDisplayedWelcome = false;
@@ -181,16 +181,16 @@ public class AndFlmsg extends AppCompatActivity {
     private static final int BOTTOM = 4;
 
     // Views values
-    private final static int TERMVIEW = 1;
     private final static int MODEMVIEWnoWF = 3;
     public final static int MODEMVIEWwithWF = 4;
     private final static int INBOXVIEW = 5;
-    private final static int DRAFTSVIEW = 6;
-    private final static int OUTBOXVIEW = 7;
-    private final static int FORMSVIEW = 8;
-    private final static int TEMPLATESVIEW = 9;
+    // private final static int DRAFTSVIEW = 6;
+    // private final static int OUTBOXVIEW = 7;
+    private final static int NEWMESSAGE = 7;
+    // private final static int FORMSVIEW = 8;
+    // private final static int TEMPLATESVIEW = 9;
     private final static int SENTITEMSVIEW = 10;
-    private final static int LOGSVIEW = 20;
+    // private final static int LOGSVIEW = 20;
     private final static int ABOUTVIEW = 21;
 
     static ProgressBar SignalQuality = null;
@@ -201,7 +201,7 @@ public class AndFlmsg extends AppCompatActivity {
     // Toast text display (declared here to allow for quick replacement rather
     // than queuing)
     private static Toast myToast;
-    //To have a double back key press out of the data entry forms
+    // To have a double back key press out of the data entry forms
     private static int backKeyPressCount = 0;
     private static long lastBackKeyTime = 0;
 
@@ -243,14 +243,15 @@ public class AndFlmsg extends AppCompatActivity {
     private static String jsEncodedImageLine = null;
 
     public static LocationManager locationManager;
-    //public GPSListener locationListener = new GPSListener();
-    //public static boolean GPSisON = false;
-    //public static boolean GPSTimeAcquired = false;
-    //public static int DeviceToGPSTimeCorrection = 0;
+    // public GPSListener locationListener = new GPSListener();
+    // public static boolean GPSisON = false;
+    // public static boolean GPSTimeAcquired = false;
+    // public static int DeviceToGPSTimeCorrection = 0;
 
     public static String TerminalBuffer = "";
-    //public static String ModemBuffer = "";
-    public static StringBuffer ModemBuffer = new StringBuffer(11000); //1000 char more than max kept, but expandable anyway
+    // public static String ModemBuffer = "";
+    public static StringBuffer ModemBuffer = new StringBuffer(11000); // 1000 char more than max kept, but expandable
+                                                                      // anyway
 
     // Member object for processing of Rx and Tx
     // Can be stopped (i.e no RX) to save battery and allow Android to reclaim
@@ -260,19 +261,20 @@ public class AndFlmsg extends AppCompatActivity {
 
     // For managing the "Send All Messages" process
     private static boolean SendingAllMessages = false;
-    //For providing a progress on the number of messages and for each message the % complete
+    // For providing a progress on the number of messages and for each message the %
+    // complete
     public static String txMessageCount = "";
     public static String txProgressCount = "";
 
     // Tx Buffer
     private static String bufferToTx;
-    //Images sent in digital (Base64 encoded) or analog (MFSK image mode)
+    // Images sent in digital (Base64 encoded) or analog (MFSK image mode)
     static boolean digitalImages = false;
     static String imageMode = "";
     static String analogSpeedColour = "";
 
     // Notifications
-    //private NotificationManager myNotificationManager;
+    // private NotificationManager myNotificationManager;
     public static Notification myNotification = null;
 
     // Array adapter for the messages' list
@@ -284,7 +286,7 @@ public class AndFlmsg extends AppCompatActivity {
     public static Runnable displayMessagesRunnable = null;
 
     // Contact email picker
-    //Not used private static final int CONTACT_PICKER_RESULT = 10101;
+    // Not used private static final int CONTACT_PICKER_RESULT = 10101;
     // Share form action
     private static final int SHARE_MESSAGE_RESULT = 10202;
     // Share form action from outbox (so we can move the message to Sent folder)
@@ -295,7 +297,7 @@ public class AndFlmsg extends AppCompatActivity {
     // Camera/Gallery picture request
     private static final int PICTURE_REQUEST_CODE = 10404;
 
-    //Temp picture attachment
+    // Temp picture attachment
     private static final String tempAttachPictureFname = "_imgCameraAttachment";
 
     // Bluetooth handfree / headset
@@ -305,7 +307,7 @@ public class AndFlmsg extends AppCompatActivity {
     public static BluetoothAdapter mBluetoothAdapter = null;
     public static final int STREAM_BLUETOOTH_SCO = 6;
 
-    //Bluetooth file transfers
+    // Bluetooth file transfers
     public static BroadcastReceiver mReceiver = null;
 
     // To monitor the incoming calls and disconnect Bluetooth so that we don't
@@ -335,16 +337,19 @@ public class AndFlmsg extends AppCompatActivity {
     // Listener for changes in preferences
     public static OnSharedPreferenceChangeListener splistener;
 
-    //USB serial interface
-    private static final String ACTION_USB_PERMISSION = "com.AndFlmsg.USB_PERMISSION";
+    // USB serial interface
+    private static final String ACTION_USB_PERMISSION = "com.Digichat.USB_PERMISSION";
     public static UsbSerialPort usbSerialPort = null;
-    public enum UsbPermission { Unknown, Requested, Granted, Denied };
+
+    public enum UsbPermission {
+        Unknown, Requested, Granted, Denied
+    };
+
     public static UsbPermission usbPermission = UsbPermission.Unknown;
-    public static final String INTENT_ACTION_GRANT_USB = /*BuildConfig.APPLICATION_ID + */".GRANT_USB";
-    //Lock for updating the receive display buffer (Concurrent updates with the Modem thread)
+    public static final String INTENT_ACTION_GRANT_USB = /* BuildConfig.APPLICATION_ID + */".GRANT_USB";
+    // Lock for updating the receive display buffer (Concurrent updates with the
+    // Modem thread)
     public static final Object lockUSB = new Object();
-
-
 
     // Create runnable for updating the waterfall display
     public static final Runnable updatewaterfall = new Runnable() {
@@ -360,33 +365,42 @@ public class AndFlmsg extends AppCompatActivity {
     public static final Runnable updatetitle = new Runnable() {
         public void run() {
             int mIndex = Modem.getModeIndexFullList(Processor.RxModem);
-            //SAMSUNG & WIKO appcompat BUG Workaround
+            // SAMSUNG & WIKO appcompat BUG Workaround
             try {
-                //Only if buttons shown in the action bar ((AppCompatActivity) myContext).supportInvalidateOptionsMenu();
+                // Only if buttons shown in the action bar ((AppCompatActivity)
+                // myContext).supportInvalidateOptionsMenu();
                 if (ProcessorON) {
                     if (Processor.TXActive) {
-                        //		    myWindow.setTitleColor(Color.YELLOW);
-                        ((AppCompatActivity) myContext).getSupportActionBar().setTitle((Html.fromHtml("<font color=\"#FFFF00\">"
-                                //Remove app name to make space for more information
-                                // + "AndFlmsg- " + Modem.modemCapListString[mIndex] + " - " + Processor.Status + AndFlmsg.txMessageCount
-                                + Modem.modemCapListString[mIndex] + " - " + Processor.Status + AndFlmsg.txMessageCount
-                                + AndFlmsg.txProgressCount
-                                + "</font>")));
+                        // myWindow.setTitleColor(Color.YELLOW);
+                        ((AppCompatActivity) myContext).getSupportActionBar()
+                                .setTitle((Html.fromHtml("<font color=\"#FFFF00\">"
+                                        // Remove app name to make space for more information
+                                        // + "Digichat- " + Modem.modemCapListString[mIndex] + " - " + Processor.Status
+                                        // + Digichat.txMessageCount
+                                        + Modem.modemCapListString[mIndex] + " - " + Processor.Status
+                                        + Digichat.txMessageCount
+                                        + Digichat.txProgressCount
+                                        + "</font>")));
                     } else {
-                        //		    myWindow.setTitleColor(Color.CYAN);
-                        ((AppCompatActivity) myContext).getSupportActionBar().setTitle((Html.fromHtml("<font color=\"#33D6FF\">" +
-                                //Remove app name to make space for more information
-                                //"AndFlmsg-" + Modem.modemCapListString[mIndex] + " - " + Processor.Status + "</font>")));
-                                Modem.modemCapListString[mIndex] + " - " + Processor.Status + "</font>")));
-                        txProgressCount = ""; //Reset percent complete of file TX
+                        // myWindow.setTitleColor(Color.CYAN);
+                        ((AppCompatActivity) myContext).getSupportActionBar()
+                                .setTitle((Html.fromHtml("<font color=\"#33D6FF\">" +
+                        // Remove app name to make space for more information
+                        // "Digichat-" + Modem.modemCapListString[mIndex] + " - " + Processor.Status +
+                        // "</font>")));
+                                        Modem.modemCapListString[mIndex] + " - " + Processor.Status + "</font>")));
+                        txProgressCount = ""; // Reset percent complete of file TX
                     }
                 } else {
-                    ((AppCompatActivity) myContext).getSupportActionBar().setTitle((Html.fromHtml("<font color=\"#FFFFFF\">" +
-                            //+ "AndFlmsg - Modem OFF" + "</font>")));
-                            "Modem OFF" + "</font>")));
+                    ((AppCompatActivity) myContext).getSupportActionBar()
+                            .setTitle((Html.fromHtml("<font color=\"#FFFFFF\">" +
+                    // + "Digichat - Modem OFF" + "</font>")));
+                                    "Modem OFF" + "</font>")));
                 }
             } catch (Throwable x) {
-                loggingclass.writelog("\nDebug Information: Samsung/Wiko appcompat compatibility issue workaround activated!", null, true);
+                loggingclass.writelog(
+                        "\nDebug Information: Samsung/Wiko appcompat compatibility issue workaround activated!", null,
+                        true);
             }
         }
     };
@@ -397,7 +411,6 @@ public class AndFlmsg extends AppCompatActivity {
             if ((SignalQuality != null)
                     && ((currentview == MODEMVIEWnoWF) || (currentview == MODEMVIEWwithWF))) {
                 SignalQuality.setProgress((int) Modem.metric);
-                SignalQuality.setSecondaryProgress((int) Modem.squelch);
             }
         }
     };
@@ -417,8 +430,8 @@ public class AndFlmsg extends AppCompatActivity {
         public void run() {
             // myTV.setText(Processor.TermWindow);
             if (myTermTV != null) {
-                //Update done with setText below
-                //myTermTV.append(Processor.TermWindow);
+                // Update done with setText below
+                // myTermTV.append(Processor.TermWindow);
                 TerminalBuffer += Processor.TermWindow;
                 Processor.TermWindow = "";
                 if (TerminalBuffer.length() > 10000)
@@ -436,13 +449,14 @@ public class AndFlmsg extends AppCompatActivity {
         }
     };
 
-
-    //Lock for updating the receive display buffer (Concurrent updates with the Modem thread)
+    // Lock for updating the receive display buffer (Concurrent updates with the
+    // Modem thread)
     public static final Object lockObject = new Object();
 
-    //Check if a view is visible. Used here to detect when the user scrolls back in the
-    //  Modem screen. In which case we do not autoscroll to the bottom and we allow
-    //  selection and copy of the text in the modem screen
+    // Check if a view is visible. Used here to detect when the user scrolls back in
+    // the
+    // Modem screen. In which case we do not autoscroll to the bottom and we allow
+    // selection and copy of the text in the modem screen
     public static boolean isVisibleInView(View parentView, final View view, boolean bottom) {
         if (view == null) {
             return false;
@@ -450,13 +464,13 @@ public class AndFlmsg extends AppCompatActivity {
         if (!view.isShown()) {
             return false;
         }
-        //final Rect actualPosition = new Rect();
+        // final Rect actualPosition = new Rect();
         Rect actualPosition = new Rect();
         view.getGlobalVisibleRect(actualPosition);
         int[] location = new int[2];
         parentView.getLocationOnScreen(location);
-        //int scX = parentView.getWidth();
-        //int scY = parentView.getHeight();
+        // int scX = parentView.getWidth();
+        // int scY = parentView.getHeight();
         int scX = parentView.getWidth();
         int scY = parentView.getHeight();
         scX += location[0];
@@ -466,7 +480,7 @@ public class AndFlmsg extends AppCompatActivity {
         Point size = new Point();
         display.getSize(size);
         Rect scrollViewOnScreen = new Rect(location[0], location[1], scX, scY);
-        //return actualPosition.intersect(scrollViewOnScreen);
+        // return actualPosition.intersect(scrollViewOnScreen);
         if (bottom) {
             int visiblePart = scY - actualPosition.bottom;
             return visiblePart > -3;
@@ -476,9 +490,146 @@ public class AndFlmsg extends AppCompatActivity {
         }
     }
 
+    // Display the Plain Text Editor layout
+    private void displayPlainTextEditor(int screenAnimation) {
+        Digichat.inFormDisplay = false;
+        setContentView(R.layout.plaintexteditor);
+        screenAnimation((ViewGroup) findViewById(R.id.topButtons), screenAnimation);
+
+        myWindow = getWindow();
+        if (config.getPreferenceB("KEEPSCREENON", false)) {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        }
+
+        middleToastText("Plain Text Editor");
+
+        // === TX OVER RADIO button ===
+        myButton = (Button) findViewById(R.id.button_sendoverradio);
+        setTextSize(myButton);
+        myButton.setOnClickListener(new OnClickListener() {
+            public void onClick(View v) {
+                EditText view = (EditText) findViewById(R.id.edit_text_plain);
+                String intext = view.getText().toString().trim();
+
+                if (intext.length() == 0) {
+                    middleToastText("Message is empty");
+                    return;
+                }
+
+                if (!Processor.TXActive && !Digichat.SendingAllMessages) {
+                    // 1. Генерируем имя файла
+                    java.util.Date now = new java.util.Date();
+                    java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.getDefault());
+                    String timestamp = sdf.format(now);
+                    String fileName = "msg_" + timestamp + ".txt"; // Результат: msg_20260312-091228.txt
+
+                    String outboxPath = Processor.HomePath + Processor.Dirprefix + Processor.DirOutbox
+                            + Processor.Separator;
+
+                    // 2. Формируем преамбулу
+                    String preamble = config.getPreferenceB("PREPENDID", false)
+                            ? "\n...de " + config.getPreferenceS("CALL", "NoCall") + "\n... start\n"
+                            : "\n";
+
+                    // 3. Сохраняем файл в Outbox (как в оригинале)
+                    // Message.saveDataStringAsFile(outboxPath, fileName, preamble + intext + "\n");
+                    Message.saveDataStringAsFile(outboxPath, fileName, intext);
+
+                    // 4. Форматируем через formatForTx (КАК В ОРИГИНАЛЕ!)
+
+                    String bufferToTx = "\n[b]" + intext +
+                            "[c" + CheckSum.Crc16(intext) + "][e]\n";
+
+                    // 5. Очищаем поле и возвращаемся к списку
+                    view.setText("");
+                    savedTextMessage = "";
+                    returnFromFormView();
+
+                    // 6. Запускаем передачу (как в оригинале Outbox)
+                    Digichat.mHandler.postDelayed(new Runnable() {
+                        public void run() {
+                            Modem.txData(Processor.DirOutbox, fileName, preamble + bufferToTx + "\n",
+                                    0, 0, false, "");
+
+                            // 7. После передачи — перемещаем в Sent
+                            Digichat.mHandler.postDelayed(new Runnable() {
+                                public void run() {
+                                    if (!Processor.TXActive) {
+                                        Message.copyAnyFile(Processor.DirOutbox, fileName, Processor.DirSent, false);
+                                        Message.deleteFile(Processor.DirOutbox, fileName, false);
+                                        middleToastText("Message sent");
+                                        // Обновляем список
+                                        if (displayMessagesRunnable != null) {
+                                            new Thread(displayMessagesRunnable).start();
+                                        }
+                                    } else {
+                                        // Передача ещё идёт — проверяем через 1 сек
+                                        Digichat.mHandler.postDelayed(this, 1000);
+                                    }
+                                }
+                            }, 2000);
+                        }
+                    }, 500);
+                } else {
+                    topToastText(getString(R.string.txt_PleaseWaitTxing));
+                }
+            }
+        });
+
+        // === RETURN button ===
+        myButton = (Button) findViewById(R.id.button_return);
+        setTextSize(myButton);
+        myButton.setOnClickListener(new OnClickListener() {
+            public void onClick(View v) {
+                EditText view = (EditText) findViewById(R.id.edit_text_plain);
+                savedTextMessage = view.getText().toString();
+                displayMessages(BOTTOM, INBOXVIEW);
+            }
+        });
+
+        // Initialize text field
+        EditText myView = (EditText) findViewById(R.id.edit_text_plain);
+        myView.setText(savedTextMessage);
+        myView.setSelection(myView.getText().length());
+        myView.requestFocus();
+
+        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        imm.showSoftInput(myView, InputMethodManager.SHOW_IMPLICIT);
+
+        myView.addTextChangedListener(new TextWatcher() {
+            public void afterTextChanged(Editable arg0) {
+            }
+
+            public void beforeTextChanged(CharSequence arg0, int arg1, int arg2, int arg3) {
+            }
+
+            public void onTextChanged(CharSequence arg0, int arg1, int arg2, int arg3) {
+                savedTextMessage = arg0.toString();
+                updateModeDisplay();
+            }
+        });
+
+        updateModeDisplay();
+    }
+
+    private void updateModeDisplay() {
+        try {
+            TextView modeView = (TextView) findViewById(R.id.modetext);
+            TextView estimateView = (TextView) findViewById(R.id.estimatetext);
+            EditText txtView = (EditText) findViewById(R.id.edit_text_plain);
+            if (modeView != null && estimateView != null && txtView != null) {
+                String modeStr = Modem.modemCapListString[Modem.getModeIndexFullList(Processor.RxModem)];
+                modeView.setText(modeStr);
+                String text = txtView.getText().toString();
+                estimateView.setText(Message.estimate(modeStr, text));
+            }
+        } catch (Exception e) {
+        }
+    }
+
     static boolean mustScrollDown = true;
     static long lastUpdateTime = 0L;
-    //Create runnable for posting to modem window
+    // Create runnable for posting to modem window
     public static final Runnable updateModemScreen = new Runnable() {
         public void run() {
             if (Modem.lastCharacterTime - lastUpdateTime > 100) {
@@ -486,7 +637,7 @@ public class AndFlmsg extends AppCompatActivity {
                 // myTV.setText(RMsgProcessor.TermWindow);
                 if (myModemTV != null) {
                     Boolean allowSelectOnBackScroll = config.getPreferenceB("ALLOWSELECTONBACKSCROLL", false);
-                    synchronized(lockObject) {
+                    synchronized (lockObject) {
                         // Then scroll to the bottom ONLY IF we have not scrolled backwards
                         ScrollView myModemSC = myInstance.findViewById(R.id.modemscrollview);
                         if (myModemSC != null) {
@@ -494,20 +645,22 @@ public class AndFlmsg extends AppCompatActivity {
                                 TextView topOfScrollView = myInstance.findViewById(R.id.topofscrollview);
                                 TextView endOfScrollView = myInstance.findViewById(R.id.endofscrollview);
                                 int selectionSize = myModemTV.getSelectionEnd() - myModemTV.getSelectionStart();
-                                //if (isVisibleInView(myModemSC, endOfScrollView) && myModemTV.getSelectionStart() != -1) {
+                                // if (isVisibleInView(myModemSC, endOfScrollView) &&
+                                // myModemTV.getSelectionStart() != -1) {
                                 if ((isVisibleInView(myModemSC, endOfScrollView, true)
-                                        //    && isVisibleInView(myModemSC, topOfScrollView, false)
+                                        // && isVisibleInView(myModemSC, topOfScrollView, false)
                                         && selectionSize == 0)
                                         || mustScrollDown) {
-                                    //Reset flag
+                                    // Reset flag
                                     mustScrollDown = false;
-                                    //Make un-selectable to avoid flickering unless we are still filling up the screen (not scrolling yet)
+                                    // Make un-selectable to avoid flickering unless we are still filling up the
+                                    // screen (not scrolling yet)
                                     if (isVisibleInView(myModemSC, topOfScrollView, false)) {
                                         if (myModemTV != null && !myModemTV.isTextSelectable()) {
                                             try {
                                                 myModemTV.setTextIsSelectable(true);
                                             } catch (ClassCastException e) {
-                                                //Nothing
+                                                // Nothing
                                             }
                                         }
                                     } else {
@@ -515,28 +668,28 @@ public class AndFlmsg extends AppCompatActivity {
                                             myModemTV.setTextIsSelectable(false);
                                         }
                                     }
-                                    //myModemTV.setText(ModemBuffer);
+                                    // myModemTV.setText(ModemBuffer);
                                     myModemTV.setText(ModemBuffer, TextView.BufferType.SPANNABLE);
                                     myModemSC.fullScroll(View.FOCUS_DOWN);
-                                    //Trim down buffer if overgrown
+                                    // Trim down buffer if overgrown
                                     if (ModemBuffer.length() > 8000) {
                                         ModemBuffer = ModemBuffer.delete(0, 2000);
                                     }
                                 } else {
-                                    //Make selectable as we are not scrolling
+                                    // Make selectable as we are not scrolling
                                     if (myModemTV != null && !myModemTV.isTextSelectable()) {
                                         try {
                                             myModemTV.setTextIsSelectable(true);
                                         } catch (ClassCastException e) {
-                                            //Nothing
+                                            // Nothing
                                         }
                                     }
                                 }
                             } else {
-                                //Old method, always update
+                                // Old method, always update
                                 myModemTV.setText(ModemBuffer, TextView.BufferType.SPANNABLE);
                                 myModemSC.fullScroll(View.FOCUS_DOWN);
-                                //Trim down buffer if overgrown
+                                // Trim down buffer if overgrown
                                 if (ModemBuffer.length() > 8000) {
                                     ModemBuffer = ModemBuffer.delete(0, 2000);
                                 }
@@ -548,18 +701,16 @@ public class AndFlmsg extends AppCompatActivity {
         }
     };
 
-
     // Runnable for updating the CPU load bar in Modem Window
     public static final Runnable updateMfskPicture = new Runnable() {
         public void run() {
-            //Update displayed bitmap
-            ImageView imageView = (ImageView) AndFlmsg.pwLayout.findViewById(R.id.imageView1);
+            // Update displayed bitmap
+            ImageView imageView = (ImageView) Digichat.pwLayout.findViewById(R.id.imageView1);
             if (imageView != null) {
                 imageView.setImageBitmap(Modem.picBitmap);
             }
         }
     };
-
 
     // Phone state listener to disable Bluetooth when receiving a call
     // This is to prevent the phone call's audio to be sent to the radio,
@@ -572,26 +723,25 @@ public class AndFlmsg extends AppCompatActivity {
                 // Log.v(TAG, " CALL_STATE_RINGING");
                 // If using the bluetooth interface for the digital link,
                 // disable it otherwise the phone call will use it.
-                if (AndFlmsg.toBluetooth) {
-                    AndFlmsg.toBluetooth = false;
-                    AndFlmsg.mAudioManager.setMode(AudioManager.MODE_NORMAL);
+                if (Digichat.toBluetooth) {
+                    Digichat.toBluetooth = false;
+                    Digichat.mAudioManager.setMode(AudioManager.MODE_NORMAL);
                     if (android.os.Build.VERSION.SDK_INT > 8) { // Froyo
                         // bug
-                        AndFlmsg.mAudioManager.stopBluetoothSco();
-                        if (AndFlmsg.mBluetoothAdapter != null) {
-                            if (AndFlmsg.mBluetoothAdapter.isEnabled()) {
-                                AndFlmsg.mBluetoothAdapter.disable();
+                        Digichat.mAudioManager.stopBluetoothSco();
+                        if (Digichat.mBluetoothAdapter != null) {
+                            if (Digichat.mBluetoothAdapter.isEnabled()) {
+                                Digichat.mBluetoothAdapter.disable();
                             }
                         }
                     }
-                    AndFlmsg.mAudioManager.setBluetoothScoOn(false);
+                    Digichat.mAudioManager.setBluetoothScoOn(false);
                 }
             } else if (state == TelephonyManager.CALL_STATE_IDLE) {
                 // Log.v(TAG, " CALL_STATE_IDLE");
             }
         }
     };
-
 
     // Update the Outbox list view IF we are on that view AND NOT in a popup
     // Used when sending ALL Outbox messages and we stay on the Outbox view
@@ -601,7 +751,7 @@ public class AndFlmsg extends AppCompatActivity {
         public void run() {
             runOnUiThread(new Runnable() {
                 public void run() {
-                    if (currentview == OUTBOXVIEW && !inFormDisplay) {
+                    if (currentview == NEWMESSAGE && !inFormDisplay) {
                         displayMessages(BOTTOM, currentview);
                     }
                 }
@@ -609,58 +759,58 @@ public class AndFlmsg extends AppCompatActivity {
         }
     }
 
-
     public void DisplayTime() {
         runOnUiThread(new Runnable() {
             public void run() {
                 /*
-                //Update time in Terminal only
-                if (currentview == TERMVIEW) {
-                    try {
-                        TextView txtCurrentTime = (TextView) findViewById(R.id.minsec);
-                        long nowInMilli = System.currentTimeMillis();
-                        Time mytime = new Time();
-                        // Not using GPS time? Make sure the variables are reset
-                        if (!config.getPreferenceB("USEGPSTIME", false)) {
-                            DeviceToGPSTimeCorrection = 0;
-                            GPSTimeAcquired = false;
-                        }
-                        mytime.set(nowInMilli
-                                + (DeviceToGPSTimeCorrection * 1000)); // now
-                        // +/- GPS correction if any
-                        String MinutesStr = "00" + mytime.minute;
-                        MinutesStr = MinutesStr.substring(MinutesStr.length() - 2, MinutesStr.length());
-                        String SecondsStr = "00" + mytime.second;
-                        SecondsStr = SecondsStr.substring(SecondsStr.length() - 2, SecondsStr.length());
-                        txtCurrentTime.setText(MinutesStr + ":" + SecondsStr);
-                        if (GPSTimeAcquired) {
-                            txtCurrentTime.setTextColor(Color.GREEN);
-                        } else {
-                            txtCurrentTime.setTextColor(Color.YELLOW);
-                        }
-                    } catch (Exception e) {
-                    }
-                }
-                */
-                //Now update progress info in Title if we are TXing
+                 * //Update time in Terminal only
+                 * if (currentview == TERMVIEW) {
+                 * try {
+                 * TextView txtCurrentTime = (TextView) findViewById(R.id.minsec);
+                 * long nowInMilli = System.currentTimeMillis();
+                 * Time mytime = new Time();
+                 * // Not using GPS time? Make sure the variables are reset
+                 * if (!config.getPreferenceB("USEGPSTIME", false)) {
+                 * DeviceToGPSTimeCorrection = 0;
+                 * GPSTimeAcquired = false;
+                 * }
+                 * mytime.set(nowInMilli
+                 * + (DeviceToGPSTimeCorrection * 1000)); // now
+                 * // +/- GPS correction if any
+                 * String MinutesStr = "00" + mytime.minute;
+                 * MinutesStr = MinutesStr.substring(MinutesStr.length() - 2,
+                 * MinutesStr.length());
+                 * String SecondsStr = "00" + mytime.second;
+                 * SecondsStr = SecondsStr.substring(SecondsStr.length() - 2,
+                 * SecondsStr.length());
+                 * txtCurrentTime.setText(MinutesStr + ":" + SecondsStr);
+                 * if (GPSTimeAcquired) {
+                 * txtCurrentTime.setTextColor(Color.GREEN);
+                 * } else {
+                 * txtCurrentTime.setTextColor(Color.YELLOW);
+                 * }
+                 * } catch (Exception e) {
+                 * }
+                 * }
+                 */
+                // Now update progress info in Title if we are TXing
                 if (Processor.TXActive && !Modem.modemIsTuning) {
                     int percent = Modem.getTxProgressPercent();
                     txProgressCount = ": " + Integer.toString(percent) + "%";
-                    AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+                    Digichat.mHandler.post(Digichat.updatetitle);
                 }
             }
         });
     }
-
 
     class DisplayTimeRunner implements Runnable {
         // @Override
         public void run() {
             while (!Thread.currentThread().isInterrupted()) {
                 try {
-                    //Update time display in Terminal window
+                    // Update time display in Terminal window
                     DisplayTime();
-                    //Check every second if we have a new message Rx timeout
+                    // Check every second if we have a new message Rx timeout
                     Modem.checkExtractTimeout();
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
@@ -671,24 +821,26 @@ public class AndFlmsg extends AppCompatActivity {
         }
     }
 
-
     @Override
     public void onBackPressed() {
-        if (AndFlmsg.inFormDisplay) { //In "popup" screen displaying individual messages
-/*	    if (currentview != FORMSVIEW && currentview != TEMPLATESVIEW && currentview != DRAFTSVIEW ) {
-        displayMessages(BOTTOM, currentview);
-	    } else { */
+        if (Digichat.inFormDisplay) { // In "popup" screen displaying individual messages
+            /*
+             * if (currentview != FORMSVIEW && currentview != TEMPLATESVIEW && currentview
+             * != DRAFTSVIEW ) {
+             * displayMessages(BOTTOM, currentview);
+             * } else {
+             */
             if (++backKeyPressCount < 2) {
                 lastBackKeyTime = System.currentTimeMillis();
-            } else { //Was the second key press "in-time"?
+            } else { // Was the second key press "in-time"?
                 if (System.currentTimeMillis() > lastBackKeyTime + 1200) {
-                    //Not in time, reset the count to zero. Need two new Back key presses.
+                    // Not in time, reset the count to zero. Need two new Back key presses.
                     Toast.makeText(this, getString(R.string.txt_PressBackTwice), Toast.LENGTH_SHORT).show();
                     backKeyPressCount = 1;
-                    //Count this back press as one
+                    // Count this back press as one
                     lastBackKeyTime = System.currentTimeMillis();
                 } else {
-                    //In time, therefore return
+                    // In time, therefore return
                     displayMessages(BOTTOM, currentview);
                     backKeyPressCount = 0;
                 }
@@ -716,7 +868,6 @@ public class AndFlmsg extends AppCompatActivity {
             return false;
         }
 
-
         @Override
         public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
             final float curX = e2.getX();
@@ -725,7 +876,7 @@ public class AndFlmsg extends AppCompatActivity {
             yDistance += (curY - lastY);
             lastX = curX;
             lastY = curY;
-            if (!AndFlmsg.inFormDisplay) {
+            if (!Digichat.inFormDisplay) {
                 if (Math.abs(xDistance) > Math.abs(yDistance) && Math.abs(velocityX) > 1500) {
                     navigateScreens((int) xDistance);
                     return false;
@@ -736,11 +887,10 @@ public class AndFlmsg extends AppCompatActivity {
 
         @Override
         public boolean onScroll(MotionEvent e1, MotionEvent e2,
-                                float distanceX, float distanceY) {
+                float distanceX, float distanceY) {
             return false;
         }
     };
-
 
     // Swipe (fling) handling to move from screen to screen
     private void navigateScreens(int flingDirection) {
@@ -750,21 +900,12 @@ public class AndFlmsg extends AppCompatActivity {
         if (flingDirection > 0) { // swipe/fling right
 
             switch (currentview) {
-
-                case TERMVIEW:
-                    displayMessages(RIGHT, lastMsgScreen);
-                    break;
-
                 case MODEMVIEWnoWF:
                 case MODEMVIEWwithWF:
-                    displayTerminal(RIGHT);
+                    displayMessages(RIGHT, lastMsgScreen);
                     break;
-
                 case INBOXVIEW:
-                case DRAFTSVIEW:
-                case OUTBOXVIEW:
-                case FORMSVIEW:
-                case TEMPLATESVIEW:
+                case NEWMESSAGE:
                 case SENTITEMSVIEW:
                     displayModem(RIGHT, false);
                     break;
@@ -774,16 +915,11 @@ public class AndFlmsg extends AppCompatActivity {
                 // break;
 
                 default:
-                    displayTerminal(RIGHT); // Just in case
+                    displayMessages(RIGHT, lastMsgScreen);
 
             }
         } else { // swipe/fling left
             switch (currentview) {
-
-                case TERMVIEW:
-                    displayModem(LEFT, false);
-                    break;
-
                 case MODEMVIEWnoWF:
                 case MODEMVIEWwithWF:
                     // displayAPRS(LEFT);
@@ -791,12 +927,9 @@ public class AndFlmsg extends AppCompatActivity {
                     break;
 
                 case INBOXVIEW:
-                case DRAFTSVIEW:
-                case OUTBOXVIEW:
-                case FORMSVIEW:
-                case TEMPLATESVIEW:
+                case NEWMESSAGE:
                 case SENTITEMSVIEW:
-                    displayTerminal(LEFT);
+                    displayModem(LEFT, false);
                     break;
 
                 // case NEWMSGVIEW :
@@ -804,7 +937,7 @@ public class AndFlmsg extends AppCompatActivity {
                 // break;
 
                 default:
-                    displayTerminal(LEFT); // Just in case
+                    displayMessages(LEFT, lastMsgScreen);
 
             }
 
@@ -812,12 +945,11 @@ public class AndFlmsg extends AppCompatActivity {
 
     }
 
-
     public static boolean bluetoothPermit = false;
     public static boolean bluetoothAdminPermit = false;
     public static boolean readLogsPermit = false;
     public static boolean fineLocationPermit = false;
-    //Redundant: public static boolean readExtStoragePermit = false;
+    // Redundant: public static boolean readExtStoragePermit = false;
     public static boolean writeExtStoragePermit = false;
     public static boolean recordAudioPermit = false;
     public static boolean modifyAudioSettingsPermit = false;
@@ -829,7 +961,7 @@ public class AndFlmsg extends AppCompatActivity {
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.BLUETOOTH,
             Manifest.permission.BLUETOOTH_ADMIN,
-            //Manifest.permission.READ_EXTERNAL_STORAGE,
+            // Manifest.permission.READ_EXTERNAL_STORAGE,
             Manifest.permission.WRITE_EXTERNAL_STORAGE,
             Manifest.permission.RECORD_AUDIO,
             Manifest.permission.MODIFY_AUDIO_SETTINGS,
@@ -839,10 +971,9 @@ public class AndFlmsg extends AppCompatActivity {
             Manifest.permission.READ_PHONE_STATE
     };
 
-
-    //Request permission from the user
+    // Request permission from the user
     private void requestAllCriticalPermissions() {
-        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
+        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
         myAlertDialog.setMessage(getString(R.string.txt_PermissionsExplained));
         myAlertDialog.setCancelable(false);
         myAlertDialog.setPositiveButton(getString(R.string.bt_Continue), new DialogInterface.OnClickListener() {
@@ -853,30 +984,36 @@ public class AndFlmsg extends AppCompatActivity {
         myAlertDialog.show();
     }
 
-
     private boolean allPermissionsOk() {
         final int granted = PackageManager.PERMISSION_GRANTED;
 
-        fineLocationPermit = ContextCompat.checkSelfPermission(myContext, Manifest.permission.ACCESS_FINE_LOCATION) == granted;
+        fineLocationPermit = ContextCompat.checkSelfPermission(myContext,
+                Manifest.permission.ACCESS_FINE_LOCATION) == granted;
         bluetoothPermit = ContextCompat.checkSelfPermission(myContext, Manifest.permission.BLUETOOTH) == granted;
-        bluetoothAdminPermit = ContextCompat.checkSelfPermission(myContext, Manifest.permission.BLUETOOTH_ADMIN) == granted;
-        //readExtStoragePermit = ContextCompat.checkSelfPermission(myContext, Manifest.permission.READ_EXTERNAL_STORAGE) == granted;
-        writeExtStoragePermit = ContextCompat.checkSelfPermission(myContext, Manifest.permission.WRITE_EXTERNAL_STORAGE) == granted;
+        bluetoothAdminPermit = ContextCompat.checkSelfPermission(myContext,
+                Manifest.permission.BLUETOOTH_ADMIN) == granted;
+        // readExtStoragePermit = ContextCompat.checkSelfPermission(myContext,
+        // Manifest.permission.READ_EXTERNAL_STORAGE) == granted;
+        writeExtStoragePermit = ContextCompat.checkSelfPermission(myContext,
+                Manifest.permission.WRITE_EXTERNAL_STORAGE) == granted;
         recordAudioPermit = ContextCompat.checkSelfPermission(myContext, Manifest.permission.RECORD_AUDIO) == granted;
-        modifyAudioSettingsPermit = ContextCompat.checkSelfPermission(myContext, Manifest.permission.MODIFY_AUDIO_SETTINGS) == granted;
+        modifyAudioSettingsPermit = ContextCompat.checkSelfPermission(myContext,
+                Manifest.permission.MODIFY_AUDIO_SETTINGS) == granted;
         readLogsPermit = ContextCompat.checkSelfPermission(myContext, Manifest.permission.READ_LOGS) == granted;
-        broadcastStickyPermit = ContextCompat.checkSelfPermission(myContext, Manifest.permission.BROADCAST_STICKY) == granted;
+        broadcastStickyPermit = ContextCompat.checkSelfPermission(myContext,
+                Manifest.permission.BROADCAST_STICKY) == granted;
         internetPermit = ContextCompat.checkSelfPermission(myContext, Manifest.permission.INTERNET) == granted;
-        readPhoneStatePermit = ContextCompat.checkSelfPermission(myContext, Manifest.permission.READ_PHONE_STATE) == granted;
+        readPhoneStatePermit = ContextCompat.checkSelfPermission(myContext,
+                Manifest.permission.READ_PHONE_STATE) == granted;
 
-
-        //Redundant read permission
-        // return fineLocationPermit && bluetoothPermit && bluetoothAdminPermit && readExtStoragePermit && writeExtStoragePermit
+        // Redundant read permission
+        // return fineLocationPermit && bluetoothPermit && bluetoothAdminPermit &&
+        // readExtStoragePermit && writeExtStoragePermit
         return fineLocationPermit && bluetoothPermit && bluetoothAdminPermit && writeExtStoragePermit
-                && recordAudioPermit && modifyAudioSettingsPermit //&& readLogsPermit never granted in later versions of Android
+                && recordAudioPermit && modifyAudioSettingsPermit // && readLogsPermit never granted in later versions
+                                                                  // of Android
                 && broadcastStickyPermit && internetPermit && readPhoneStatePermit;
     }
-
 
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
@@ -889,9 +1026,10 @@ public class AndFlmsg extends AppCompatActivity {
                 bluetoothPermit = grantResults[i] == granted;
             } else if (permissions[i].equals(Manifest.permission.BLUETOOTH_ADMIN)) {
                 bluetoothAdminPermit = grantResults[i] == granted;
-            //Redundant as we have write permission below
-            // } else if (permissions[i].equals(Manifest.permission.READ_EXTERNAL_STORAGE)) {
-            //    readExtStoragePermit = grantResults[i] == granted;
+                // Redundant as we have write permission below
+                // } else if (permissions[i].equals(Manifest.permission.READ_EXTERNAL_STORAGE))
+                // {
+                // readExtStoragePermit = grantResults[i] == granted;
             } else if (permissions[i].equals(Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
                 writeExtStoragePermit = grantResults[i] == granted;
             } else if (permissions[i].equals(Manifest.permission.RECORD_AUDIO)) {
@@ -907,23 +1045,22 @@ public class AndFlmsg extends AppCompatActivity {
             } else if (permissions[i].equals(Manifest.permission.READ_PHONE_STATE)) {
                 readPhoneStatePermit = grantResults[i] == granted;
             } else {
-                //Nothing so far
+                // Nothing so far
             }
         }
-        //Re-do overall check
+        // Re-do overall check
         havePassedAllPermissionsTest = allPermissionsOk();
         if (havePassedAllPermissionsTest &&
-                requestCode == REQUEST_PERMISSIONS) { //Only if requested at OnCreate time
+                requestCode == REQUEST_PERMISSIONS) { // Only if requested at OnCreate time
             performOnCreate();
             performOnStart();
         } else {
-            //Close that activity and return to previous screen
+            // Close that activity and return to previous screen
             finish();
-            //Kill the process
+            // Kill the process
             android.os.Process.killProcess(android.os.Process.myPid());
         }
     }
-
 
     /**
      * Called when the activity is first created.
@@ -932,12 +1069,14 @@ public class AndFlmsg extends AppCompatActivity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        //Avoid app restart if already running and pressing on the app icon again
+        // Avoid app restart if already running and pressing on the app icon again
         if (!isTaskRoot()) {
             final Intent intent = getIntent();
             final String intentAction = intent.getAction();
-            if (intent.hasCategory(Intent.CATEGORY_LAUNCHER) && intentAction != null && intentAction.equals(Intent.ACTION_MAIN)) {
-                //Log.w(LOG_TAG, "Main Activity is not the root.  Finishing Main Activity instead of launching.");
+            if (intent.hasCategory(Intent.CATEGORY_LAUNCHER) && intentAction != null
+                    && intentAction.equals(Intent.ACTION_MAIN)) {
+                // Log.w(LOG_TAG, "Main Activity is not the root. Finishing Main Activity
+                // instead of launching.");
                 finish();
                 return;
             }
@@ -945,8 +1084,9 @@ public class AndFlmsg extends AppCompatActivity {
 
         SmsController.init(this);
 
-        //Debug only: Menu hack to force showing the overflow button (aka menu button) on the
-        //   action bar EVEN IF there is a hardware button
+        // Debug only: Menu hack to force showing the overflow button (aka menu button)
+        // on the
+        // action bar EVEN IF there is a hardware button
         try {
             ViewConfiguration config = ViewConfiguration.get(this);
             Field menuKeyField = ViewConfiguration.class.getDeclaredField("sHasPermanentMenuKey");
@@ -959,57 +1099,32 @@ public class AndFlmsg extends AppCompatActivity {
             // presumably, not relevant
         }
 
-
-        //Enable progress bar in action bar
-        //supportRequestWindowFeature(Window.FEATURE_PROGRESS);
-        //supportRequestWindowFeature(Window.FEATURE_INDETERMINATE_PROGRESS);
-
+        // Enable progress bar in action bar
+        // supportRequestWindowFeature(Window.FEATURE_PROGRESS);
+        // supportRequestWindowFeature(Window.FEATURE_INDETERMINATE_PROGRESS);
 
         // Get a static copy of the base Context
-        myContext = AndFlmsg.this;
+        myContext = Digichat.this;
 
         // Get a static copy of the activity instance
         this.myInstance = this;
 
-        //Set JavaScript injection strings
-        jsSendNewFormDataInject = "\n"
-                +
-                // "	   	<input type=\"button\" onclick=\"queueForTx()\" value=\"Submit, Queue &#10;for TX\" />\n"
-                // +
-                "		<input type=\"button\" onclick=\"saveToOutbox('New')\" value=\"" + AndFlmsg.myContext.getString(R.string.bt_SaveToOutbox) + "\" />\n"
-                + "		<input type=\"button\" onclick=\"saveToDrafts('New')\" value=\"" + AndFlmsg.myContext.getString(R.string.bt_SaveToDrafts) + "\" />\n"
-                + "	   	<input type=\"button\" onclick=\"saveAsTemplate('New')\" value=\"" + AndFlmsg.myContext.getString(R.string.bt_SaveToTemplates) + "\" /><br><br>\n"
-                +
-                // "		<input type=\"button\" onclick=\"discardInput('New')\" value=\"Discard\" />\n"
-                // +
-                "		<script src=\"file:///android_asset/andflmsg.js\" type=\"text/javascript\"></script>\n";
-
-        jsSendDraftFormDataInject = "\n"
-                +
-                // "	   	<input type=\"button\" onclick=\"queueForTx('Existing')\" value=\"Submit, Queue &#10;for TX\" />\n"
-                // +
-                "		<input type=\"button\" onclick=\"saveToOutbox('Existing')\" value=\"" + AndFlmsg.myContext.getString(R.string.bt_SaveToOutbox) + "\" />\n"
-                + "		<input type=\"button\" onclick=\"saveToDrafts('Existing')\" value=\"" + AndFlmsg.myContext.getString(R.string.bt_SaveToDrafts) + "\" />\n"
-                + "	   	<input type=\"button\" onclick=\"saveAsTemplate('Existing')\" value=\"" + AndFlmsg.myContext.getString(R.string.bt_SaveToTemplates) + "\" /><br><br>\n"
-                +
-                // "		<input type=\"button\" onclick=\"discardInput('Existing')\" value=\"Discard\" />\n"
-                // +
-                "		<script src=\"file:///android_asset/andflmsg.js\" type=\"text/javascript\"></script>\n";
-
-
-        //Request all permissions up-front and be done with it.
-        //If the app can't perform properly with what is requested then
+        // Request all permissions up-front and be done with it.
+        // If the app can't perform properly with what is requested then
         // abort rather than have a crippled app running
-        //Dangerous permissions groups that need to ne asked for:
-        //Contacts: for when creating a new mail if we want to get the email address of a contact. Optional.
-        //Location: for GPS to send position and to get accurage time for scanning servers. Essential.
-        //Microphone: to get the audio input for the modems. Essential.
-        //Phone: to disconnect the Bluetooth audio if a phone call comes in. Otherwise we
-        //   send the phone call over the radio. Not allowed in Amateur radio or only with severe restrictions. Essential.
-        //Storage: to read and write to the SD card. Essential, otherwise why use the app. There is Tivar for Rx only applications.
-        //First check if the app already has the permissions
-
-
+        // Dangerous permissions groups that need to ne asked for:
+        // Contacts: for when creating a new mail if we want to get the email address of
+        // a contact. Optional.
+        // Location: for GPS to send position and to get accurage time for scanning
+        // servers. Essential.
+        // Microphone: to get the audio input for the modems. Essential.
+        // Phone: to disconnect the Bluetooth audio if a phone call comes in. Otherwise
+        // we
+        // send the phone call over the radio. Not allowed in Amateur radio or only with
+        // severe restrictions. Essential.
+        // Storage: to read and write to the SD card. Essential, otherwise why use the
+        // app. There is Tivar for Rx only applications.
+        // First check if the app already has the permissions
 
         havePassedAllPermissionsTest = allPermissionsOk();
         if (havePassedAllPermissionsTest) {
@@ -1020,14 +1135,13 @@ public class AndFlmsg extends AppCompatActivity {
 
     }
 
-
-    //Could be executed only when all necessary permissions are allowed
+    // Could be executed only when all necessary permissions are allowed
     private void performOnCreate() {
 
         // Init config
         mysp = PreferenceManager.getDefaultSharedPreferences(this);
 
-        //Set the Activity's Theme
+        // Set the Activity's Theme
         int myTheme = config.getPreferenceI("APPTHEME", 0);
         switch (myTheme) {
             case 1:
@@ -1052,17 +1166,17 @@ public class AndFlmsg extends AppCompatActivity {
         mGesture = new GestureDetector(this, mOnGesture);
 
         // Initialize Toast for use in the Toast display routines below
-        myToast = Toast.makeText(AndFlmsg.this, "", Toast.LENGTH_SHORT);
+        myToast = Toast.makeText(Digichat.this, "", Toast.LENGTH_SHORT);
 
         // Debug
         // middleToastText("ONCREATE CALLED");
 
-        //Bluetooth Audio (receive/transmit via a Bluetooth headset or hansfree device instead of )
+        // Bluetooth Audio (receive/transmit via a Bluetooth headset or hansfree device
+        // instead of )
         mAudioManager = (AudioManager) myContext.getSystemService(Context.AUDIO_SERVICE);
         mBluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
 
-
-        //Monitor the reception of Files via Bluetooth and USB between devices
+        // Monitor the reception of Files via Bluetooth and USB between devices
         mReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
@@ -1071,52 +1185,54 @@ public class AndFlmsg extends AppCompatActivity {
                 String mpackage = intent.getPackage();
                 String type = intent.getType();
 
-                //middleToastText("Action: " + action);
+                // middleToastText("Action: " + action);
 
                 if (action == BluetoothDevice.ACTION_ACL_CONNECTED) {
-                    //now file transmitting is starting, flag it!
+                    // now file transmitting is starting, flag it!
                     // - make sure this disconnection not initiated for any other reason.
-                    //On some devices will show that message even is not connected to the desired device, remove
-                    //topToastText(getString(R.string.txt_BTConnected));
+                    // On some devices will show that message even is not connected to the desired
+                    // device, remove
+                    // topToastText(getString(R.string.txt_BTConnected));
                 } else if (action == BluetoothDevice.ACTION_ACL_DISCONNECTED) {
-                    //now file transmitting has finished, can do something to the file
-                    //if you know the file name, better to check if the file is actually there
+                    // now file transmitting has finished, can do something to the file
+                    // if you know the file name, better to check if the file is actually there
                     // - make sure this disconnection not initiated for any other reason.
-                    //Same as above
-                    //topToastText(getString(R.string.txt_BTDisconnected));
+                    // Same as above
+                    // topToastText(getString(R.string.txt_BTDisconnected));
                 } else if (ACTION_USB_PERMISSION.equals(action) || INTENT_ACTION_GRANT_USB.equals(intent.getAction())) {
-                    synchronized (AndFlmsg.lockUSB) {
-                        //middleToastText("Authorisation requested");
-                        UsbDevice device = (UsbDevice)intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
+                    synchronized (Digichat.lockUSB) {
+                        // middleToastText("Authorisation requested");
+                        UsbDevice device = (UsbDevice) intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
 
                         if (intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)) {
-                            if(device != null){
+                            if (device != null) {
 
                                 boolean pttViaRTS = config.getPreferenceB("RTSASPTT", false);
                                 boolean pttViaDTR = config.getPreferenceB("DTRASPTT", false);
                                 boolean pttViaCAT = config.getPreferenceB("CATASPTT", false);
                                 if (pttViaRTS | pttViaDTR | pttViaCAT) {
-                                    //if required, initialised the USB Serial port
+                                    // if required, initialised the USB Serial port
                                     usbPermission = intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)
-                                            ? UsbPermission.Granted : UsbPermission.Denied;
+                                            ? UsbPermission.Granted
+                                            : UsbPermission.Denied;
                                     connectUsbDevice();
                                 }
                             }
-                        }
-                        else {
-                            //Log.d(TAG, "permission denied for device " + device);
+                        } else {
+                            // Log.d(TAG, "permission denied for device " + device);
                         }
                     }
                 }
             }
         };
 
-        //Bluetooth File transfers and USB Serial device connection (Receiving listener)
+        // Bluetooth File transfers and USB Serial device connection (Receiving
+        // listener)
         IntentFilter filter = new IntentFilter(BluetoothDevice.ACTION_ACL_DISCONNECTED);
         filter.addAction(BluetoothDevice.ACTION_ACL_CONNECTED);
         filter.addAction(ACTION_USB_PERMISSION);
         filter.addAction(INTENT_ACTION_GRANT_USB);
-        //Not called filter.addAction(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+        // Not called filter.addAction(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
         this.registerReceiver(mReceiver, filter);
 
         // Register for phone state monitoring
@@ -1129,87 +1245,87 @@ public class AndFlmsg extends AppCompatActivity {
         displayTimeThread.start();
 
         /*
-        // init NMEA listener for GPS time (to negate the device clock drift
-        // when not in mobile reception area)
-        locationManager = (LocationManager) this.getSystemService(Context.LOCATION_SERVICE);
-        locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
-        try {
-            locationManager.addNmeaListener(new GpsStatus.NmeaListener() {
-                public void onNmeaReceived(long timestamp, String nmea) {
-                    if (config.getPreferenceB("USEGPSTIME", false)) {
-                        String[] NmeaArray = nmea.split(",");
-                        if (NmeaArray[0].equals("$GPGGA")) {
-                            // debug
-                            // Processor.Terminalwindow += "\n NMEA is :"+nmea;
-                            // AndFlmsg.mHandler.post(AndFlmsg.addtoTerminal);
-                            if (NmeaArray[1].indexOf(".") > 4) {
-                                String GpsTime = NmeaArray[1].substring(0, NmeaArray[1].indexOf("."));
-                                GPSTimeAcquired = true; // Mark that we have
-                                // acquired time (for the
-                                // clock colour display and
-                                // autobeacon time)
-                                GpsTime = "000000" + GpsTime;
-                                // Processor.APRSwindow += " GpsTime:" + GpsTime +
-                                // "\n";
-                                GpsTime = GpsTime.substring(GpsTime.length() - 4, GpsTime.length());
-                                int GpsMin = Integer.parseInt(GpsTime.substring(0, 2));
-                                int GpsSec = Integer.parseInt(GpsTime.substring(2, 4));
-                                // Apply leap seconds correction: GPS is 16 seconds
-                                // faster than UTC as of June 2013.
-                                // Some devices do not apply this automatically
-                                // (depends on the internal GPS engine)
-                                int leapseconds = Integer.parseInt(config.getPreferenceS("LEAPSECONDS", "0"));
-                                GpsSec -= leapseconds;
-                                if (GpsSec < 0) {
-                                    GpsSec += 60;
-                                    GpsMin--;
-                                    if (GpsMin < 0) {
-                                        GpsMin += 60;
-                                    }
-                                }
-                                // In case of (unexpected) negative leap seconds
-                                // values
-                                if (GpsSec > 60) {
-                                    GpsSec -= 60;
-                                    GpsMin++;
-                                    if (GpsMin > 60) {
-                                        GpsMin -= 60;
-                                    }
-                                }
-                                // Compare to current device time and date and
-                                // calculate the offset to be applied at display
-                                long nowInMilli = System.currentTimeMillis();
-                                long timeTarget = nowInMilli;
-                                Time mytime = new Time();
-                                mytime.set(timeTarget); // initialized to now
-                                int DeviceTime = mytime.second + (mytime.minute * 60);
-                                DeviceToGPSTimeCorrection = (GpsSec + (GpsMin * 60)) - DeviceTime;
-                            }
-                        }
-                        // loggingclass.writelog("Timestamp is :" +timestamp+"   nmea is :"+nmea, null, true);
-                    }
-                }
-            });
-        } catch (SecurityException se) {
-            //Do nothing
-        }
-        */
+         * // init NMEA listener for GPS time (to negate the device clock drift
+         * // when not in mobile reception area)
+         * locationManager = (LocationManager)
+         * this.getSystemService(Context.LOCATION_SERVICE);
+         * locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
+         * try {
+         * locationManager.addNmeaListener(new GpsStatus.NmeaListener() {
+         * public void onNmeaReceived(long timestamp, String nmea) {
+         * if (config.getPreferenceB("USEGPSTIME", false)) {
+         * String[] NmeaArray = nmea.split(",");
+         * if (NmeaArray[0].equals("$GPGGA")) {
+         * // debug
+         * // Processor.Terminalwindow += "\n NMEA is :"+nmea;
+         * // Digichat.mHandler.post(Digichat.addtoTerminal);
+         * if (NmeaArray[1].indexOf(".") > 4) {
+         * String GpsTime = NmeaArray[1].substring(0, NmeaArray[1].indexOf("."));
+         * GPSTimeAcquired = true; // Mark that we have
+         * // acquired time (for the
+         * // clock colour display and
+         * // autobeacon time)
+         * GpsTime = "000000" + GpsTime;
+         * // Processor.APRSwindow += " GpsTime:" + GpsTime +
+         * // "\n";
+         * GpsTime = GpsTime.substring(GpsTime.length() - 4, GpsTime.length());
+         * int GpsMin = Integer.parseInt(GpsTime.substring(0, 2));
+         * int GpsSec = Integer.parseInt(GpsTime.substring(2, 4));
+         * // Apply leap seconds correction: GPS is 16 seconds
+         * // faster than UTC as of June 2013.
+         * // Some devices do not apply this automatically
+         * // (depends on the internal GPS engine)
+         * int leapseconds = Integer.parseInt(config.getPreferenceS("LEAPSECONDS",
+         * "0"));
+         * GpsSec -= leapseconds;
+         * if (GpsSec < 0) {
+         * GpsSec += 60;
+         * GpsMin--;
+         * if (GpsMin < 0) {
+         * GpsMin += 60;
+         * }
+         * }
+         * // In case of (unexpected) negative leap seconds
+         * // values
+         * if (GpsSec > 60) {
+         * GpsSec -= 60;
+         * GpsMin++;
+         * if (GpsMin > 60) {
+         * GpsMin -= 60;
+         * }
+         * }
+         * // Compare to current device time and date and
+         * // calculate the offset to be applied at display
+         * long nowInMilli = System.currentTimeMillis();
+         * long timeTarget = nowInMilli;
+         * Time mytime = new Time();
+         * mytime.set(timeTarget); // initialized to now
+         * int DeviceTime = mytime.second + (mytime.minute * 60);
+         * DeviceToGPSTimeCorrection = (GpsSec + (GpsMin * 60)) - DeviceTime;
+         * }
+         * }
+         * // loggingclass.writelog("Timestamp is :" +timestamp+"   nmea is :"+nmea,
+         * null, true);
+         * }
+         * }
+         * });
+         * } catch (SecurityException se) {
+         * //Do nothing
+         * }
+         */
 
-        // Get last mode (if not set, returns -1)
-        Processor.TxModem = Processor.RxModem = config.getPreferenceI("LASTMODEUSED", -1);
-
-        // Get the RSID flags from stored preferences
-        Modem.rxRsidOn = config.getPreferenceB("RXRSID", true);
-        Modem.txRsidOn = config.getPreferenceB("TXRSID", true);
-
-        //Update the list of available modems
+        // Update the list of available modems
         Modem.updateModemCapabilityList();
 
-        //If we do not have a last mode, this is the first time in the app (use NBEMS safest default: MT63-2000-Long)
-        if (Processor.RxModem == -1) Processor.RxModem = Modem.getMode("MT63_2000_LG");
+        // Get the single modulation selected in the preferences (default: Olivia 4-125)
+        String modeName = config.getPreferenceS("MODULATION", "OLIVIA_4_125");
+        if (!Modem.isModeAvailable(modeName)) {
+            modeName = "OLIVIA_4_125";
+        }
+        Processor.TxModem = Processor.RxModem = Modem.getMode(modeName);
 
         // We start with the Terminal screen
-        displayTerminal(NORMAL);
+        displayMessages(RIGHT, INBOXVIEW);
     }
 
     /**
@@ -1219,13 +1335,13 @@ public class AndFlmsg extends AppCompatActivity {
     public void onStart() {
         super.onStart();
 
-        //Conditional to having passed the permission tests
+        // Conditional to having passed the permission tests
         if (havePassedAllPermissionsTest) {
             performOnStart();
         }
     }
 
-    //Only when all permissions are agreed on
+    // Only when all permissions are agreed on
     @TargetApi(Build.VERSION_CODES.O)
     void performOnStart() {
 
@@ -1242,7 +1358,7 @@ public class AndFlmsg extends AppCompatActivity {
             if (ProcessorON) {
                 if (Modem.modemState == Modem.RXMODEMRUNNING) {
                     Modem.stopRxModem();
-                    stopService(new Intent(AndFlmsg.this, Processor.class));
+                    stopService(new Intent(Digichat.this, Processor.class));
                     ProcessorON = false;
                     // Force garbage collection to prevent Out Of Memory errors
                     // on small RAM devices
@@ -1262,13 +1378,11 @@ public class AndFlmsg extends AppCompatActivity {
             // RAM devices
             System.gc();
 
-            // Get current mode index (returns first position if not in list
-            // anymore in case we changed to custom mode list on the current
-            // mode)
-            Processor.RxModem = Processor.TxModem = Modem.
-                    customModeListInt[Modem.getModeIndex(Processor.RxModem)];
+            // Make sure the current mode is still a valid one (returns first
+            // position in the list otherwise)
+            Processor.RxModem = Processor.TxModem = Modem.customModeListInt[Modem.getModeIndex(Processor.RxModem)];
 
-            startService(new Intent(AndFlmsg.this, Processor.class));
+            startService(new Intent(Digichat.this, Processor.class));
             ProcessorON = true;
 
             // Finally, if we were on the modem screen AND we come back to it,
@@ -1278,15 +1392,17 @@ public class AndFlmsg extends AppCompatActivity {
             }
         } else { // start if not ON yet AND we haven't paused the modem manually
             if (!ProcessorON && !modemPaused) {
-                String NOTIFICATION_CHANNEL_ID = "com.AndFlmsg";
+                String NOTIFICATION_CHANNEL_ID = "com.Digichat";
                 String channelName = "Background Modem";
                 NotificationChannel chan = null;
-                NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID);
+                NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(this,
+                        NOTIFICATION_CHANNEL_ID);
                 NotificationCompat.Builder mBuilder;
                 String chanId = "";
-                //New code for support of Android version 8+
+                // New code for support of Android version 8+
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    chan = new NotificationChannel(NOTIFICATION_CHANNEL_ID, channelName, NotificationManager.IMPORTANCE_NONE);
+                    chan = new NotificationChannel(NOTIFICATION_CHANNEL_ID, channelName,
+                            NotificationManager.IMPORTANCE_NONE);
                     chan.setLightColor(Color.BLUE);
                     chan.setLockscreenVisibility(Notification.VISIBILITY_PRIVATE);
                     NotificationManager manager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
@@ -1300,31 +1416,31 @@ public class AndFlmsg extends AppCompatActivity {
                         .setContentText(getString(R.string.txt_FldigiModemOn))
                         .setOngoing(true);
                 // Creates an explicit intent for an Activity in your app
-                Intent notificationIntent = new Intent(this, AndFlmsg.class);
+                Intent notificationIntent = new Intent(this, Digichat.class);
                 notificationIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP
                         | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                //Google: The stack builder object will contain an artificial back stack for the started Activity.
-                // This ensures that navigating backward from the Activity leads out of your application to the Home screen.
+                // Google: The stack builder object will contain an artificial back stack for
+                // the started Activity.
+                // This ensures that navigating backward from the Activity leads out of your
+                // application to the Home screen.
                 TaskStackBuilder stackBuilder = TaskStackBuilder.create(this);
                 // Adds the back stack for the Intent (but not the Intent itself)
-                stackBuilder.addParentStack(AndFlmsg.class);
+                stackBuilder.addParentStack(Digichat.class);
                 // Adds the Intent that starts the Activity to the top of the stack
                 stackBuilder.addNextIntent(notificationIntent);
-                PendingIntent pIntent =
-                        stackBuilder.getPendingIntent(
-                                0,
-                                0
-                        );
+                PendingIntent pIntent = stackBuilder.getPendingIntent(
+                        0,
+                        0);
                 mBuilder.setContentIntent(pIntent);
                 myNotification = mBuilder.build();
                 // Force garbage collection to prevent Out Of Memory errors on
                 // small RAM devices
                 System.gc();
-                startService(new Intent(AndFlmsg.this, Processor.class));
+                startService(new Intent(Digichat.this, Processor.class));
                 ProcessorON = true;
             }
         }
-        AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+        Digichat.mHandler.post(Digichat.updatetitle);
 
     }
 
@@ -1336,27 +1452,27 @@ public class AndFlmsg extends AppCompatActivity {
     @Override
     public void onResume() {
         super.onResume();
-        //Update the field in the webview
+        // Update the field in the webview
         // Call a Javascript on the webview to add to the arl text field
         if (updateCsvField) {
-            //escape characters as we display in a Webview
-            //Done on the activityResult csvData = Message.escape(csvData);
-            AndFlmsg.this.runOnUiThread(new Runnable() {
+            // escape characters as we display in a Webview
+            // Done on the activityResult csvData = Message.escape(csvData);
+            Digichat.this.runOnUiThread(new Runnable() {
                 public void run() {
                     mWebView.loadUrl("javascript:setField('" + ":mg:" + "','" + csvData + "')");
-                    //Reset field to make sure
-                    AndFlmsg.csvData = "";
+                    // Reset field to make sure
+                    Digichat.csvData = "";
                 }
             });
-            //Reset update flag for subsequent calls of onResume
+            // Reset update flag for subsequent calls of onResume
             updateCsvField = false;
         }
-        //USB device init if required
+        // USB device init if required
         boolean pttViaRTS = config.getPreferenceB("RTSASPTT", false);
         boolean pttViaDTR = config.getPreferenceB("DTRASPTT", false);
         boolean pttViaCAT = config.getPreferenceB("CATASPTT", false);
         if (pttViaRTS | pttViaDTR | pttViaCAT) {
-            //if required, initialised the USB Serial port
+            // if required, initialised the USB Serial port
             connectUsbDevice();
         }
     }
@@ -1366,8 +1482,7 @@ public class AndFlmsg extends AppCompatActivity {
         super.onDestroy();
     }
 
-
-    //Connect to USB Serial device if present
+    // Connect to USB Serial device if present
     private void connectUsbDevice() {
 
         synchronized (lockUSB) {
@@ -1383,18 +1498,20 @@ public class AndFlmsg extends AppCompatActivity {
             UsbSerialDriver driver = availableDrivers.get(0);
             UsbDeviceConnection connection = manager.openDevice(driver.getDevice());
 
-        /*
-        if (connection == null) {
-            // add UsbManager.requestPermission(driver.getDevice(), ..) handling here
-            middleToastText("Permission not granted. Disconnect / Reconnect");
-            return;
-        }
-        */
+            /*
+             * if (connection == null) {
+             * // add UsbManager.requestPermission(driver.getDevice(), ..) handling here
+             * middleToastText("Permission not granted. Disconnect / Reconnect");
+             * return;
+             * }
+             */
 
-            if (connection == null && usbPermission == UsbPermission.Unknown && !manager.hasPermission(driver.getDevice())) {
-                //middleToastText("Intent to Request Permission");
+            if (connection == null && usbPermission == UsbPermission.Unknown
+                    && !manager.hasPermission(driver.getDevice())) {
+                // middleToastText("Intent to Request Permission");
                 usbPermission = UsbPermission.Requested;
-                PendingIntent usbPermissionIntent = PendingIntent.getBroadcast(myContext, 0, new Intent(INTENT_ACTION_GRANT_USB), 0);
+                PendingIntent usbPermissionIntent = PendingIntent.getBroadcast(myContext, 0,
+                        new Intent(INTENT_ACTION_GRANT_USB), 0);
                 manager.requestPermission(driver.getDevice(), usbPermissionIntent);
                 return;
             }
@@ -1411,8 +1528,8 @@ public class AndFlmsg extends AppCompatActivity {
                 try {
                     usbSerialPort.open(connection);
                     usbSerialPort.setParameters(115200, 8, UsbSerialPort.STOPBITS_1, UsbSerialPort.PARITY_NONE);
-                    //usbSerialPort.setRTS(<default here>);
-                    //Same for DTR
+                    // usbSerialPort.setRTS(<default here>);
+                    // Same for DTR
                     middleToastText("USB Serial Initialised.");
                 } catch (IOException e) {
                     middleToastText("Error at USB serial init: " + e);
@@ -1428,11 +1545,11 @@ public class AndFlmsg extends AppCompatActivity {
      * super.onConfigurationChanged(newConfig);
      *
      * if (newConfig.orientation == Configuration.ORIENTATION_PORTRAIT) { if
-     * (AndFlmsg.pw != null) { Display display = ((WindowManager)
+     * (Digichat.pw != null) { Display display = ((WindowManager)
      * getSystemService(WINDOW_SERVICE)).getDefaultDisplay(); int winWidth =
      * display.getWidth(); int winHeight = display.getHeight();
      * pw.update(winWidth, winHeight); } } if (newConfig.orientation ==
-     * Configuration.ORIENTATION_LANDSCAPE) { if (AndFlmsg.pw != null) { Display
+     * Configuration.ORIENTATION_LANDSCAPE) { if (Digichat.pw != null) { Display
      * display = ((WindowManager)
      * getSystemService(WINDOW_SERVICE)).getDefaultDisplay(); int winWidth =
      * display.getWidth(); int winHeight = display.getHeight();
@@ -1467,7 +1584,7 @@ public class AndFlmsg extends AppCompatActivity {
      * Toast.LENGTH_LONG).show(); } } }
      */
 
-    //From www.stackoverflow.com
+    // From www.stackoverflow.com
 
     /**
      * Get a file path from a Uri. This will get the the path for Storage Access
@@ -1494,10 +1611,11 @@ public class AndFlmsg extends AppCompatActivity {
                 if ("primary".equalsIgnoreCase(type)) {
                     return Environment.getExternalStorageDirectory() + "/" + split[1];
                 } else {
-                    //VK2ETA: addition to handle non-primary volumes
+                    // VK2ETA: addition to handle non-primary volumes
                     final String extStorDir = Environment.getExternalStorageDirectory() + "";
                     final String[] storPath = extStorDir.split("/");
-                    final String result = File.separator + storPath[1] + File.separator + type + File.separator + split[1];
+                    final String result = File.separator + storPath[1] + File.separator + type + File.separator
+                            + split[1];
                     return result;
                 }
             }
@@ -1506,29 +1624,32 @@ public class AndFlmsg extends AppCompatActivity {
                 String id = DocumentsContract.getDocumentId(uri);
                 if (!TextUtils.isEmpty(id)) {
                     try {
-                        //Error or no action when selecting a "Downloads" top level source
+                        // Error or no action when selecting a "Downloads" top level source
                         final Uri contentUri = ContentUris.withAppendedId(
                                 Uri.parse("content://downloads/public_downloads"), Long.valueOf(id));
                         return getDataColumn(context, contentUri, null, null);
                     } catch (NumberFormatException e) {
-                        /* Only on API >= 29. Not yet targeted, keep code for later
-                        //Does id starts with "msf:"
-                        if (id.startsWith("msf:")) {
-                            final String[] split = id.split(":");
-                            final String selection = "_id=?";
-                            final String[] selectionArgs = new String[] { split[1] };
-                            return getDataColumn(context, MediaStore.Downloads.EXTERNAL_CONTENT_URI, selection, selectionArgs);
-                        } else
-                            return null;
-                        */
+                        /*
+                         * Only on API >= 29. Not yet targeted, keep code for later
+                         * //Does id starts with "msf:"
+                         * if (id.startsWith("msf:")) {
+                         * final String[] split = id.split(":");
+                         * final String selection = "_id=?";
+                         * final String[] selectionArgs = new String[] { split[1] };
+                         * return getDataColumn(context, MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                         * selection, selectionArgs);
+                         * } else
+                         * return null;
+                         */
                         if (id != null && id.startsWith("msf:")) {
-                            //final File file = new File(mContext.getCacheDir(), Constant.TEMP_FILE + Objects.requireNonNull(mContext.getContentResolver().getType(imageUri)).split("/")[1]);
+                            // final File file = new File(mContext.getCacheDir(), Constant.TEMP_FILE +
+                            // Objects.requireNonNull(mContext.getContentResolver().getType(imageUri)).split("/")[1]);
 
                             final String imgFileName = Processor.HomePath + Processor.Dirprefix
                                     + Processor.DirTemp + Processor.Separator + "_imgTempCopyFromDownloads";
                             final File file = new File(imgFileName);
                             try (final InputStream inputStream = myContext.getContentResolver().openInputStream(uri);
-                                 OutputStream output = new FileOutputStream(file)) {
+                                    OutputStream output = new FileOutputStream(file)) {
                                 final byte[] buffer = new byte[4 * 1024]; // or other buffer size
                                 int read;
 
@@ -1562,7 +1683,7 @@ public class AndFlmsg extends AppCompatActivity {
                 }
 
                 final String selection = "_id=?";
-                final String[] selectionArgs = new String[]{
+                final String[] selectionArgs = new String[] {
                         split[1]
                 };
 
@@ -1592,7 +1713,7 @@ public class AndFlmsg extends AppCompatActivity {
      * @return The value of the _data column, which is typically a file path.
      */
     public static String getDataColumn(Context context, Uri uri, String selection,
-                                       String[] selectionArgs) {
+            String[] selectionArgs) {
 
         Cursor cursor = null;
         final String column = "_data";
@@ -1638,19 +1759,20 @@ public class AndFlmsg extends AppCompatActivity {
         return "com.android.providers.media.documents".equals(uri.getAuthority());
     }
 
-    //Used below to move a message from Outbox to Sent Folder
+    // Used below to move a message from Outbox to Sent Folder
     private static void moveToSentFolder() {
         Message.copyAnyFile(Processor.DirOutbox, lastSharedFileName, Processor.DirSent, false);
-        //debugging only
-        //Message.addEntryToLog(Message.dateTimeStamp() + "Done 'copyAnyFile'");
-        Message.deleteFile(Processor.DirOutbox, lastSharedFileName, false);//Don't advise deletion
-        //debugging only
-        //Message.addEntryToLog(Message.dateTimeStamp() + "Done 'deleteFile'");
-        //Ensure we are using the right env variable for this TX thread
-        Message.addEntryToLog(Message.dateTimeStamp() + " - " + AndFlmsg.myContext.getString(R.string.txt_SentMessagefile)
-                + ": " + lastSharedFileName);
-        lastSharedFileName = ""; //Reset file name
-        Thread displayMessagesThread = new Thread(AndFlmsg.displayMessagesRunnable);
+        // debugging only
+        // Message.addEntryToLog(Message.dateTimeStamp() + "Done 'copyAnyFile'");
+        Message.deleteFile(Processor.DirOutbox, lastSharedFileName, false);// Don't advise deletion
+        // debugging only
+        // Message.addEntryToLog(Message.dateTimeStamp() + "Done 'deleteFile'");
+        // Ensure we are using the right env variable for this TX thread
+        Message.addEntryToLog(
+                Message.dateTimeStamp() + " - " + Digichat.myContext.getString(R.string.txt_SentMessagefile)
+                        + ": " + lastSharedFileName);
+        lastSharedFileName = ""; // Reset file name
+        Thread displayMessagesThread = new Thread(Digichat.displayMessagesRunnable);
         displayMessagesThread.start();
     }
 
@@ -1659,10 +1781,10 @@ public class AndFlmsg extends AppCompatActivity {
 
         final int myrc = requestCode;
 
-        //We were editing a CSV data set in an outside app (e.g. OfficeSuite)
+        // We were editing a CSV data set in an outside app (e.g. OfficeSuite)
         if (myrc == EDIT_CSV_RESULT) {
             String sBuffer = "";
-            //Read csv file back
+            // Read csv file back
             try {
                 File csvFile = new File(Processor.HomePath + Processor.Dirprefix
                         + Processor.DirTemp + Processor.Separator + Processor.tempCSVfn);
@@ -1673,22 +1795,24 @@ public class AndFlmsg extends AppCompatActivity {
                     while ((readString0 = buf0.readLine()) != null) {
                         sBuffer += readString0 + "\n";
                     }
-                    //Flag onResume to update the field containing the CSV data in the webview
+                    // Flag onResume to update the field containing the CSV data in the webview
                     updateCsvField = true;
-                    //Store in static String
+                    // Store in static String
                     csvData = sBuffer;
-                    //Escape as we don't use quotes around the TEXTAREA fields
+                    // Escape as we don't use quotes around the TEXTAREA fields
                     csvData = Message.escape(csvData);
                 }
             } catch (IOException e) {
-                loggingclass.writelog("Error reading back CSV file from spreadsheet editor" + e.getMessage(), null, true);
+                loggingclass.writelog("Error reading back CSV file from spreadsheet editor" + e.getMessage(), null,
+                        true);
             }
         }
 
-        //Share message action when done from the Outbox (we move the message to Sent box)
+        // Share message action when done from the Outbox (we move the message to Sent
+        // box)
         if (requestCode == SHARE_OUTBOX_MESSAGE_RESULT) {
             // Contrary to ALL OTHER apps, Gmail does not return RESULT_OK if the
-            //    user presses the Send action in the email....Grrrrrr
+            // user presses the Send action in the email....Grrrrrr
             // So we can't use this callback to automate the transfer to the sent folder!!!!
             // Solution: we ask the user if the code is not explicitly RESULT_OK
             if (resultCode == RESULT_OK) {
@@ -1696,87 +1820,92 @@ public class AndFlmsg extends AppCompatActivity {
                     moveToSentFolder();
                 }
             } else {
-                //Ask first
+                // Ask first
                 AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(this);
                 alertDialogBuilder.setMessage(myContext.getString(R.string.txt_DoYouWantToMoveMsgToSentFolder));
-                        alertDialogBuilder.setPositiveButton(myContext.getString(R.string.txt_Yes),
-                                new DialogInterface.OnClickListener() {
-                                    @Override
-                                    public void onClick(DialogInterface arg0, int arg1) {
-                                        moveToSentFolder();
-                                        //Need to clear the message display as well as it is not in the Outbox anymore!!!
-                                        returnFromFormView();
-                                    }
-                                });
+                alertDialogBuilder.setPositiveButton(myContext.getString(R.string.txt_Yes),
+                        new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface arg0, int arg1) {
+                                moveToSentFolder();
+                                // Need to clear the message display as well as it is not in the Outbox
+                                // anymore!!!
+                                returnFromFormView();
+                            }
+                        });
 
-                alertDialogBuilder.setNegativeButton(myContext.getString(R.string.txt_No),new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        dialog.dismiss();
-                    }
-                });
+                alertDialogBuilder.setNegativeButton(myContext.getString(R.string.txt_No),
+                        new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                dialog.dismiss();
+                            }
+                        });
 
                 AlertDialog alertDialog = alertDialogBuilder.create();
                 alertDialog.show();
             }
         }
 
-        //Camera/Gallery/File picture request
+        // Camera/Gallery/File picture request
         if (requestCode == PICTURE_REQUEST_CODE) {
             if (resultCode == RESULT_OK) {
-                //final boolean isCamera;
-                boolean isCamera; //data.getData().getPath()
+                // final boolean isCamera;
+                boolean isCamera; // data.getData().getPath()
                 if (data == null) {
                     isCamera = true;
                 } else if (data.getData() == null) {
                     isCamera = true;
                 } else if (data.getAction() == null || data.getData().getPath() != null) {
-                    //if (action == null) {
-                    //    isCamera = false;
-                    //} else {
+                    // if (action == null) {
+                    // isCamera = false;
+                    // } else {
                     isCamera = false;
                 } else {
                     final String action = data.getAction();
                     isCamera = action.equals(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
                 }
-                //Uri selectedImageUri;
+                // Uri selectedImageUri;
                 String imageFullFilePath;
 
-                //To replace the Android Webview unconsistent HTML5 readAsDataURL(file)
+                // To replace the Android Webview unconsistent HTML5 readAsDataURL(file)
                 jsEncodedImageLine = "";
                 try {
                     if (isCamera) {
-                        //selectedImageUri = outputFileUri;
+                        // selectedImageUri = outputFileUri;
                         imageFullFilePath = outputFilePath;
                     } else {
-                        //selectedImageUri = data == null ? null : data.getData();
-                        imageFullFilePath = getPath(AndFlmsg.myContext, data.getData()); //.getPath(); //getPath(AndFlmsg.myContext, selectedImageUri);
+                        // selectedImageUri = data == null ? null : data.getData();
+                        imageFullFilePath = getPath(Digichat.myContext, data.getData()); // .getPath();
+                                                                                         // //getPath(Digichat.myContext,
+                                                                                         // selectedImageUri);
                     }
-                    //Scale down image if likely to be too large (max megapixel size in User preference)
-                    //String imageFullFilePath = getPath(AndFlmsg.myContext, selectedImageUri);
+                    // Scale down image if likely to be too large (max megapixel size in User
+                    // preference)
+                    // String imageFullFilePath = getPath(Digichat.myContext, selectedImageUri);
                     BitmapFactory.Options bmOptions = new BitmapFactory.Options();
-                    //Just get the size without the picture data
+                    // Just get the size without the picture data
                     bmOptions.inJustDecodeBounds = true;
                     BitmapFactory.decodeFile(imageFullFilePath, bmOptions);
                     int photoW = bmOptions.outWidth;
                     int photoH = bmOptions.outHeight;
-                    //Adjust if required (powers of 2 only for scale factor)
+                    // Adjust if required (powers of 2 only for scale factor)
                     double targetMaxMegaPixel = config.getPreferenceD("TARGETMAXMEGAPIXELS", 0.5);
                     int scaleFactor = 1;
                     if (photoW * photoH > targetMaxMegaPixel) {
                         scaleFactor = (int) ((photoW * photoH) / (targetMaxMegaPixel * 1000000));
                     }
-                    //Now real decode with sub-sampling
+                    // Now real decode with sub-sampling
                     bmOptions.inJustDecodeBounds = false;
                     bmOptions.inSampleSize = scaleFactor;
                     bmOptions.inPurgeable = true;
                     Bitmap tempImageBitmap = BitmapFactory.decodeFile(imageFullFilePath, bmOptions);
-                    //Extract file name by itself
+                    // Extract file name by itself
                     String imageFileName = imageFullFilePath;
                     if (imageFullFilePath.indexOf("/") != -1) {
                         imageFileName = imageFullFilePath.substring(imageFullFilePath.lastIndexOf("/") + 1);
                     }
-                    //Save the picture in jpg and png format and choose the smallest file
+                    // Save the picture in jpg and png format and choose the smallest file
                     String tempPngImageFn = Processor.HomePath + Processor.Dirprefix
                             + Processor.DirTemp + Processor.Separator + imageFileName + ".png";
 
@@ -1785,37 +1914,38 @@ public class AndFlmsg extends AppCompatActivity {
                     tempImageBitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
                     out.flush();
                     out.close();
-                    //Get the size of the compressed image in png format
+                    // Get the size of the compressed image in png format
                     File pngFile = new File(tempPngImageFn);
                     int pngImageSize = (int) pngFile.length();
-                    //Repeat compression with jpeg format
+                    // Repeat compression with jpeg format
                     String tempJpgImageFn = Processor.HomePath + Processor.Dirprefix
                             + Processor.DirTemp + Processor.Separator + imageFileName + ".jpg";
 
                     dest = new File(tempJpgImageFn);
                     out = new FileOutputStream(dest);
                     int jpegQuality = config.getPreferenceI("JPEGQUALITY", 70);
-                    if (jpegQuality < 0) jpegQuality = 0;
-                    if (jpegQuality > 100) jpegQuality = 100;
+                    if (jpegQuality < 0)
+                        jpegQuality = 0;
+                    if (jpegQuality > 100)
+                        jpegQuality = 100;
                     tempImageBitmap.compress(Bitmap.CompressFormat.JPEG, jpegQuality, out);
                     out.flush();
                     out.close();
-                    //Get the size of the compressed image in png format
+                    // Get the size of the compressed image in png format
                     File jpgFile = new File(tempJpgImageFn);
                     int jpgImageSize = (int) jpgFile.length();
-                    //Choose smallest
+                    // Choose smallest
                     String smallestImageFn = tempJpgImageFn;
-                    if (pngImageSize <= jpgImageSize * 1.1) { //10% allowance for better image quality
+                    if (pngImageSize <= jpgImageSize * 1.1) { // 10% allowance for better image quality
                         smallestImageFn = tempPngImageFn;
                     } else {
-                        //We have jpeg image, copy the important Exif tags in the shrinked picture
+                        // We have jpeg image, copy the important Exif tags in the shrinked picture
                         // copy paste exif information from original file to new
                         // file
                         ExifInterface oldexif = new ExifInterface(imageFullFilePath);
                         ExifInterface newexif = new ExifInterface(tempJpgImageFn);
 
                         int build = Build.VERSION.SDK_INT;
-
 
                         // From API 11
                         if (build >= 11) {
@@ -1888,11 +2018,11 @@ public class AndFlmsg extends AppCompatActivity {
                                     oldexif.getAttribute("GPSLongitudeRef"));
                         }
 
-                        //Need to update it, with your new height width
-                        //Not yet newexif.setAttribute("ImageLength",
-                        //	"200");
-                        //Not yet newexif.setAttribute("ImageWidth",
-                        //	"200");
+                        // Need to update it, with your new height width
+                        // Not yet newexif.setAttribute("ImageLength",
+                        // "200");
+                        // Not yet newexif.setAttribute("ImageWidth",
+                        // "200");
 
                         if (oldexif.getAttribute("Make") != null) {
                             newexif.setAttribute("Make",
@@ -1915,13 +2045,13 @@ public class AndFlmsg extends AppCompatActivity {
                     }
                     //
                     File imgFile = new File(smallestImageFn);
-                    //Read the compressed image file
+                    // Read the compressed image file
                     long fileSize = imgFile.length();
-                    //Read the full file in a byte buffer
+                    // Read the full file in a byte buffer
                     byte[] rawPictureBuffer = new byte[(int) fileSize];
                     FileInputStream fileIs = new FileInputStream(imgFile);
                     fileIs.read(rawPictureBuffer);
-                    //Encode in Base64 to make it text compatible
+                    // Encode in Base64 to make it text compatible
                     jsEncodedImageLine = "data:image/png;base64," +
                             Base64.encodeToString(rawPictureBuffer, Base64.NO_WRAP);
                     fileIs.close();
@@ -1931,28 +2061,32 @@ public class AndFlmsg extends AppCompatActivity {
                     loggingclass.writelog("Failed to read and encode picture file" + e.getMessage(), null, true);
                 }
 
-                //Removed as not necessary as there are never ever any "\" or "\n" or "\r" in the base64 string
-                //jsEncodedImageLine = Message.escape(jsEncodedImageLine);
+                // Removed as not necessary as there are never ever any "\" or "\n" or "\r" in
+                // the base64 string
+                // jsEncodedImageLine = Message.escape(jsEncodedImageLine);
 
-                //Update the fields in the UI thread
-                //final String myImageFile = "file://" + AndFlmsg.getPath(AndFlmsg.myContext, selectedImageUri);
-                //getRealPathFromURI(selectedImageUri); ///.getLastPathSegment(); ///.getPath(); ////.toString();
-                ((Activity) AndFlmsg.myContext).runOnUiThread(new Runnable() {
+                // Update the fields in the UI thread
+                // final String myImageFile = "file://" + Digichat.getPath(Digichat.myContext,
+                // selectedImageUri);
+                // getRealPathFromURI(selectedImageUri); ///.getLastPathSegment();
+                // ///.getPath(); ////.toString();
+                ((Activity) Digichat.myContext).runOnUiThread(new Runnable() {
                     public void run() {
-                        //Update the <IMG>.src image preview
-                        //Since we use a temporary file, load with the compressed info, not the file name
-                        //String jsAction = "javascript:setImgSource('"
-                        //	+ _imgFieldToUpdate + "','" + myImageFile + "')";
+                        // Update the <IMG>.src image preview
+                        // Since we use a temporary file, load with the compressed info, not the file
+                        // name
+                        // String jsAction = "javascript:setImgSource('"
+                        // + _imgFieldToUpdate + "','" + myImageFile + "')";
                         String jsAction = "javascript:setImgSource('"
                                 + _imgFieldToUpdate + "','" + jsEncodedImageLine + "')";
                         mWebView.loadUrl(jsAction);
                         jsAction = null;
                         System.gc();
-                        //Update the Textarea containing the base64 encoded image
+                        // Update the Textarea containing the base64 encoded image
                         jsAction = "javascript:setImgTextarea('"
                                 + _imgFieldToUpdate + "','" + jsEncodedImageLine + "')";
                         mWebView.loadUrl(jsAction);
-                        //"Free" the large string variables (changed from final to static)
+                        // "Free" the large string variables (changed from final to static)
                         jsAction = null;
                         jsEncodedImageLine = null;
                         System.gc();
@@ -1962,99 +2096,111 @@ public class AndFlmsg extends AppCompatActivity {
         }
     }
 
-    /* Not used. Keep for auto-forwarding to email.
-    if (requestCode == CONTACT_PICKER_RESULT) {
-		    if (resultCode == RESULT_OK && data != null) {
-			Cursor cursor = null;
-			String email = "";
-			try {
-			    Uri result = data.getData();
-			    // get the contact id from the Uri
-			    String id = result.getLastPathSegment();
-
-			    // query for everything email
-			    cursor = getContentResolver().query(Email.CONTENT_URI,
-				    null, Email.CONTACT_ID + "=?", new String[] { id },
-				    null);
-
-			    int emailIdx = cursor.getColumnIndex(Email.DATA);
-
-			    // let's just get the first email
-			    if (cursor.moveToFirst()) {
-				email = cursor.getString(emailIdx);
-			    }
-			} catch (Exception ex) {
-			    loggingclass.writelog("Failed to get email data" + ex.getMessage(), null, true);
-			} finally {
-			    if (cursor != null) {
-				cursor.close();
-			    }
-			    EditText emailEntry = (EditText) findViewById(R.id.emailaddress);
-			    if (emailEntry != null)
-				emailEntry.setText(email);
-			    if (email.length() == 0) {
-				Toast.makeText(this, "No email found for contact.", Toast.LENGTH_SHORT).show();
-			    }
-
-			}
-		    }
-		}
+    /*
+     * Not used. Keep for auto-forwarding to email.
+     * if (requestCode == CONTACT_PICKER_RESULT) {
+     * if (resultCode == RESULT_OK && data != null) {
+     * Cursor cursor = null;
+     * String email = "";
+     * try {
+     * Uri result = data.getData();
+     * // get the contact id from the Uri
+     * String id = result.getLastPathSegment();
+     * 
+     * // query for everything email
+     * cursor = getContentResolver().query(Email.CONTENT_URI,
+     * null, Email.CONTACT_ID + "=?", new String[] { id },
+     * null);
+     * 
+     * int emailIdx = cursor.getColumnIndex(Email.DATA);
+     * 
+     * // let's just get the first email
+     * if (cursor.moveToFirst()) {
+     * email = cursor.getString(emailIdx);
+     * }
+     * } catch (Exception ex) {
+     * loggingclass.writelog("Failed to get email data" + ex.getMessage(), null,
+     * true);
+     * } finally {
+     * if (cursor != null) {
+     * cursor.close();
+     * }
+     * EditText emailEntry = (EditText) findViewById(R.id.emailaddress);
+     * if (emailEntry != null)
+     * emailEntry.setText(email);
+     * if (email.length() == 0) {
+     * Toast.makeText(this, "No email found for contact.",
+     * Toast.LENGTH_SHORT).show();
+     * }
+     * 
+     * }
+     * }
+     * }
      */
 
-
-    //Use external apps to select an image file (Camera, file system or Gallery)
-    //Based on code from www.stackoverflow.com (thank you David Manpearl and Austyn Mahoney)
+    // Use external apps to select an image file (Camera, file system or Gallery)
+    // Based on code from www.stackoverflow.com (thank you David Manpearl and Austyn
+    // Mahoney)
     private Uri outputFileUri;
     private String outputFilePath = "";
 
     private void openImageIntent() {
 
         // Determine Uri of camera image to save.
-        //Android 11 tightening os file access means we have to use a shared directory for the camera to write to
-        //final File root = new File(Processor.HomePath + Processor.Dirprefix
-        //        + Processor.DirTemp + Processor.Separator);
-        //final File root = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), Processor.HomePath);
-        //String rootPath = getExternalFilesDir(Environment.DIRECTORY_PICTURES).getAbsolutePath() + "/" + "picFolder/";
+        // Android 11 tightening os file access means we have to use a shared directory
+        // for the camera to write to
+        // final File root = new File(Processor.HomePath + Processor.Dirprefix
+        // + Processor.DirTemp + Processor.Separator);
+        // final File root = new
+        // File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
+        // Processor.HomePath);
+        // String rootPath =
+        // getExternalFilesDir(Environment.DIRECTORY_PICTURES).getAbsolutePath() + "/" +
+        // "picFolder/";
         String rootPath = getExternalFilesDir(Environment.DIRECTORY_PICTURES).getAbsolutePath() + "/";
         File root = new File(rootPath);
-        //File root = getExternalFilesDir(Environment.DIRECTORY_PICTURES);
-        //final File root = new File(Environment.getExternalStorageDirectory(), "pictures/");
+        // File root = getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        // final File root = new File(Environment.getExternalStorageDirectory(),
+        // "pictures/");
         if (!root.exists()) {
             root.mkdir();
         }
 
         /*
-
-        File f = new File(rootPath + "mttext.txt");
-        if (f.exists()) {
-            f.delete();
-        }
-        f.createNewFile();
+         * 
+         * File f = new File(rootPath + "mttext.txt");
+         * if (f.exists()) {
+         * f.delete();
+         * }
+         * f.createNewFile();
          */
-        //final File sdImageFile = new File(root, tempAttachPictureFname);
+        // final File sdImageFile = new File(root, tempAttachPictureFname);
         final File sdImageFile;
         try {
-            //sdImageFile = File.createTempFile(tempAttachPictureFname, ".jpg", root);
+            // sdImageFile = File.createTempFile(tempAttachPictureFname, ".jpg", root);
             sdImageFile = new File(rootPath + tempAttachPictureFname + ".jpg");
             if (sdImageFile.exists()) {
                 sdImageFile.delete();
             }
             sdImageFile.createNewFile();
-            //File image = File.createTempFile(
-            //        imageFileName,  /* prefix */
-            //        ".jpg",         /* suffix */
-            //        storageDir      /* directory */ );
-            //sdImageFile = File.createTempFile(tempAttachPictureFname, ".jpg");
-            //outputFileUri = Uri.fromFile(sdImageFile);
-            //Context context = getActivity().getBaseContext();
-            //outputFileUri = FileProvider.getUriForFile(myContext, myContext.getApplicationContext().getPackageName() + ".myFileProvider", sdImageFile);
-            outputFileUri = FileProvider.getUriForFile(myContext, myContext.getApplicationContext().getPackageName() + ".provider", sdImageFile);
+            // File image = File.createTempFile(
+            // imageFileName, /* prefix */
+            // ".jpg", /* suffix */
+            // storageDir /* directory */ );
+            // sdImageFile = File.createTempFile(tempAttachPictureFname, ".jpg");
+            // outputFileUri = Uri.fromFile(sdImageFile);
+            // Context context = getActivity().getBaseContext();
+            // outputFileUri = FileProvider.getUriForFile(myContext,
+            // myContext.getApplicationContext().getPackageName() + ".myFileProvider",
+            // sdImageFile);
+            outputFileUri = FileProvider.getUriForFile(myContext,
+                    myContext.getApplicationContext().getPackageName() + ".provider", sdImageFile);
             outputFilePath = sdImageFile.getAbsolutePath();
         } catch (IOException e) {
             e.printStackTrace();
         }
 
-        //Camera
+        // Camera
         final List<Intent> cameraIntents = new ArrayList<Intent>();
         final Intent captureIntent = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
         captureIntent.setFlags(FLAG_GRANT_READ_URI_PERMISSION | FLAG_GRANT_WRITE_URI_PERMISSION);
@@ -2062,7 +2208,8 @@ public class AndFlmsg extends AppCompatActivity {
         final List<ResolveInfo> listCam = packageManager.queryIntentActivities(captureIntent, 0);
         for (ResolveInfo res : listCam) {
             final String packageName = res.activityInfo.packageName;
-            myContext.grantUriPermission(packageName, outputFileUri, Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            myContext.grantUriPermission(packageName, outputFileUri,
+                    Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
             final Intent intent = new Intent(captureIntent);
             intent.setFlags(FLAG_GRANT_READ_URI_PERMISSION | FLAG_GRANT_WRITE_URI_PERMISSION);
             intent.setComponent(new ComponentName(res.activityInfo.packageName, res.activityInfo.name));
@@ -2081,11 +2228,11 @@ public class AndFlmsg extends AppCompatActivity {
         final Intent chooserIntent = Intent.createChooser(galleryIntent, getString(R.string.txt_SelectSource));
 
         // Add the camera options.
-        chooserIntent.putExtra(Intent.EXTRA_INITIAL_INTENTS, cameraIntents.toArray(new Parcelable[cameraIntents.size()]));
+        chooserIntent.putExtra(Intent.EXTRA_INITIAL_INTENTS,
+                cameraIntents.toArray(new Parcelable[cameraIntents.size()]));
 
         startActivityForResult(chooserIntent, PICTURE_REQUEST_CODE);
     }
-
 
     // Option Menu
     @Override
@@ -2095,38 +2242,36 @@ public class AndFlmsg extends AppCompatActivity {
         return true;
     }
 
-
     // Customize the Option Menu at run time
     @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
 
-	/*if (Modem.canSendPicture(Processor.RxModem))
-	    menu.findItem(R.id.sendimage).setEnabled(true);
-	    else menu.findItem(R.id.sendimage).setEnabled(false);
-    */
+        /*
+         * if (Modem.canSendPicture(Processor.RxModem))
+         * menu.findItem(R.id.sendimage).setEnabled(true);
+         * else menu.findItem(R.id.sendimage).setEnabled(false);
+         */
 
         return super.onPrepareOptionsMenu(menu);
     }
-
 
     // Option Screen handler
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(
-                AndFlmsg.this);
-        if(item.getItemId() == R.id.prefs) {
-            Intent OptionsActivity = new Intent(AndFlmsg.this,
+                Digichat.this);
+        if (item.getItemId() == R.id.prefs) {
+            Intent OptionsActivity = new Intent(Digichat.this,
                     myPreferences.class);
             startActivity(OptionsActivity);
-        }
-        else if(item.getItemId() == R.id.savePreferences) {
+        } else if (item.getItemId() == R.id.savePreferences) {
             config.saveSharedPreferencesToFile("SettingsBackup.bin");
-        } else if(item.getItemId() == R.id.restorePreferences) {
+        } else if (item.getItemId() == R.id.restorePreferences) {
             config.loadSharedPreferencesFromFile("SettingsBackup.bin");
-        } else if(item.getItemId() == R.id.restorePreferences) {
-        } else if(item.getItemId() == R.id.defaultPreferences) {
+        } else if (item.getItemId() == R.id.restorePreferences) {
+        } else if (item.getItemId() == R.id.defaultPreferences) {
             config.restoreSettingsToDefault();
-        } else if(item.getItemId() == R.id.BTon) {
+        } else if (item.getItemId() == R.id.BTon) {
             // mBluetoothHeadset.startVoiceRecognition();
             if (mBluetoothAdapter != null) {
                 // Code that works (Manual connect to BT device)
@@ -2137,20 +2282,20 @@ public class AndFlmsg extends AppCompatActivity {
                 mAudioManager.setBluetoothScoOn(true);
                 toBluetooth = true;
             }
-        } else if(item.getItemId() == R.id.BToff) {
+        } else if (item.getItemId() == R.id.BToff) {
             toBluetooth = false;
             mAudioManager.setMode(AudioManager.MODE_NORMAL);
             mAudioManager.setBluetoothScoOn(false);
             if (android.os.Build.VERSION.SDK_INT >= 8) {
                 mAudioManager.stopBluetoothSco();
             }
-        } else if(item.getItemId() == R.id.reloadforms) {
+        } else if (item.getItemId() == R.id.reloadforms) {
             myAlertDialog.setMessage(getString(R.string.txt_AreYouSureOverwriteForms));
             myAlertDialog.setCancelable(false);
             myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface dialog, int id) {
                     // First clear the flag
-                    SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
+                    SharedPreferences.Editor editor = Digichat.mysp.edit();
                     editor.putBoolean("HAVERUNONCEBEFORE", false);
                     // Commit the edits!
                     editor.commit();
@@ -2163,7 +2308,7 @@ public class AndFlmsg extends AppCompatActivity {
                 }
             });
             myAlertDialog.show();
-        } else if(item.getItemId() == R.id.exit) {
+        } else if (item.getItemId() == R.id.exit) {
             myAlertDialog.setMessage(getString(R.string.txt_AreYouSureExit));
             myAlertDialog.setCancelable(false);
             myAlertDialog.setPositiveButton(getString(R.string.txt_Yes),
@@ -2172,14 +2317,14 @@ public class AndFlmsg extends AppCompatActivity {
                             // Toast.makeText(this, "GoodBye", Toast.LENGTH_SHORT).show();
                             // Stop the Modem and Listening Service
                             if (ProcessorON) {
-                                stopService(new Intent(AndFlmsg.this,
+                                stopService(new Intent(Digichat.this,
                                         Processor.class));
                                 ProcessorON = false;
                             }
                             // Stop the GPS if running
-                            //if (locationManager != null) {
-                            //    locationManager.removeUpdates(locationListener);
-                            //}
+                            // if (locationManager != null) {
+                            // locationManager.removeUpdates(locationListener);
+                            // }
                             // Close that activity and return to previous screen
                             finish();
                             // Kill the process
@@ -2192,35 +2337,35 @@ public class AndFlmsg extends AppCompatActivity {
                 }
             });
             myAlertDialog.show();
-        } else if(item.getItemId() == R.id.exit) {
+        } else if (item.getItemId() == R.id.exit) {
 
-        } else if(item.getItemId() == R.id.About) {
+        } else if (item.getItemId() == R.id.About) {
             displayAbout();
         }
         return true;
     }
 
     /*
-    // Handles callbacks from GPS service
-    private class GPSListener implements LocationListener {
-
-        public void onLocationChanged(Location location) {
-        }
-
-        public void onStatusChanged(String s, int i, Bundle b) {
-        }
-
-        public void onProviderDisabled(String s) {
-            // toastText("GPS turned off - Please turn ON");
-            GPSisON = false;
-        }
-
-        public void onProviderEnabled(String s) {
-            // toastText("GPS turned ON");
-            GPSisON = true;
-        }
-    }
-    */
+     * // Handles callbacks from GPS service
+     * private class GPSListener implements LocationListener {
+     * 
+     * public void onLocationChanged(Location location) {
+     * }
+     * 
+     * public void onStatusChanged(String s, int i, Bundle b) {
+     * }
+     * 
+     * public void onProviderDisabled(String s) {
+     * // toastText("GPS turned off - Please turn ON");
+     * GPSisON = false;
+     * }
+     * 
+     * public void onProviderEnabled(String s) {
+     * // toastText("GPS turned ON");
+     * GPSisON = true;
+     * }
+     * }
+     */
 
     // Simple text transparent popups (Top of screen)
     public static void topToastText(String message) {
@@ -2308,38 +2453,38 @@ public class AndFlmsg extends AppCompatActivity {
         }
     }
 
-
-    //Set the button text size based on user's preferences
+    // Set the button text size based on user's preferences
     private void setTextSize(Button thisButton) {
         int textSize = config.getPreferenceI("BUTTONTEXTSIZE", 12);
-        if (textSize < 7) textSize = 7;
-        if (textSize > 20) textSize = 20;
+        if (textSize < 7)
+            textSize = 7;
+        if (textSize > 20)
+            textSize = 20;
         thisButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, textSize);
     }
-
 
     // Display the Terminal layout and associate it's buttons
     private void displayTerminal(int screenMovement) {
 
-        //Ensure we reset the swipe action
-        AndFlmsg.inFormDisplay = false;
+        // Ensure we reset the swipe action
+        Digichat.inFormDisplay = false;
         /*
-        // If we elected to use GPS time, start GPS listening now
-        if (config.getPreferenceB("USEGPSTIME", false)) {
-            locationManager = (LocationManager) this
-                    .getSystemService(Context.LOCATION_SERVICE);
-            try {
-                locationManager.requestLocationUpdates(
-                        LocationManager.GPS_PROVIDER, 60000, // milisecs
-                        0, // meters
-                        locationListener);
-            } catch (SecurityException se) {
-                //Do nothing
-            }
-        }
-        */
+         * // If we elected to use GPS time, start GPS listening now
+         * if (config.getPreferenceB("USEGPSTIME", false)) {
+         * locationManager = (LocationManager) this
+         * .getSystemService(Context.LOCATION_SERVICE);
+         * try {
+         * locationManager.requestLocationUpdates(
+         * LocationManager.GPS_PROVIDER, 60000, // milisecs
+         * 0, // meters
+         * locationListener);
+         * } catch (SecurityException se) {
+         * //Do nothing
+         * }
+         * }
+         */
         // Change layout and remember which one we are on
-        currentview = TERMVIEW;
+        currentview = INBOXVIEW;
         setContentView(R.layout.terminal);
         screenAnimation((ViewGroup) findViewById(R.id.termscreen),
                 screenMovement);
@@ -2347,24 +2492,24 @@ public class AndFlmsg extends AppCompatActivity {
         myTermTV.setHorizontallyScrolling(false);
         myTermTV.setTextSize(16);
         myWindow = getWindow();
-        //Set screen always ON if selected
+        // Set screen always ON if selected
         if (config.getPreferenceB("KEEPSCREENON", false)) {
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         }
-        //VK2ETA Delay title update until after modem init (capability list is NULL)
-        //AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+        // VK2ETA Delay title update until after modem init (capability list is NULL)
+        // Digichat.mHandler.post(Digichat.updatetitle);
 
-        //VK2ETA Debug test
-//	setSupportProgressBarIndeterminateVisibility(true);
-//	setProgressBarIndeterminateVisibility(true);
-//	setSupportProgressBarVisibility(true);
-//	setSupportProgressBarIndeterminate(false);
-//	setSupportProgress(95);
+        // VK2ETA Debug test
+        // setSupportProgressBarIndeterminateVisibility(true);
+        // setProgressBarIndeterminateVisibility(true);
+        // setSupportProgressBarVisibility(true);
+        // setSupportProgressBarIndeterminate(false);
+        // setSupportProgress(95);
 
         // If blank (on start), display version
-        final String welcomeString = "\n" + AndFlmsg.myContext.getString(R.string.txt_WelcomeToAndFlmsg) + " "
+        final String welcomeString = "\n" + Digichat.myContext.getString(R.string.txt_WelcomeToAndFlmsg) + " "
                 + Processor.version
-                + AndFlmsg.myContext.getString(R.string.txt_WelcomeIntro);
+                + Digichat.myContext.getString(R.string.txt_WelcomeIntro);
         if (TerminalBuffer.length() == 0 && !hasDisplayedWelcome) {
             TerminalBuffer = welcomeString;
         } else {
@@ -2378,26 +2523,26 @@ public class AndFlmsg extends AppCompatActivity {
         myTermTV.setText(TerminalBuffer);
         myTermSC = (ScrollView) findViewById(R.id.terminalscrollview);
         // update with whatever we have already accumulated then scroll
-        AndFlmsg.mHandler.post(AndFlmsg.addtoterminal);
+        Digichat.mHandler.post(Digichat.addtoterminal);
         // Advise which screen we are in
         middleToastText(getString(R.string.txt_TerminalScreen));
 
-        //Restore the data entry field at the bottom
+        // Restore the data entry field at the bottom
         EditText myView = (EditText) findViewById(R.id.edit_text_out);
         myView.setText(savedTextMessage);
         myView.setSelection(myView.getText().length());
-        //Add a textwatcher to save the text as it is being typed
+        // Add a textwatcher to save the text as it is being typed
         myView.addTextChangedListener(new TextWatcher() {
 
             public void afterTextChanged(Editable arg0) {
             }
 
             public void beforeTextChanged(CharSequence arg0, int arg1,
-                                          int arg2, int arg3) {
+                    int arg2, int arg3) {
             }
 
             public void onTextChanged(CharSequence arg0, int arg1, int arg2,
-                                      int arg3) {
+                    int arg3) {
                 savedTextMessage = arg0.toString();
             }
 
@@ -2411,11 +2556,11 @@ public class AndFlmsg extends AppCompatActivity {
                 // Send a message using content of the edit text widget
                 TextView view = (TextView) findViewById(R.id.edit_text_out);
                 String intext = view.getText().toString();
-                //Clear the text field
+                // Clear the text field
                 view.setText("");
                 savedTextMessage = "";
-                //No exceptions thrown here???
-                //		try {
+                // No exceptions thrown here???
+                // try {
                 if (!Processor.ReceivingForm) {
                     Processor.TX_Text += (intext + "\n");
                     // Processor.q.send_txrsid_command("ON");
@@ -2423,17 +2568,17 @@ public class AndFlmsg extends AppCompatActivity {
                 } else {
                     bottomToastText(getString(R.string.txt_NotInMiddleOfMessage));
                 }
-                //		}
-                //		catch (Exception ex) {
-                //		    loggingclass.writelog("Error reading back CSV file from spreadsheet editor" + ex.getMessage(), null, true);
-                //		}
+                // }
+                // catch (Exception ex) {
+                // loggingclass.writelog("Error reading back CSV file from spreadsheet editor" +
+                // ex.getMessage(), null, true);
+                // }
             }
         });
     }
 
-
     private void fileNameDialog(String filePath, String templateFileName,
-                                String dataBuffer) {
+            String dataBuffer) {
         final String savedFilePath = filePath;
         final String savedDataBuffer = dataBuffer;
 
@@ -2457,14 +2602,16 @@ public class AndFlmsg extends AppCompatActivity {
                         if (newFileName.length() == 0) {
                             // Hide the keyboard since we handle it
                             // manually
-                            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                            InputMethodManager imm = (InputMethodManager) getSystemService(
+                                    Context.INPUT_METHOD_SERVICE);
                             imm.hideSoftInputFromWindow(fileNameDialogView.getWindowToken(), 0);
                             dialog.cancel();
                             middleToastText(getString(R.string.txt_FileNameNotBlank));
                         } else {
                             // Hide the keyboard since we handle it
                             // manually
-                            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                            InputMethodManager imm = (InputMethodManager) getSystemService(
+                                    Context.INPUT_METHOD_SERVICE);
                             imm.hideSoftInputFromWindow(fileNameDialogView.getWindowToken(), 0);
                             // Do something with the file name
                             Message.saveMessageAsFile(savedFilePath, newFileName, savedDataBuffer);
@@ -2496,8 +2643,10 @@ public class AndFlmsg extends AppCompatActivity {
             "\n" +
             "		while (i--) {\n" +
             "			\n" +
-            "			//Disabling file input. Temporary solution until we disable the file input element by program.\n" +
-            "			//Look for first input field (most likely field in the document) to determine if it is readonly or not\n" +
+            "			//Disabling file input. Temporary solution until we disable the file input element by program.\n"
+            +
+            "			//Look for first input field (most likely field in the document) to determine if it is readonly or not\n"
+            +
             "			if (lookingForDisabled && x.elements[i].type == 'text') {\n" +
             "				//Found the first one, use it's readOnly flag\n" +
             "				lookingForDisabled = false; //Stop looking, skip this section\n" +
@@ -2524,7 +2673,8 @@ public class AndFlmsg extends AppCompatActivity {
             "					while (j--) {\n" +
             "						//If same NAME for both fields, then copy\n" +
             "						if (y[j].name == x[i].name) {\n" +
-            "							//Copy Textarea containing Base64 compressed image data into the image preview element\n" +
+            "							//Copy Textarea containing Base64 compressed image data into the image preview element\n"
+            +
             "							y[j].src = x[i].value;\n" +
             "						}\n" +
             "					}\n" +
@@ -2538,37 +2688,49 @@ public class AndFlmsg extends AppCompatActivity {
 
     String jsSendNewFormDataInject;
     String jsSendDraftFormDataInject;
-/*
-	//Moved to OnCreate as it uses the context variable
-    static final String jsSendNewFormDataInject = "\n"
-	    +
-	    // "	   	<input type=\"button\" onclick=\"queueForTx()\" value=\"Submit, Queue &#10;for TX\" />\n"
-	    // +
-	    "		<input type=\"button\" onclick=\"saveToOutbox('New')\" value=\"" + AndFlmsg.myContext.getString(R.string.bt_SaveToOutbox) + "\" />\n"
-	    + "		<input type=\"button\" onclick=\"saveToDrafts('New')\" value=\"Submit, Save &#10;in Drafts\" />\n"
-	    + "	   	<input type=\"button\" onclick=\"saveAsTemplate('New')\" value=\"Submit, Save as &#10;Template\" /><br><br>\n"
-	    +
-	    // "		<input type=\"button\" onclick=\"discardInput('New')\" value=\"Discard\" />\n"
-	    // +
-	    "		<script src=\"file:///android_asset/andflmsg.js\" type=\"text/javascript\"></script>\n";
-
-
-    static final String jsSendDraftFormDataInject = "\n"
-	    +
-	    // "	   	<input type=\"button\" onclick=\"queueForTx('Existing')\" value=\"Submit, Queue &#10;for TX\" />\n"
-	    // +
-	    "		<input type=\"button\" onclick=\"saveToOutbox('Existing')\" value=\"Submit, Save &#10;in Outbox\" />\n"
-	    + "		<input type=\"button\" onclick=\"saveToDrafts('Existing')\" value=\"Submit, Save &#10;in Drafts\" />\n"
-	    + "	   	<input type=\"button\" onclick=\"saveAsTemplate('Existing')\" value=\"Submit, Save as &#10;Template\" /><br><br>\n"
-	    +
-	    // "		<input type=\"button\" onclick=\"discardInput('Existing')\" value=\"Discard\" />\n"
-	    // +
-	    "		<script src=\"file:///android_asset/andflmsg.js\" type=\"text/javascript\"></script>\n";
-
-
-    static final String jsSetAllReadOnlyInject = "\n <script type=\"text/javascript\">\n"
-	    + "window.onload=setAllReadOnly();\n" + "</script>\n" + "";
-*/
+    /*
+     * //Moved to OnCreate as it uses the context variable
+     * static final String jsSendNewFormDataInject = "\n"
+     * +
+     * //
+     * "	   	<input type=\"button\" onclick=\"queueForTx()\" value=\"Submit, Queue &#10;for TX\" />\n"
+     * // +
+     * "		<input type=\"button\" onclick=\"saveToOutbox('New')\" value=\"" +
+     * Digichat.myContext.getString(R.string.bt_SaveToOutbox) + "\" />\n"
+     * +
+     * "		<input type=\"button\" onclick=\"saveToDrafts('New')\" value=\"Submit, Save &#10;in Drafts\" />\n"
+     * +
+     * "	   	<input type=\"button\" onclick=\"saveAsTemplate('New')\" value=\"Submit, Save as &#10;Template\" /><br><br>\n"
+     * +
+     * //
+     * "		<input type=\"button\" onclick=\"discardInput('New')\" value=\"Discard\" />\n"
+     * // +
+     * "		<script src=\"file:///android_asset/andflmsg.js\" type=\"text/javascript\"></script>\n"
+     * ;
+     * 
+     * 
+     * static final String jsSendDraftFormDataInject = "\n"
+     * +
+     * //
+     * "	   	<input type=\"button\" onclick=\"queueForTx('Existing')\" value=\"Submit, Queue &#10;for TX\" />\n"
+     * // +
+     * "		<input type=\"button\" onclick=\"saveToOutbox('Existing')\" value=\"Submit, Save &#10;in Outbox\" />\n"
+     * +
+     * "		<input type=\"button\" onclick=\"saveToDrafts('Existing')\" value=\"Submit, Save &#10;in Drafts\" />\n"
+     * +
+     * "	   	<input type=\"button\" onclick=\"saveAsTemplate('Existing')\" value=\"Submit, Save as &#10;Template\" /><br><br>\n"
+     * +
+     * //
+     * "		<input type=\"button\" onclick=\"discardInput('Existing')\" value=\"Discard\" />\n"
+     * // +
+     * "		<script src=\"file:///android_asset/andflmsg.js\" type=\"text/javascript\"></script>\n"
+     * ;
+     * 
+     * 
+     * static final String jsSetAllReadOnlyInject =
+     * "\n <script type=\"text/javascript\">\n"
+     * + "window.onload=setAllReadOnly();\n" + "</script>\n" + "";
+     */
 
     // Must match the declaration in flmsg.h:
     // enum hdr_reason {NEW = 1, CHANGED = 2, FROM = 3};
@@ -2576,43 +2738,45 @@ public class AndFlmsg extends AppCompatActivity {
     public static final int header_reason_CHANGED = 2;
     public static final int header_reason_FROM = 3;
 
-
-
-/* Not used anymore; kept for reference
- *
- Used with this calling section of code:
- 	     FileChooserDialog folderDialog = new FileChooserDialog(AndFlmsg.myContext);
-	    folderDialog.loadFolder(Processor.HomePath +
-			Processor.Dirprefix + Processor.DirImages);
-	    folderDialog.setFolderMode(false);
-	    folderDialog.setFilter(".+\\.png$|.+\\.PNG$|.+\\.jpg$|.+\\.JPG$");
-	    folderDialog.setShowOnlySelectable(true);
-	    folderDialog.addListener(onImageSelectedListener);
-	    folderDialog.show();
-
-    // Handling of selected folder//
-    private static FileChooserDialog.OnFileSelectedListener onImageSelectedListener = new FileChooserDialog.OnFileSelectedListener() {
-	public void onFileSelected(Dialog source, File file) {
-	    source.hide();
-	    final File myImageFile = file;
-	    ((Activity) AndFlmsg.myContext).runOnUiThread(new Runnable() {
-		public void run() {
-		    String jsAction = "javascript:setSource('"
-			    + _imgFieldToUpdate + "','" + "file://" + myImageFile.getAbsoluteFile().getAbsolutePath() + "')";
-		    mWebView.loadUrl(jsAction);
-		}
-	    });
-
-
-	}
-	public void onFileSelected(Dialog source, File folder, String name) {
-	    source.hide();
-	    Toast toast = Toast.makeText(AndFlmsg.myContext, "ERROR: Should not ask to create file: " + folder.getName() + "/" + name, Toast.LENGTH_LONG);
-	    toast.show();
-	}
-    };
-*/
-
+    /*
+     * Not used anymore; kept for reference
+     *
+     * Used with this calling section of code:
+     * FileChooserDialog folderDialog = new FileChooserDialog(Digichat.myContext);
+     * folderDialog.loadFolder(Processor.HomePath +
+     * Processor.Dirprefix + Processor.DirImages);
+     * folderDialog.setFolderMode(false);
+     * folderDialog.setFilter(".+\\.png$|.+\\.PNG$|.+\\.jpg$|.+\\.JPG$");
+     * folderDialog.setShowOnlySelectable(true);
+     * folderDialog.addListener(onImageSelectedListener);
+     * folderDialog.show();
+     * 
+     * // Handling of selected folder//
+     * private static FileChooserDialog.OnFileSelectedListener
+     * onImageSelectedListener = new FileChooserDialog.OnFileSelectedListener() {
+     * public void onFileSelected(Dialog source, File file) {
+     * source.hide();
+     * final File myImageFile = file;
+     * ((Activity) Digichat.myContext).runOnUiThread(new Runnable() {
+     * public void run() {
+     * String jsAction = "javascript:setSource('"
+     * + _imgFieldToUpdate + "','" + "file://" +
+     * myImageFile.getAbsoluteFile().getAbsolutePath() + "')";
+     * mWebView.loadUrl(jsAction);
+     * }
+     * });
+     * 
+     * 
+     * }
+     * public void onFileSelected(Dialog source, File folder, String name) {
+     * source.hide();
+     * Toast toast = Toast.makeText(Digichat.myContext,
+     * "ERROR: Should not ask to create file: " + folder.getName() + "/" + name,
+     * Toast.LENGTH_LONG);
+     * toast.show();
+     * }
+     * };
+     */
 
     // Allows Javascript to call Android methods for submitting form data,
     // perforn form specific actions, pre-fill date and time fields, etc...
@@ -2626,9 +2790,8 @@ public class AndFlmsg extends AppCompatActivity {
             mContext = c;
         }
 
-
-        //Extracts the GPS coordinates of an attached picture (if available)
-        //Returns the full image path if one is selected, or an empty string
+        // Extracts the GPS coordinates of an attached picture (if available)
+        // Returns the full image path if one is selected, or an empty string
         @JavascriptInterface
         public String getPosFromImage(String imageFieldValue) {
             String latStr = "";
@@ -2636,10 +2799,11 @@ public class AndFlmsg extends AppCompatActivity {
             String fullFileName = "";
 
             try {
-                if (imageFieldValue.startsWith("file://")) {//Has just been attached for the first time
+                if (imageFieldValue.startsWith("file://")) {// Has just been attached for the first time
                     fullFileName = imageFieldValue.substring(7);
-                } else if (imageFieldValue.startsWith("data:image")) { //Was saved before and is being re-edited
-                    //Save image data into a file. Android libraries can only read Exif tags from a file.
+                } else if (imageFieldValue.startsWith("data:image")) { // Was saved before and is being re-edited
+                    // Save image data into a file. Android libraries can only read Exif tags from a
+                    // file.
                     fullFileName = Processor.HomePath + Processor.Dirprefix
                             + Processor.DirTemp + Processor.Separator + Processor.tempPicfn;
                     File fileToSave = new File(fullFileName);
@@ -2651,7 +2815,7 @@ public class AndFlmsg extends AppCompatActivity {
                     fileOutputStrm.write(Base64.decode(encodedImage, Base64.NO_WRAP));
                     fileOutputStrm.close();
                 }
-                //Now read the Exif tags of the attached picture (embedded or still on sdcard)
+                // Now read the Exif tags of the attached picture (embedded or still on sdcard)
                 ExifInterface exifInterface = new ExifInterface(fullFileName);
                 String dateTime = exifInterface.getAttribute(ExifInterface.TAG_DATETIME);
                 String orient = exifInterface.getAttribute(ExifInterface.TAG_ORIENTATION);
@@ -2675,41 +2839,42 @@ public class AndFlmsg extends AppCompatActivity {
             }
         }
 
-
-        //Escape the string to replace special (mostly control) characters by their text equivalent
+        // Escape the string to replace special (mostly control) characters by their
+        // text equivalent
         @JavascriptInterface
         public String escape(String fieldToEscape) {
             return Message.escape(fieldToEscape);
         }
 
-
-        //Bring-up the file dialog to pick a PNG picture
-        //Returns the full image path if one is selected, or an empty string
+        // Bring-up the file dialog to pick a PNG picture
+        // Returns the full image path if one is selected, or an empty string
         @JavascriptInterface
         public void pickImage(String imgFieldToSet) {
             _imgFieldToUpdate = imgFieldToSet;
-            openImageIntent(); //Camera, Gallery, File manager
+            openImageIntent(); // Camera, Gallery, File manager
         }
 
-
-        // Edit CSV data in an external app (with auto update of edited text via listener for
-        //   intent results). Html form MUST USE the :mg: field to display/enter CSV data.
+        // Edit CSV data in an external app (with auto update of edited text via
+        // listener for
+        // intent results). Html form MUST USE the :mg: field to display/enter CSV data.
         @JavascriptInterface
         public void editInSpreadsheet(String allFields) {
-            //Save data to file
-            //Escaped Textarea field, no double quotes int mgFieldPos = allFields.indexOf(":mg:,\"");
+            // Save data to file
+            // Escaped Textarea field, no double quotes int mgFieldPos =
+            // allFields.indexOf(":mg:,\"");
             int mgFieldPos = allFields.indexOf(":mg:,");
             if (mgFieldPos == -1) {
-                csvData = ""; //Blank form, nothing entered yet
+                csvData = ""; // Blank form, nothing entered yet
             } else {
-                //Extract the text of the ":mg:" field
+                // Extract the text of the ":mg:" field
                 csvData = allFields.substring(mgFieldPos + 5);
-                //Remove the double quotes surrounding the data
-                //Escaped Textarea field, no double quotes 		if (csvData.length() > 1) csvData = csvData.substring(1, csvData.length() - 2);
-                //But need to "unescape"
+                // Remove the double quotes surrounding the data
+                // Escaped Textarea field, no double quotes if (csvData.length() > 1) csvData =
+                // csvData.substring(1, csvData.length() - 2);
+                // But need to "unescape"
                 csvData = Message.unescape(csvData);
             }
-            //Prepare temporary csv file
+            // Prepare temporary csv file
             String filePath = Processor.HomePath + Processor.Dirprefix
                     + Processor.DirTemp + Processor.Separator;
             FileWriter out = null;
@@ -2721,7 +2886,8 @@ public class AndFlmsg extends AppCompatActivity {
                 out = new FileWriter(fileToSave, true);
                 out.write(csvData);
                 out.close();
-                //Create an intent for Android to satisfy with whatever chosen CSV editing app (user selected)
+                // Create an intent for Android to satisfy with whatever chosen CSV editing app
+                // (user selected)
                 Intent editCsvIntent = new Intent(Intent.ACTION_EDIT);
                 editCsvIntent.setDataAndType(Uri.fromFile(fileToSave), "text/csv");
                 startActivityForResult(editCsvIntent, EDIT_CSV_RESULT);
@@ -2731,14 +2897,12 @@ public class AndFlmsg extends AppCompatActivity {
 
         }
 
-
         // Shows the dialog for selecting the ARL messages (with parameters if
         // required)
         @JavascriptInterface
         public void arlmessagesdialog(String msgField) {
             showArlMsgsDialog(msgField);
         }
-
 
         // Shows the dialog for selecting the ARL messages (with parameters if
         // required)
@@ -2747,18 +2911,17 @@ public class AndFlmsg extends AppCompatActivity {
             showArlHxDialog(msgField);
         }
 
-
         // Calls ARL radiogram formatting function
         // Updates both the check field and the message itself once formatted
         @JavascriptInterface
         public void arlmsgcheck(String msgFieldName, String msgFieldContent,
-                                String checkFieldName, String stdFormatStr) {
+                String checkFieldName, String stdFormatStr) {
             boolean stdFormat = stdFormatStr.toUpperCase(Locale.US).equals("ON");
             checkField = Message.cbrgcheck(msgFieldContent, stdFormat);
             checkFieldToUpdate = checkFieldName;
             msgFieldToUpdate = msgFieldName;
             formattedMsg = Message.gettxtrgmsg();
-            AndFlmsg.this.runOnUiThread(new Runnable() {
+            Digichat.this.runOnUiThread(new Runnable() {
                 public void run() {
                     mWebView.loadUrl("javascript:setField('"
                             + checkFieldToUpdate + "','" + checkField + "')");
@@ -2768,20 +2931,17 @@ public class AndFlmsg extends AppCompatActivity {
             });
         }
 
-
         // Returns the current date as per the format preferences
         @JavascriptInterface
         public String dateprefill() {
             return Message.dateStamp();
         }
 
-
         // Returns the current time as per the format preferences
         @JavascriptInterface
         public String timeprefill() {
             return Message.timeStamp();
         }
-
 
         // Returns the current date and time combination as per the format
         // preferences
@@ -2790,7 +2950,6 @@ public class AndFlmsg extends AppCompatActivity {
             String ms = Message.dateTimeStamp();
             return ms;
         }
-
 
         // Processes the received data from the form.
         // The string format received is the same as the content of the :mg:
@@ -2804,8 +2963,9 @@ public class AndFlmsg extends AppCompatActivity {
 
             // Update the JNI Env stored for retrieving preferences in Java
             Message.saveEnv();
-            // debug: Processor.PostToTerminal("\nReceived Data from Form: <" + formData + ">\n");
-            //Define file name
+            // debug: Processor.PostToTerminal("\nReceived Data from Form: <" + formData +
+            // ">\n");
+            // Define file name
             if (jsNewDoc.equalsIgnoreCase("New")) {
                 fileName = Message.namedFile();
                 extension = Message.getExtension(Message.formName, false);// Message
@@ -2818,44 +2978,46 @@ public class AndFlmsg extends AppCompatActivity {
                 fileName = fileName.replaceAll(" ", "_");
             } else {
                 fileName = mFileName; // Updated before we entered the web editing step
-                //Just in case, remove spaces from file name
+                // Just in case, remove spaces from file name
                 fileName = fileName.replaceAll(" ", "_");
                 extension = Message.getExtension(Message.formName, false);// Message extension
             }
             // Save data as a message
             if (Message.isCustomForm(extension)) {
-		/* Not used as we store the encoded image in a textarea field of the same name
-		//First replace the IMG source attibutes with the base64 encoded image if any
-		Pattern psc = Pattern.compile("((^_img.*),file://(.+))", Pattern.MULTILINE);
-		Matcher msc = psc.matcher(formData);
-		boolean keepLooking = true;
-		for (int start = 0; keepLooking;) {
-		    keepLooking = msc.find(start);
-		    if (keepLooking) {
-			String imageLine = msc.group(1);
-			String imgField = msc.group(2);
-			String imageFileName = msc.group(3);
-			String encodedImageLine = "";
-			try {
-			    File imgFile = new File(imageFileName);
-			    //Read the compressed image file
-			    long fileSize = imgFile.length();
-			    //Read the full file in a byte buffer
-			    byte[] rawPictureBuffer = new byte[(int) fileSize];
-			    FileInputStream fileIs = new FileInputStream(imgFile);
-			    fileIs.read(rawPictureBuffer);
-			    //Encode in Base64 to make it text compatible
-			    encodedImageLine = imgField + ",data:image/png;base64," +
-				    Base64.encodeToString(rawPictureBuffer, Base64.NO_WRAP) + "\n";
-			    //Replace field + filename, with field + base64 encoded file content
-			    formData = formData.replace(imageLine, encodedImageLine);
-			} catch (Exception ex) {
-			    loggingclass.writelog("Failed to read and encode picture file" + ex.getMessage(), null, true);
-			}
-			start = msc.end();
-		    }
-		}
-		*/
+                /*
+                 * Not used as we store the encoded image in a textarea field of the same name
+                 * //First replace the IMG source attibutes with the base64 encoded image if any
+                 * Pattern psc = Pattern.compile("((^_img.*),file://(.+))", Pattern.MULTILINE);
+                 * Matcher msc = psc.matcher(formData);
+                 * boolean keepLooking = true;
+                 * for (int start = 0; keepLooking;) {
+                 * keepLooking = msc.find(start);
+                 * if (keepLooking) {
+                 * String imageLine = msc.group(1);
+                 * String imgField = msc.group(2);
+                 * String imageFileName = msc.group(3);
+                 * String encodedImageLine = "";
+                 * try {
+                 * File imgFile = new File(imageFileName);
+                 * //Read the compressed image file
+                 * long fileSize = imgFile.length();
+                 * //Read the full file in a byte buffer
+                 * byte[] rawPictureBuffer = new byte[(int) fileSize];
+                 * FileInputStream fileIs = new FileInputStream(imgFile);
+                 * fileIs.read(rawPictureBuffer);
+                 * //Encode in Base64 to make it text compatible
+                 * encodedImageLine = imgField + ",data:image/png;base64," +
+                 * Base64.encodeToString(rawPictureBuffer, Base64.NO_WRAP) + "\n";
+                 * //Replace field + filename, with field + base64 encoded file content
+                 * formData = formData.replace(imageLine, encodedImageLine);
+                 * } catch (Exception ex) {
+                 * loggingclass.writelog("Failed to read and encode picture file" +
+                 * ex.getMessage(), null, true);
+                 * }
+                 * start = msc.end();
+                 * }
+                 * }
+                 */
                 // Add the first line of the custom field (e.g. CUSTOM_FORM,ICS218.html)
                 customField = "CUSTOM_FORM," + Message.formName + "\n" + formData;
                 // Build message buffer
@@ -2868,30 +3030,31 @@ public class AndFlmsg extends AppCompatActivity {
                 dataBuffer = Message.createHardCodedHeader("", header_reason_NEW, myHCForm);
                 // Now build the message body from the form data, one field at a time
                 Pattern psc = Pattern.compile(
-                        //Made compatible with FLMSG 2.0.12. All fields are escaped im javaScript then unescaped here
-                        //"(^:.+:),\\\"((?:(?:.*[^\\\"]\\n)*)[^\\\"]*)\\\"|(^:.+:),(.*)",
+                        // Made compatible with FLMSG 2.0.12. All fields are escaped im javaScript then
+                        // unescaped here
+                        // "(^:.+:),\\\"((?:(?:.*[^\\\"]\\n)*)[^\\\"]*)\\\"|(^:.+:),(.*)",
                         "(^:.+:),(.*)",
                         Pattern.MULTILINE);
                 Matcher msc = psc.matcher(formData);
                 boolean keepLooking = true;
                 String element;
                 String value;
-                for (int start = 0; keepLooking; ) {
+                for (int start = 0; keepLooking;) {
                     keepLooking = msc.find(start);
                     if (keepLooking) {
                         // String group0 = msc.group(0);
                         element = msc.group(1);
                         value = msc.group(2);
-                        // Processor.PostToTerminal("\nField name <" + element + ">  ");
+                        // Processor.PostToTerminal("\nField name <" + element + "> ");
                         // Processor.PostToTerminal("Field value <" + value + ">\n");
-                        //Un-escape
+                        // Un-escape
                         value = Message.unescape(value);
                         dataBuffer += element + Integer.toString(value.length()) + " " + value + "\n";
                         start = msc.end();
                     }
                 }
                 // Now check for specific Hard Coded Forms processing BEFORE
-                //    storing the buffer in a file
+                // storing the buffer in a file
                 if (myHCForm.equals("radiogram")) {
                     // Reformat the :msg: field and Update the :ck: (check)
                     // field
@@ -2989,8 +3152,7 @@ public class AndFlmsg extends AppCompatActivity {
         }
     }
 
-
-    //Background task to format for displaying only. Result is updated webview.
+    // Background task to format for displaying only. Result is updated webview.
     class backgroundFormatForDisplay extends AsyncTask<Void, Integer, String> {
         String workingDir = "";
 
@@ -2998,7 +3160,7 @@ public class AndFlmsg extends AppCompatActivity {
 
         public backgroundFormatForDisplay(String mDir) {
             workingDir = mDir;
-            // progress = new ProgressDialog(AndFlmsg.myContext);
+            // progress = new ProgressDialog(Digichat.myContext);
         }
 
         @Override
@@ -3021,34 +3183,38 @@ public class AndFlmsg extends AppCompatActivity {
         protected void onPostExecute(String result) {
             // progress.dismiss();
             mWebView.loadDataWithBaseURL("", mDisplayForm, "text/html", "UTF-8", "");
-            //Special processing for html forms received over radio
-            //Replace copy to drafts with "Install Form"
+            // Special processing for html forms received over radio
+            // Replace copy to drafts with "Install Form"
             if (currentview == INBOXVIEW && Message.formName.startsWith("html_form.")) {
                 // Change Copy to Drafts button
                 myButton = (Button) findViewById(R.id.button_cpdrafts);
                 myButton.setText("Inst. Form");
                 myButton.setOnClickListener(new OnClickListener() {
                     public void onClick(View v) {
-                        //Prompt to confirm that we will overwrite forms in the DisplayForms and EntryForms folders
-                        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
-                        myAlertDialog.setMessage("This will install the received form in the DisplayForms and EntryForms folders, OVERWRITTING any existing forms. Proceed?");
+                        // Prompt to confirm that we will overwrite forms in the DisplayForms and
+                        // EntryForms folders
+                        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
+                        myAlertDialog.setMessage(
+                                "This will install the received form in the DisplayForms and EntryForms folders, OVERWRITTING any existing forms. Proceed?");
                         myAlertDialog.setCancelable(false);
-                        myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int id) {
-                                //Copy the extracted form into both folders
-                                String filePath = Processor.HomePath + Processor.Dirprefix
-                                        + Processor.DirEntryForms + Processor.Separator;
-                                Message.saveDataStringAsFile(filePath, mFileName, mDisplayForm);
-                                filePath = Processor.HomePath + Processor.Dirprefix
-                                        + Processor.DirDisplayForms + Processor.Separator;
-                                Message.saveDataStringAsFile(filePath, mFileName, mDisplayForm);
-                            }
-                        });
-                        myAlertDialog.setNegativeButton(getString(R.string.txt_No), new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int id) {
-                                dialog.cancel();
-                            }
-                        });
+                        myAlertDialog.setPositiveButton(getString(R.string.txt_Yes),
+                                new DialogInterface.OnClickListener() {
+                                    public void onClick(DialogInterface dialog, int id) {
+                                        // Copy the extracted form into both folders
+                                        String filePath = Processor.HomePath + Processor.Dirprefix
+                                                + Processor.DirEntryForms + Processor.Separator;
+                                        Message.saveDataStringAsFile(filePath, mFileName, mDisplayForm);
+                                        filePath = Processor.HomePath + Processor.Dirprefix
+                                                + Processor.DirDisplayForms + Processor.Separator;
+                                        Message.saveDataStringAsFile(filePath, mFileName, mDisplayForm);
+                                    }
+                                });
+                        myAlertDialog.setNegativeButton(getString(R.string.txt_No),
+                                new DialogInterface.OnClickListener() {
+                                    public void onClick(DialogInterface dialog, int id) {
+                                        dialog.cancel();
+                                    }
+                                });
                         myAlertDialog.show();
                     }
                 });
@@ -3059,14 +3225,14 @@ public class AndFlmsg extends AppCompatActivity {
         }
     }
 
-
-    //Background task to format for editing from a new form (new message). Result is updated webview.
+    // Background task to format for editing from a new form (new message). Result
+    // is updated webview.
     class backgroundNewFormDisplay extends AsyncTask<Void, Integer, String> {
 
         // ProgressDialog progress;
 
         public backgroundNewFormDisplay() {
-            // progress = new ProgressDialog(AndFlmsg.myContext);
+            // progress = new ProgressDialog(Digichat.myContext);
         }
 
         @Override
@@ -3094,7 +3260,8 @@ public class AndFlmsg extends AppCompatActivity {
                     mDisplayForm += readString + "\n";
                 }
             } catch (FileNotFoundException e) {
-                loggingclass.writelog("File Not Found error in 'backgroundNewFormDisplay' " + e.getMessage(), null, true);
+                loggingclass.writelog("File Not Found error in 'backgroundNewFormDisplay' " + e.getMessage(), null,
+                        true);
             } catch (IOException e) {
                 loggingclass.writelog("IO Exception error in 'backgroundNewFormDisplay' " + e.getMessage(), null, true);
             }
@@ -3122,8 +3289,7 @@ public class AndFlmsg extends AppCompatActivity {
         }
     }
 
-
-    //Background task to format for editing. Result is updated webview.
+    // Background task to format for editing. Result is updated webview.
     class backgroundFormatForEditing extends AsyncTask<Void, Integer, String> {
 
         String workingDir = "";
@@ -3134,7 +3300,7 @@ public class AndFlmsg extends AppCompatActivity {
         public backgroundFormatForEditing(String mDir, String mInjectString) {
             workingDir = mDir;
             injectJS = mInjectString;
-            // progress = new ProgressDialog(AndFlmsg.myContext);
+            // progress = new ProgressDialog(Digichat.myContext);
         }
 
         @Override
@@ -3172,7 +3338,6 @@ public class AndFlmsg extends AppCompatActivity {
         }
     }
 
-
     // Popup Windows Dismiss listener
     OnDismissListener myDismissListerner = new OnDismissListener() {
         public void onDismiss() {
@@ -3181,12 +3346,11 @@ public class AndFlmsg extends AppCompatActivity {
                     // Re-display the lists in case we deleted or moved an item
                     displayMessages(BOTTOM, currentview);
                     // Update the title if we changed the mode (in Outbox view)
-                    AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+                    Digichat.mHandler.post(Digichat.updatetitle);
                 }
             });
         }
     };
-
 
     public void returnFromFormView() {
         runOnUiThread(new Runnable() {
@@ -3195,18 +3359,17 @@ public class AndFlmsg extends AppCompatActivity {
                 // Return to lists display
                 displayMessages(BOTTOM, currentview);
                 // Update the title if we changed the mode (in Outbox view)
-                AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+                Digichat.mHandler.post(Digichat.updatetitle);
             }
         });
     }
-
 
     // Specific to ARL Radiogram: brings up the ARL pre-defined messages dialog
     private void showArlMsgsDialog(String msgField) {
         final String fieldToUpdate = msgField;
         AlertDialog.Builder myAlertDialogBuilder = new AlertDialog.Builder(
-                AndFlmsg.this);
-        LayoutInflater myLi = LayoutInflater.from(AndFlmsg.this);
+                Digichat.this);
+        LayoutInflater myLi = LayoutInflater.from(Digichat.this);
         final View arlMsgsView = myLi.inflate(R.layout.arlmsgsdialog, null);
         myAlertDialogBuilder.setView(arlMsgsView);
         myAlertDialogBuilder.setMessage(getString(R.string.txt_SelectAnARLmessage));
@@ -3241,7 +3404,7 @@ public class AndFlmsg extends AppCompatActivity {
                             arlMsg += arlMsgParameters;
                         }
                         // Call a Javascript on the webview to add to the arl text field
-                        AndFlmsg.this.runOnUiThread(new Runnable() {
+                        Digichat.this.runOnUiThread(new Runnable() {
                             public void run() {
                                 mWebView.loadUrl("javascript:appendToField('" + fieldToUpdate + "',' ARL "
                                         + arlMsg + "')");
@@ -3271,14 +3434,14 @@ public class AndFlmsg extends AppCompatActivity {
             }
         }
 
-        ArrayAdapter<String> adp = new ArrayAdapter<String>(AndFlmsg.this,
+        ArrayAdapter<String> adp = new ArrayAdapter<String>(Digichat.this,
                 R.layout.multilinespinnerdropdownitem, arlMsgsList);
         spinner.setAdapter(adp);
         spinner.setVisibility(View.VISIBLE);
         // Set listener Called when the item is selected in spinner
         spinner.setOnItemSelectedListener(new OnItemSelectedListener() {
             public void onItemSelected(AdapterView<?> parent, View view,
-                                       int position, long arg3) {
+                    int position, long arg3) {
                 String thisArlMsg = parent.getItemAtPosition(position)
                         .toString();
                 // Save value for "Add Msg" Button use
@@ -3338,14 +3501,13 @@ public class AndFlmsg extends AppCompatActivity {
 
     }
 
-
     // Specific to ARL Radiogram: brings up the ARL delivery (HX) coded messages
     // dialog
     private void showArlHxDialog(String hxField) {
         final String fieldToUpdate = hxField;
         AlertDialog.Builder myAlertDialogBuilder = new AlertDialog.Builder(
-                AndFlmsg.this);
-        LayoutInflater myLi = LayoutInflater.from(AndFlmsg.this);
+                Digichat.this);
+        LayoutInflater myLi = LayoutInflater.from(Digichat.this);
         final View arlMsgsView = myLi.inflate(R.layout.arlhxdialog, null);
         myAlertDialogBuilder.setView(arlMsgsView);
         myAlertDialogBuilder.setMessage(getString(R.string.txt_SelectARLDeliveryCodes));
@@ -3357,7 +3519,7 @@ public class AndFlmsg extends AppCompatActivity {
                                 .findViewById(R.id.hxfield);
                         // Call a Javascript on the webview to add to the arl
                         // text field
-                        AndFlmsg.this.runOnUiThread(new Runnable() {
+                        Digichat.this.runOnUiThread(new Runnable() {
                             public void run() {
                                 mWebView.loadUrl("javascript:appendToField('"
                                         + fieldToUpdate + "','"
@@ -3388,14 +3550,14 @@ public class AndFlmsg extends AppCompatActivity {
             }
         }
 
-        ArrayAdapter<String> adp = new ArrayAdapter<String>(AndFlmsg.this,
+        ArrayAdapter<String> adp = new ArrayAdapter<String>(Digichat.this,
                 R.layout.multilinespinnerdropdownitem, arlMsgsList);
         spinner.setAdapter(adp);
         spinner.setVisibility(View.VISIBLE);
         // Set listener Called when the item is selected in spinner
         spinner.setOnItemSelectedListener(new OnItemSelectedListener() {
             public void onItemSelected(AdapterView<?> parent, View view,
-                                       int position, long arg3) {
+                    int position, long arg3) {
                 String thisArlMsg = parent.getItemAtPosition(position)
                         .toString();
                 // Save value for "Add Msg" Button use
@@ -3424,8 +3586,8 @@ public class AndFlmsg extends AppCompatActivity {
     // Display one of the Messages layouts and associate it's buttons
     private void displayMessages(int screenAnimation, int msgScreen) {
 
-        //Ensure we reset the swipe action
-        AndFlmsg.inFormDisplay = false;
+        // Ensure we reset the swipe action
+        Digichat.inFormDisplay = false;
 
         setContentView(R.layout.messages);
         screenAnimation((ViewGroup) findViewById(R.id.mailscreen),
@@ -3439,14 +3601,11 @@ public class AndFlmsg extends AppCompatActivity {
 
         currentview = msgScreen;
         lastMsgScreen = currentview; // remember which message folder we were in
-        //We are not in a single form dislay screen
-        AndFlmsg.inFormDisplay = false;
+        // We are not in a single form dislay screen
+        Digichat.inFormDisplay = false;
 
         switch (msgScreen) {
             case INBOXVIEW:
-                // Disable the send all messages button
-                myButton = (Button) findViewById(R.id.button_sendall);
-                myButton.setEnabled(false);
                 // Load Received Messages
                 Message.loadFileListFromFolder(Processor.DirInbox, Message.SORTBYDATEREVERSED);
                 msgListView.setSelection(0);
@@ -3456,15 +3615,15 @@ public class AndFlmsg extends AppCompatActivity {
                 middleToastText(getString(R.string.txt_InboxViewscreen));
                 msgListView.setOnItemLongClickListener(new OnItemLongClickListener() {
                     public boolean onItemLongClick(AdapterView<?> parent,
-                                                   // msgListView.setOnItemClickListener(new
-                                                   // OnItemClickListener() {
-                                                   // public boolean onItemLongClick(AdapterView<?> parent,
-                                                   View view, final int position, long id) {
+                            // msgListView.setOnItemClickListener(new
+                            // OnItemClickListener() {
+                            // public boolean onItemLongClick(AdapterView<?> parent,
+                            View view, final int position, long id) {
                         // When LONG clicked, display the message
                         try {
                             // Prevent swipping out of the WebView
                             inFormDisplay = true;
-                            //Show the form and associated buttons
+                            // Show the form and associated buttons
                             setContentView(R.layout.inboxmenupopup);
 
                             // View as HTML delivery button
@@ -3475,7 +3634,7 @@ public class AndFlmsg extends AppCompatActivity {
                                     // Format for display and sharing
                                     mDisplayForm = Message.formatForDisplay(Processor.DirInbox, mFileName, ".html");
                                     // Android Bug in Webview: Line Feeds are not rendered in loadData but are
-                                    // 	  OK in loadDataWithBaseURL
+                                    // OK in loadDataWithBaseURL
                                     // mWebView.loadData(mDisplayForm, "text/html", "UTF-8");
                                     mWebView.loadDataWithBaseURL("", mDisplayForm, "text/html", "UTF-8", "");
                                     // Debug Android Webview horizontal scroll issue
@@ -3505,7 +3664,8 @@ public class AndFlmsg extends AppCompatActivity {
                             myButton.setOnClickListener(new OnClickListener() {
                                 public void onClick(View v) {
                                     // Format for display and sharing
-                                    String textDisplayForm = Message.formatForDisplay(Processor.DirInbox, mFileName, ".txt");
+                                    String textDisplayForm = Message.formatForDisplay(Processor.DirInbox, mFileName,
+                                            ".txt");
                                     // For display in a webview, replace all Line Feeds with the "<br>" sequence
                                     // Done automatically in Message.formatForDisplay now
                                     // textDisplayForm = textDisplayForm.replaceAll("\n", "<br>");
@@ -3520,41 +3680,62 @@ public class AndFlmsg extends AppCompatActivity {
                             setTextSize(myButton);
                             myButton.setOnClickListener(new OnClickListener() {
                                 public void onClick(View v) {
-                                    //Prompt for sharing format
-                                    sharingAction = FORPRINTING; //To match the default in the sharedialog layout
-                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
-                                    myAlertDialog.setView(((Activity) AndFlmsg.myContext).getLayoutInflater()
+                                    // Prompt for sharing format
+                                    sharingAction = FORPRINTING; // To match the default in the sharedialog layout
+                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
+                                    myAlertDialog.setView(((Activity) Digichat.myContext).getLayoutInflater()
                                             .inflate(R.layout.sharedialog, null));
-                                    myAlertDialog.setPositiveButton(getString(R.string.txt_HTML), new DialogInterface.OnClickListener() {
-                                        public void onClick(DialogInterface dialog, int id) {
-                                            mDisplayForm = Message.formatForDisplay(Processor.DirInbox, mFileName, ".html");
-                                            Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, ".html", sharingAction);
-                                            startActivityForResult(Intent.createChooser(shareIntent, getString(R.string.txt_SendForm)), SHARE_MESSAGE_RESULT);
-                                            Message.addEntryToLog(Message.dateTimeStamp() + ": Shared " + mFileName);
-                                        }
-                                    });
-                                    myAlertDialog.setNegativeButton(getString(R.string.txt_RawFlmsg), new DialogInterface.OnClickListener() {
-                                        public void onClick(DialogInterface dialog, int id) {
-                                            mDisplayForm = Message.readFile(Processor.DirInbox, mFileName);
-                                            //Extract extension for the shareInfoIntent method
-                                            String extension = ".raw";
-                                            if (mFileName.indexOf(".") != -1) { //any dot
-                                                //if (mFileName.lastIndexOf(".") != mFileName.length()) //Dot is not last character
-                                                extension = mFileName.substring(mFileName.lastIndexOf("."));
-                                            }
-                                            Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, extension, sharingAction);
-                                            startActivityForResult(Intent.createChooser(shareIntent, getString(R.string.txt_SendForm)), SHARE_MESSAGE_RESULT);
-                                            Message.addEntryToLog(Message.dateTimeStamp() + ": Shared " + mFileName);
-                                        }
-                                    });
-                                    myAlertDialog.setNeutralButton(getString(R.string.txt_WRAP), new DialogInterface.OnClickListener() {
-                                        public void onClick(DialogInterface dialog, int id) {
-                                            mDisplayForm = Message.formatForTx(Processor.DirInbox, mFileName, true, false);//Pictures in digital form, NO compression
-                                            Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, ".wrap", sharingAction);
-                                            startActivityForResult(Intent.createChooser(shareIntent, getString(R.string.txt_SendForm)), SHARE_MESSAGE_RESULT);
-                                            Message.addEntryToLog(Message.dateTimeStamp() + ": Shared " + mFileName);
-                                        }
-                                    });
+                                    myAlertDialog.setPositiveButton(getString(R.string.txt_HTML),
+                                            new DialogInterface.OnClickListener() {
+                                                public void onClick(DialogInterface dialog, int id) {
+                                                    mDisplayForm = Message.formatForDisplay(Processor.DirInbox,
+                                                            mFileName, ".html");
+                                                    Intent shareIntent = Message.shareInfoIntent(mDisplayForm,
+                                                            mFileName, ".html", sharingAction);
+                                                    startActivityForResult(
+                                                            Intent.createChooser(shareIntent,
+                                                                    getString(R.string.txt_SendForm)),
+                                                            SHARE_MESSAGE_RESULT);
+                                                    Message.addEntryToLog(
+                                                            Message.dateTimeStamp() + ": Shared " + mFileName);
+                                                }
+                                            });
+                                    myAlertDialog.setNegativeButton(getString(R.string.txt_RawFlmsg),
+                                            new DialogInterface.OnClickListener() {
+                                                public void onClick(DialogInterface dialog, int id) {
+                                                    mDisplayForm = Message.readFile(Processor.DirInbox, mFileName);
+                                                    // Extract extension for the shareInfoIntent method
+                                                    String extension = ".raw";
+                                                    if (mFileName.indexOf(".") != -1) { // any dot
+                                                        // if (mFileName.lastIndexOf(".") != mFileName.length()) //Dot
+                                                        // is not last character
+                                                        extension = mFileName.substring(mFileName.lastIndexOf("."));
+                                                    }
+                                                    Intent shareIntent = Message.shareInfoIntent(mDisplayForm,
+                                                            mFileName, extension, sharingAction);
+                                                    startActivityForResult(
+                                                            Intent.createChooser(shareIntent,
+                                                                    getString(R.string.txt_SendForm)),
+                                                            SHARE_MESSAGE_RESULT);
+                                                    Message.addEntryToLog(
+                                                            Message.dateTimeStamp() + ": Shared " + mFileName);
+                                                }
+                                            });
+                                    myAlertDialog.setNeutralButton(getString(R.string.txt_WRAP),
+                                            new DialogInterface.OnClickListener() {
+                                                public void onClick(DialogInterface dialog, int id) {
+                                                    mDisplayForm = Message.formatForTx(Processor.DirInbox, mFileName,
+                                                            true, false);// Pictures in digital form, NO compression
+                                                    Intent shareIntent = Message.shareInfoIntent(mDisplayForm,
+                                                            mFileName, ".wrap", sharingAction);
+                                                    startActivityForResult(
+                                                            Intent.createChooser(shareIntent,
+                                                                    getString(R.string.txt_SendForm)),
+                                                            SHARE_MESSAGE_RESULT);
+                                                    Message.addEntryToLog(
+                                                            Message.dateTimeStamp() + ": Shared " + mFileName);
+                                                }
+                                            });
                                     myAlertDialog.show();
                                 }
                             });
@@ -3564,9 +3745,11 @@ public class AndFlmsg extends AppCompatActivity {
                             myButton.setOnClickListener(new OnClickListener() {
                                 public void onClick(View v) {
                                     String newFileName = "Copy_of_" + mFileName;
-                                    if (Message.copyAnyFile(Processor.DirInbox, mFileName, Processor.DirDrafts, newFileName)) {
-                                        AndFlmsg.middleToastText(getString(R.string.txt_CopiedFile) + ": " + mFileName
-                                                + " " + getString(R.string.txt_ToDraftsFolderAs) + " " + newFileName + "\n");
+                                    if (Message.copyAnyFile(Processor.DirInbox, mFileName, Processor.DirDrafts,
+                                            newFileName)) {
+                                        Digichat.middleToastText(getString(R.string.txt_CopiedFile) + ": " + mFileName
+                                                + " " + getString(R.string.txt_ToDraftsFolderAs) + " " + newFileName
+                                                + "\n");
                                     }
                                 }
                             });
@@ -3575,8 +3758,9 @@ public class AndFlmsg extends AppCompatActivity {
                             setTextSize(myButton);
                             myButton.setOnClickListener(new OnClickListener() {
                                 public void onClick(View v) {
-                                    if (Message.copyAnyFile(Processor.DirInbox, mFileName, Processor.DirOutbox, mFileName)) {
-                                        AndFlmsg.middleToastText(getString(R.string.txt_CopiedFile) + ": "
+                                    if (Message.copyAnyFile(Processor.DirInbox, mFileName, Processor.DirOutbox,
+                                            mFileName)) {
+                                        Digichat.middleToastText(getString(R.string.txt_CopiedFile) + ": "
                                                 + mFileName + getString(R.string.txt_ToOutboxFolder) + "\n");
                                     }
                                 }
@@ -3586,20 +3770,23 @@ public class AndFlmsg extends AppCompatActivity {
                             setTextSize(myButton);
                             myButton.setOnClickListener(new OnClickListener() {
                                 public void onClick(View v) {
-                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
+                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
                                     myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteMessage));
                                     myAlertDialog.setCancelable(false);
-                                    myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
-                                        public void onClick(DialogInterface dialog, int id) {
-                                            Message.deleteFile(Processor.DirInbox, mFileName, true);// Advise deletion
-                                            returnFromFormView();
-                                        }
-                                    });
-                                    myAlertDialog.setNegativeButton(getString(R.string.txt_No), new DialogInterface.OnClickListener() {
-                                        public void onClick(DialogInterface dialog, int id) {
-                                            dialog.cancel();
-                                        }
-                                    });
+                                    myAlertDialog.setPositiveButton(getString(R.string.txt_Yes),
+                                            new DialogInterface.OnClickListener() {
+                                                public void onClick(DialogInterface dialog, int id) {
+                                                    Message.deleteFile(Processor.DirInbox, mFileName, true);// Advise
+                                                                                                            // deletion
+                                                    returnFromFormView();
+                                                }
+                                            });
+                                    myAlertDialog.setNegativeButton(getString(R.string.txt_No),
+                                            new DialogInterface.OnClickListener() {
+                                                public void onClick(DialogInterface dialog, int id) {
+                                                    dialog.cancel();
+                                                }
+                                            });
                                     myAlertDialog.show();
                                 }
                             });
@@ -3615,11 +3802,12 @@ public class AndFlmsg extends AppCompatActivity {
                             // Android Webview horizontal scroll issue
                             mWebView.getSettings().setLoadWithOverviewMode(false);
                             mWebView.getSettings().setUseWideViewPort(true);
-                            //Enable javaScript for loading of pictures opening the page
+                            // Enable javaScript for loading of pictures opening the page
                             mWebView.getSettings().setJavaScriptEnabled(true);
                             mWebView.setWebViewClient(new WebViewClient()); // wouldn't work without this!
-                            //mWebView.addJavascriptInterface(new JavascriptAccess(activityBaseContext), "JavascriptAccess");
-                            //Prevent caching of pictures
+                            // mWebView.addJavascriptInterface(new JavascriptAccess(activityBaseContext),
+                            // "JavascriptAccess");
+                            // Prevent caching of pictures
                             mWebView.clearCache(false);
                             mFileName = (String) parent.getItemAtPosition(position);
                             // Pre-load a "Formating..." Message
@@ -3634,696 +3822,10 @@ public class AndFlmsg extends AppCompatActivity {
                 });
                 break;
 
-            case FORMSVIEW:
-                // Disable the send all messages button
-                myButton = (Button) findViewById(R.id.button_sendall);
-                myButton.setEnabled(false);
-                // Load Html forms for edit of new messages
-                Message.loadFileListFromFolder(Processor.DirEntryForms, Message.SORTBYNAME);
-                //Scroll to top
-                msgListView.setSelection(0);
-                msgListView.performHapticFeedback(MODE_APPEND);
-                // Advise user of long pressed required
-                middleToastText(getString(R.string.txt_ComposeViewLongPress));
-                // Set listener for item selection
-                msgListView.setOnItemLongClickListener(new OnItemLongClickListener() {
-                    public boolean onItemLongClick(AdapterView<?> parent,
-                                                   View view, final int position, long id) {
-                        // When LONG clicked, display the file
-                        try {
-                            // Prevent swipping out of the WebView
-                            inFormDisplay = true;
-                            //Show the form and associated buttons
-                            setContentView(R.layout.formsmenupopup);
-                            // Initialize the return button
-                            myButton = (Button) findViewById(R.id.button_return);
-                            setTextSize(myButton);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    returnFromFormView();
-                                }
-                            });
-                            // Initialize the transfer over the radio button
-                            myButton = (Button) findViewById(R.id.button_transferoverradio);
-                            setTextSize(myButton);
-                            //myButton.setEnabled(false);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    //Check that we are dealing with a custom form. There is no value in
-                                    //    transfering pre-defined aka "hard-coded" forms without editing them first.
-                                    if (Message.isCustomForm(Message.getExtension(Message.formName, false))) {
-                                        //Prompt to confirm that we want to send the raw form, not to submit the data entered
-                                        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
-                                        myAlertDialog.setMessage(getString(R.string.txt_WarningSharingFormOnly));
-                                        myAlertDialog.setCancelable(false);
-                                        myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
-                                            public void onClick(DialogInterface dialog, int id) {
-                                                //Wrap the HTML form in an "html_form" Flmsg format
-                                                // Build message header first
-                                                String rawForm = Message.createHardCodedHeader("", header_reason_NEW, "html_form");
-                                                //Then add the html form itself
-                                                //rawForm += mDisplayForm; //Can't use this as it has the Submit buttons added in
-                                                try {
-                                                    // Read the form into a string
-                                                    File f = new File(Processor.HomePath + Processor.Dirprefix
-                                                            + Processor.DirEntryForms + Processor.Separator
-                                                            + mFileName);
-                                                    FileInputStream fileIS = new FileInputStream(f);
-                                                    BufferedReader buf = new BufferedReader(new InputStreamReader(fileIS));
-                                                    String readString = new String();
-                                                    while ((readString = buf.readLine()) != null) {
-                                                        rawForm += readString + "\n";
-                                                    }
-                                                } catch (FileNotFoundException e) {
-                                                    loggingclass.writelog("File Not Found Error in 'Send Raw Form' " + e.getMessage(), null, true);
-                                                } catch (IOException e) {
-                                                    loggingclass.writelog("IO Exception Error in 'Send Raw Form' " + e.getMessage(), null, true);
-                                                }
-                                                //Copy the result into the Outbox folder ready for TXing
-                                                String filePath = Processor.HomePath + Processor.Dirprefix
-                                                        + Processor.DirOutbox + Processor.Separator;
-                                                Message.saveDataStringAsFile(filePath, mFileName, rawForm);
-                                                returnFromFormView();
-                                            }
-                                        });
-                                        myAlertDialog.setNegativeButton(getString(R.string.txt_No), new DialogInterface.OnClickListener() {
-                                            public void onClick(DialogInterface dialog, int id) {
-                                                dialog.cancel();
-                                            }
-                                        });
-                                        myAlertDialog.show();
-                                    } else {
-                                        //Let the user know that we can't transfer that form
-                                        AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
-                                        myAlertDialog.setMessage(getString(R.string.txt_SorryHardCodedForm));
-                                        myAlertDialog.setCancelable(false);
-                                        myAlertDialog.setNegativeButton(getString(R.string.txt_Ok), new DialogInterface.OnClickListener() {
-                                            public void onClick(DialogInterface dialog, int id) {
-                                                dialog.cancel();
-                                            }
-                                        });
-                                        myAlertDialog.show();
-                                    }
-                                }
-                            });
-                            // Initialize the Share over the Internet button
-                            myButton = (Button) findViewById(R.id.button_shareoverinternet);
-                            setTextSize(myButton);
-                            myButton.setEnabled(false);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    returnFromFormView();
-                                }
-                            });
-                            mWebView = (WebView) findViewById(R.id.htmlwebview1);
-                            setTextSize(myButton);
-                            // JD check if warranted or not
-                            // Prevent thread exception
-                            Activity activityBaseContext = AndFlmsg.this;
-                            while (activityBaseContext.getParent() != null) {
-                                Log.i("ActivityTree", activityBaseContext.getClass().getSimpleName());
-                                activityBaseContext = activityBaseContext.getParent();
-                            }
-                            mWebView.getSettings().setJavaScriptEnabled(true);
-                            mWebView.setWebViewClient(new WebViewClient()); // wouldn't work without this!
-                            // Not needed yet (No Discard Button in form)
-                            //mWebView.setWebChromeClient(new WebChromeClient());
-                            mWebView.addJavascriptInterface(new JavascriptAccess(activityBaseContext), "JavascriptAccess");
-                            //Prevent caching of pictures
-                            mWebView.clearCache(false);
-                            // Android horizontal scroll issue
-                            // mWebView.getSettings().setLoadWithOverviewMode(false);
-                            // mWebView.getSettings().setUseWideViewPort(true);
-                            // JD debug webview not updating on orientation change sometimes
-                            // mWebView.getSettings().setRenderPriority(RenderPriority.HIGH);
-                            // mWebView.getSettings().setLoadWithOverviewMode(false);
-                            // mWebView.getSettings().setUseWideViewPort(true);
-
-                            // Pre-load a "Formating..." Message
-                            mWebView.loadData(getString(R.string.txt_FormattingWait), "text/html", "UTF-8");
-                            // Format for entering new message
-                            mFileName = (String) parent.getItemAtPosition(position);
-                            new backgroundNewFormDisplay().execute();
-                        } catch (Exception e) {
-                            loggingclass.writelog("Error in 'FORMSVIEW' " + e.getMessage(), null, true);
-                        }
-                        return false;
-                    }
-                });
-                break;
-
-            case DRAFTSVIEW:
-                // Disable the send all messages button
-                myButton = (Button) findViewById(R.id.button_sendall);
-                myButton.setEnabled(false);
-                // Load Draft Messages
-                Message.loadFileListFromFolder(Processor.DirDrafts, Message.SORTBYDATEREVERSED);
-                //Scroll to top
-                msgListView.setSelection(0);
-                msgListView.performHapticFeedback(MODE_APPEND);
-                // Advise user of long pressed required for web pages
-                middleToastText(getString(R.string.txt_DraftViewLongPress));
-                // Set listener for item selection
-                msgListView.setOnItemLongClickListener(new OnItemLongClickListener() {
-                    public boolean onItemLongClick(AdapterView<?> parent,
-                                                   // msgListView.setOnItemClickListener(new
-                                                   // OnItemClickListener() {
-                                                   // public boolean onItemLongClick(AdapterView<?> parent,
-                                                   View view, final int position, long id) {
-                        // When LONG clicked, display the message
-                        try {
-                            // Prevent swipping out of the WebView
-                            inFormDisplay = true;
-                            //Show the form and associated buttons
-                            setContentView(R.layout.draftsmenupopup);
-
-                            // Delete button
-                            myButton = (Button) findViewById(R.id.button_delete);
-                            setTextSize(myButton);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(
-                                            AndFlmsg.this);
-                                    myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteMessage));
-                                    myAlertDialog.setCancelable(false);
-                                    myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
-                                        public void onClick(DialogInterface dialog, int id) {
-                                            Message.deleteFile(Processor.DirDrafts, mFileName, true);// Advise deletion
-                                            returnFromFormView();
-                                        }
-                                    });
-                                    myAlertDialog.setNegativeButton(getString(R.string.txt_No), new DialogInterface.OnClickListener() {
-                                        public void onClick(DialogInterface dialog, int id) {
-                                            dialog.cancel();
-                                        }
-                                    });
-                                    myAlertDialog.show();
-                                }
-                            });
-                            // Return button
-                            myButton = (Button) findViewById(R.id.button_return);
-                            setTextSize(myButton);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    returnFromFormView();
-                                }
-                            });
-                            mWebView = (WebView) findViewById(R.id.htmlwebview1);
-                            mWebView.getSettings().setJavaScriptEnabled(true);
-                            mWebView.setWebViewClient(new WebViewClient()); // wouldn't work without this!
-                            // mWebView.setWebChromeClient(new WebChromeClient());
-                            mWebView.addJavascriptInterface(new JavascriptAccess(AndFlmsg.myContext), "JavascriptAccess");
-                            // Android horizontal scroll issue
-                            mWebView.getSettings().setLoadWithOverviewMode(false);
-                            mWebView.getSettings().setUseWideViewPort(true);
-                            //Prevent caching of pictures
-                            mWebView.clearCache(false);
-                            // Pre-load a "Formating..." Message
-                            mWebView.loadData(getString(R.string.txt_FormattingWait), "text/html", "UTF-8");
-                            // Get the file name selected in the list
-                            mFileName = (String) parent.getItemAtPosition(position);
-                            new backgroundFormatForEditing(Processor.DirDrafts, jsSendDraftFormDataInject).execute();
-                        } catch (Exception e) {
-                            loggingclass.writelog("Error in 'DRAFTSVIEW' " + e.getMessage(), null, true);
-                        }
-                        return false;
-                    }
-                });
-                break;
-
-            case TEMPLATESVIEW:
-                // Disable the send all messages button
-                myButton = (Button) findViewById(R.id.button_sendall);
-                myButton.setEnabled(false);
-                // Load Template Messages
-                Message.loadFileListFromFolder(Processor.DirTemplates, Message.SORTBYNAME);
-                //Scroll to top
-                msgListView.setSelection(0);
-                msgListView.performHapticFeedback(MODE_APPEND);
-                // Advise user of long pressed required for web pages
-                middleToastText(getString(R.string.txt_TemplatesView));
-                // Set listener for item selection
-                msgListView.setOnItemLongClickListener(new OnItemLongClickListener() {
-                    public boolean onItemLongClick(AdapterView<?> parent,
-                                                   View view, final int position, long id) {
-                        // When LONG clicked, display the message
-                        try {
-                            // Prevent swipping out of the WebView
-                            inFormDisplay = true;
-                            //Show the form and associated buttons
-                            setContentView(R.layout.draftsmenupopup);
-
-                            // Delete button
-                            myButton = (Button) findViewById(R.id.button_delete);
-                            setTextSize(myButton);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
-                                    myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteMessage));
-                                    myAlertDialog.setCancelable(false);
-                                    myAlertDialog.setPositiveButton(getString(R.string.txt_Yes),
-                                            new DialogInterface.OnClickListener() {
-                                                public void onClick(DialogInterface dialog, int id) {
-                                                    Message.deleteFile(Processor.DirTemplates, mFileName, true);// Advise deletion
-                                                    returnFromFormView();
-                                                }
-                                            });
-                                    myAlertDialog
-                                            .setNegativeButton(getString(R.string.txt_No), new DialogInterface.OnClickListener() {
-                                                public void onClick(DialogInterface dialog, int id) {
-                                                    dialog.cancel();
-                                                }
-                                            });
-                                    myAlertDialog.show();
-                                }
-                            });
-                            // Return button
-                            myButton = (Button) findViewById(R.id.button_return);
-                            setTextSize(myButton);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    returnFromFormView();
-                                }
-                            });
-                            mWebView = (WebView) findViewById(R.id.htmlwebview1);
-                            mWebView.getSettings().setJavaScriptEnabled(true);
-                            mWebView.setWebViewClient(new WebViewClient()); // wouldn't work without this!
-                            // mWebView.setWebChromeClient(new WebChromeClient());
-                            // Android horizontal scroll issue
-                            mWebView.getSettings().setLoadWithOverviewMode(false);
-                            mWebView.getSettings().setUseWideViewPort(true);
-                            //Prevent caching of pictures
-                            mWebView.clearCache(false);
-                            mWebView.addJavascriptInterface(new JavascriptAccess(AndFlmsg.myContext),
-                                    "JavascriptAccess");
-                            mWebView.loadData(getString(R.string.txt_FormattingWait), "text/html", "UTF-8");
-                            // Get the file name selected in the list
-                            mFileName = (String) parent.getItemAtPosition(position);
-                            new backgroundFormatForEditing(Processor.DirTemplates,
-                                    jsSendNewFormDataInject).execute();
-                        } catch (Exception e) {
-                            loggingclass.writelog("Error in 'TEMPLATESVIEW' " + e.getMessage(), null, true);
-                        }
-                        return false;
-                    }
-                });
-                break;
-
-            case OUTBOXVIEW:
-                // Enable the send all messages button
-                myButton = (Button) findViewById(R.id.button_sendall);
-                myButton.setEnabled(true);
-                // Load list of messages in outbox
-                Message.loadFileListFromFolder(Processor.DirOutbox, Message.SORTBYDATEREVERSED);
-                //Scroll to top
-                msgListView.setSelection(0);
-                msgListView.performHapticFeedback(MODE_APPEND);
-                // Advise user of long pressed required
-                middleToastText(getString(R.string.txt_OutboxView));
-                // Set listener for item selection
-                msgListView
-                        .setOnItemLongClickListener(new OnItemLongClickListener() {
-                            public boolean onItemLongClick(AdapterView<?> parent,
-                                                           View view, final int position, long id) {
-                                // When LONG clicked, display the file
-                                try {
-                                    // Prevent swipping out of the WebView
-                                    inFormDisplay = true;
-                                    //Show the form and associated buttons
-                                    setContentView(R.layout.outboxmenupopup);
-
-                                    // Initialize the return button
-                                    myButton = (Button) findViewById(R.id.button_return);
-                                    setTextSize(myButton);
-                                    myButton.setOnClickListener(new OnClickListener() {
-                                        public void onClick(View v) {
-                                            returnFromFormView();
-                                        }
-                                    });
-                                    // Initialize the transfer over the radio button
-                                    myButton = (Button) findViewById(R.id.button_sendoverradio);
-                                    setTextSize(myButton);
-                                    myButton.setOnClickListener(new OnClickListener() {
-                                        public void onClick(View v) {
-                                            //Check that we can use the current mode to send messages
-                                            int mIndex = Modem.getModeIndexFullList(Processor.RxModem);
-                                            String modemStr = Modem.modemCapListString[mIndex];
-                                            if (modemStr.startsWith("CONTESTIA")) {
-                                                middleToastText(getString(R.string.txt_PleaseChangeMode));
-                                            } else {
-                                                if (!Processor.TXActive && !AndFlmsg.SendingAllMessages) {
-                                                    returnFromFormView();
-                                                    // prepare a runnable for updating the GUI list
-                                                    displayMessagesRunnable = new DisplayMessagesRunner();
-                                                    //Need to send Station ID with message
-                                                    String preamble = "";
-                                                    if (config.getPreferenceB("PREPENDID", false)) {
-                                                        preamble = "\n\n" +  "...de " +  config.getPreferenceS("CALL", "NoCall") + "\n... start\n";
-                                                    } else {
-                                                        preamble = "\n";
-                                                    }
-                                                    //MFSK picture Tx addition
-                                                    Modem.txData(Processor.DirOutbox, mFileName, preamble
-                                                                    + bufferToTx + "\n", (digitalImages ? 0 : Message.attachedPictureCount),
-                                                            Message.attachedPictureTxSPP, Message.attachedPictureColour, Modem.modemCapListString[Processor.imageTxModemIndex]);
-                                                } else {
-                                                    topToastText(getString(R.string.txt_PleaseWaitTxing));
-                                                }
-                                            }
-                                        }
-                                    });
-                                    // Initialize the Share over the Internet button
-                                    myButton = (Button) findViewById(R.id.button_shareoverinternet);
-                                    setTextSize(myButton);
-                                    myButton.setOnClickListener(new OnClickListener() {
-                                        //Added options in wrap and raw format
-                                        public void onClick(View v) {
-                                            //Prompt for sharing format
-                                            sharingAction = FORPRINTING; //To match the default in the sharedialog layout
-                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
-                                            myAlertDialog.setView(((Activity) AndFlmsg.myContext).getLayoutInflater()
-                                                    .inflate(R.layout.sharedialog, null));
-                                            myAlertDialog.setPositiveButton(getString(R.string.txt_HTML), new DialogInterface.OnClickListener() {
-                                                public void onClick(DialogInterface dialog, int id) {
-                                                    mDisplayForm = Message.formatForDisplay(Processor.DirOutbox, mFileName, ".html");
-                                                    Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, ".html", sharingAction);
-                                                    //Save file name in global variable in case we need it in onActivityResult
-                                                    AndFlmsg.lastSharedFileName = mFileName;
-                                                    startActivityForResult(Intent.createChooser(shareIntent, getString(R.string.txt_SendForm)), SHARE_OUTBOX_MESSAGE_RESULT);
-                                                    Message.addEntryToLog(Message.dateTimeStamp() + ": " + getString(R.string.txt_Shared) + " " + mFileName);
-                                                }
-                                            });
-                                            myAlertDialog.setNegativeButton(getString(R.string.txt_RawFlmsg), new DialogInterface.OnClickListener() {
-                                                public void onClick(DialogInterface dialog, int id) {
-                                                    mDisplayForm = Message.readFile(Processor.DirOutbox, mFileName);
-                                                    //Extract extension for the shareInfoIntent method
-                                                    String extension = ".raw";
-                                                    if (mFileName.indexOf(".") != -1) { //any dot
-                                                        //if (mFileName.lastIndexOf(".") != mFileName.length()) //Dot is not last character
-                                                        extension = mFileName.substring(mFileName.lastIndexOf("."));
-                                                    }
-                                                    Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, extension, sharingAction);
-                                                    //Save file name in global variable in case we need it in onActivityResult
-                                                    AndFlmsg.lastSharedFileName = mFileName;
-                                                    startActivityForResult(Intent.createChooser(shareIntent, getString(R.string.txt_SendForm)), SHARE_OUTBOX_MESSAGE_RESULT);
-                                                    Message.addEntryToLog(Message.dateTimeStamp() + ": " + getString(R.string.txt_Shared) + " " + mFileName);
-                                                }
-                                            });
-                                            myAlertDialog.setNeutralButton(getString(R.string.txt_WRAP), new DialogInterface.OnClickListener() {
-                                                public void onClick(DialogInterface dialog, int id) {
-                                                    mDisplayForm = Message.formatForTx(Processor.DirOutbox, mFileName, true, false);//Images in digital form, NO compression
-                                                    Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, ".wrap", sharingAction);
-                                                    //Save file name in global variable in case we need it in onActivityResult
-                                                    AndFlmsg.lastSharedFileName = mFileName;
-                                                    startActivityForResult(Intent.createChooser(shareIntent, getString(R.string.txt_SendForm)), SHARE_OUTBOX_MESSAGE_RESULT);
-                                                    Message.addEntryToLog(Message.dateTimeStamp() + ": " + getString(R.string.txt_Shared) + " " + mFileName);
-                                                }
-                                            });
-                                            myAlertDialog.show();
-                                        }
-                                    });
-                                    // Delete button
-                                    myButton = (Button) findViewById(R.id.button_delete);
-                                    setTextSize(myButton);
-                                    myButton.setOnClickListener(new OnClickListener() {
-                                        public void onClick(View v) {
-                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
-                                            myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteMessage));
-                                            myAlertDialog.setCancelable(false);
-                                            myAlertDialog.setPositiveButton(getString(R.string.txt_Yes),
-                                                    new DialogInterface.OnClickListener() {
-                                                        public void onClick(DialogInterface dialog, int id) {
-                                                            Message.deleteFile(Processor.DirOutbox, mFileName, true);// Advise deletion
-                                                            returnFromFormView();
-                                                        }
-                                                    });
-                                            myAlertDialog.setNegativeButton(getString(R.string.txt_No),
-                                                    new DialogInterface.OnClickListener() {
-                                                        public void onClick(DialogInterface dialog, int id) {
-                                                            dialog.cancel();
-                                                        }
-                                                    });
-                                            myAlertDialog.show();
-                                        }
-                                    });
-
-                                    // JD Initialize the MODE UP button
-                                    myButton = (Button) findViewById(R.id.button_nextmode);
-                                    setTextSize(myButton);
-                                    myButton.setOnClickListener(new OnClickListener() {
-                                        public void onClick(View v) {
-                                            try {
-                                                if (!Processor.ReceivingForm && ProcessorON
-                                                        && !Processor.TXActive && Modem.modemState == Modem.RXMODEMRUNNING) {
-                                                    Processor.TxModem = Processor.RxModem = Modem.getModeUpDown(
-                                                            Processor.RxModem, +1);
-                                                    Modem.changemode(Processor.RxModem); // to
-                                                    // make the changes effective
-                                                    saveLastModeUsed(Processor.RxModem);
-                                                    // Update the time required to Tx
-                                                    String modeStr = Modem.modemCapListString[Modem.getModeIndexFullList(Processor.RxModem)];
-                                                    TextView myModeView = (TextView) findViewById(R.id.modetext);
-                                                    myModeView.setText(modeStr);
-                                                    TextView estimateView = (TextView) findViewById(R.id.estimatetext);
-                                                    String estimateStr = Message.estimate(modeStr, bufferToTx);
-                                                    estimateView.setText(estimateStr);
-                                                    AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
-                                                }
-                                            } catch (Exception ex) {
-                                                loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
-                                            }
-                                        }
-                                    });
-
-                                    // JD Initialize the MODE DOWN button
-                                    myButton = (Button) findViewById(R.id.button_prevmode);
-                                    setTextSize(myButton);
-                                    myButton.setOnClickListener(new OnClickListener() {
-                                        public void onClick(View v) {
-                                            try {
-                                                if (!Processor.ReceivingForm && ProcessorON
-                                                        && !Processor.TXActive && Modem.modemState == Modem.RXMODEMRUNNING) {
-                                                    Processor.TxModem = Processor.RxModem = Modem.getModeUpDown(
-                                                            Processor.RxModem, -1);
-                                                    Modem.changemode(Processor.RxModem); // to make the changes effective
-                                                    saveLastModeUsed(Processor.RxModem);
-                                                    // Update the time required to Tx
-                                                    String modeStr = Modem.modemCapListString[Modem.getModeIndexFullList(Processor.RxModem)];
-                                                    TextView myModeView = (TextView) findViewById(R.id.modetext);
-                                                    myModeView.setText(modeStr);
-                                                    TextView estimateView = (TextView) findViewById(R.id.estimatetext);
-                                                    String estimateStr = Message.estimate(modeStr, bufferToTx);
-                                                    estimateView.setText(estimateStr);
-                                                    AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
-                                                }
-                                            } catch (Exception ex) {
-                                                loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
-                                            }
-                                        }
-                                    });
-
-                                    // JD Initialize the IMAGE MODE button
-                                    myButton = (Button) findViewById(R.id.button_imagemode);
-                                    setTextSize(myButton);
-                                    myButton.setOnClickListener(new OnClickListener() {
-                                        public void onClick(View v) {
-                                            try {
-                                                int timeToTxImages = 0;
-                                                if (!Processor.ReceivingForm && ProcessorON
-                                                        && !Processor.TXActive && Modem.modemState == Modem.RXMODEMRUNNING) {
-                                                    if (++Processor.imageTxModemIndex > Modem.maxImageModeIndex)
-                                                        Processor.imageTxModemIndex = Modem.minImageModeIndex - 1;//Indicates TX in digital form (all text Tx)
-                                                    //Check if we have selected Digital transmission of images
-                                                    TextView totalEstimateView = (TextView) findViewById(R.id.totalestimatetext);
-                                                    TextView myImageModeView = (TextView) findViewById(R.id.imagemodetext);
-                                                    if (Processor.imageTxModemIndex < Modem.minImageModeIndex) {
-                                                        digitalImages = true;
-                                                        //Disable the other image buttons
-                                                        View itemToChange = findViewById(R.id.button_speedcolour);
-                                                        itemToChange.setVisibility(View.INVISIBLE);
-                                                        itemToChange = findViewById(R.id.totalestimatetext);
-                                                        itemToChange.setVisibility(View.INVISIBLE);
-                                                        //Re-build the bufferToTx to include the images in text mode (digital mode)
-                                                        bufferToTx = Message.formatForTx(Processor.DirOutbox, mFileName, digitalImages, true); //Allow compression
-                                                        imageMode = getString(R.string.txt_Digital);
-                                                        totalEstimateView.setText("");
-                                                        myImageModeView.setText(imageMode);
-                                                    } else {
-                                                        digitalImages = false;
-                                                        //Re-enable the button and total time field (Analog Tx of image)
-                                                        View itemToChange = findViewById(R.id.button_speedcolour);
-                                                        itemToChange.setVisibility(View.VISIBLE);
-                                                        itemToChange = findViewById(R.id.totalestimatetext);
-                                                        itemToChange.setVisibility(View.VISIBLE);
-                                                        //If we just changed from Digital to Analog mode, rebuild buffer
-                                                        if (Processor.imageTxModemIndex == Modem.minImageModeIndex) {
-                                                            bufferToTx = Message.formatForTx(Processor.DirOutbox, mFileName, digitalImages, true); //Allow compression
-                                                        }
-                                                        imageMode = Modem.modemCapListString[Processor.imageTxModemIndex];
-                                                        //Calculate the time required to Tx the images
-                                                        int imgIndex = Message.attachedPictureCount;
-                                                        while (--imgIndex >= 0) {
-                                                            timeToTxImages += Message.attachedPictureWidth[imgIndex] *
-                                                                    Message.attachedPictureHeight[imgIndex] *
-                                                                    Message.attachedPictureTxSPP * 0.000125 *
-                                                                    (Message.attachedPictureColour ? 3 : 1) + 3 + 1;
-                                                        }
-                                                        int[] SPPtoSpeed = {0, 8, 4, 0, 2, 0, 0, 0, 1}; //map from SPP to Xy speed display
-                                                        //Bug found by Liu Xinnan (BH5HDE), thanks:
-                                                        //  "X1...X4" not displayed when clicking on the "Image mode" button and sending method is Color
-                                                        analogSpeedColour = ((Message.attachedPictureColour ?
-                                                                getString(R.string.txt_Color) : getString(R.string.txt_Grey)) + ",X" +
-                                                                Integer.toString(SPPtoSpeed[Message.attachedPictureTxSPP]));
-                                                        totalEstimateView.setText(Integer.toString(timeToTxImages) + getString(R.string.txt_Secs));
-                                                        myImageModeView.setText(imageMode + "," + analogSpeedColour);
-                                                    }
-                                                    // Update the time required to Tx Text, Image Mode, Image Tx Time
-                                                    TextView estimateView = (TextView) findViewById(R.id.estimatetext);
-                                                    String modeStr = Modem.modemCapListString[Modem.getModeIndexFullList(Processor.RxModem)];
-                                                    String estimateStr = Message.estimate(modeStr, bufferToTx);
-                                                    estimateView.setText(estimateStr);
-                                                    AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
-                                                }
-                                            } catch (Exception ex) {
-                                                loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
-                                            }
-                                        }
-                                    });
-
-                                    // JD Initialize the SPEED/COLOUR button
-                                    myButton = (Button) findViewById(R.id.button_speedcolour);
-                                    setTextSize(myButton);
-                                    myButton.setOnClickListener(new OnClickListener() {
-                                        public void onClick(View v) {
-                                            try {
-                                                if (!Processor.ReceivingForm && ProcessorON
-                                                        && !Processor.TXActive && Modem.modemState == Modem.RXMODEMRUNNING) {
-                                                    if (Message.attachedPictureColour == false && Message.attachedPictureTxSPP >= 8) {
-                                                        Message.attachedPictureColour = false;
-                                                        Message.attachedPictureTxSPP = 4;
-                                                    } else if (Message.attachedPictureColour == false && Message.attachedPictureTxSPP == 4) {
-                                                        Message.attachedPictureColour = false;
-                                                        Message.attachedPictureTxSPP = 2;
-                                                    } else if (Message.attachedPictureColour == false && Message.attachedPictureTxSPP == 2) {
-/* Remove X8 speed for now					    Message.attachedPictureColour = false;
-					    Message.attachedPictureTxSPP = 1;
-					} else if ( Message.attachedPictureColour == false && Message.attachedPictureTxSPP <= 1) {
-*/
-                                                        Message.attachedPictureColour = true;
-                                                        Message.attachedPictureTxSPP = 8;
-                                                    } else if (Message.attachedPictureColour == true && Message.attachedPictureTxSPP >= 8) {
-                                                        Message.attachedPictureColour = true;
-                                                        Message.attachedPictureTxSPP = 4;
-                                                    } else if (Message.attachedPictureColour == true && Message.attachedPictureTxSPP == 4) {
-                                                        Message.attachedPictureColour = true;
-                                                        Message.attachedPictureTxSPP = 2;
-                                                    } else if (Message.attachedPictureColour == true && Message.attachedPictureTxSPP == 2) {
-/*					    Message.attachedPictureColour = true;
-					    Message.attachedPictureTxSPP = 1;
-					} else if ( Message.attachedPictureColour == true && Message.attachedPictureTxSPP <= 1) {
-*/
-                                                        Message.attachedPictureColour = false;
-                                                        Message.attachedPictureTxSPP = 8;
-                                                    }
-                                                    int timeToTxImages = 0;
-                                                    //Calculate the time required to Tx the images
-                                                    int imgIndex = Message.attachedPictureCount;
-                                                    while (--imgIndex >= 0) {
-                                                        timeToTxImages += Message.attachedPictureWidth[imgIndex] *
-                                                                Message.attachedPictureHeight[imgIndex] *
-                                                                Message.attachedPictureTxSPP * 0.000125 *
-                                                                (Message.attachedPictureColour ? 3 : 1) + 3 + 1;
-                                                    }
-                                                    //Update display
-                                                    int[] SPPtoSpeed = {0, 8, 4, 0, 2, 0, 0, 0, 1}; //map from SPP to Xy speed display
-                                                    analogSpeedColour = (Message.attachedPictureColour ? getString(R.string.txt_Color) : getString(R.string.txt_Grey)) + ",X" +
-                                                            Integer.toString(SPPtoSpeed[Message.attachedPictureTxSPP]);
-                                                    TextView totalEstimateView = (TextView) findViewById(R.id.totalestimatetext);
-                                                    totalEstimateView.setText(Integer.toString(timeToTxImages) + getString(R.string.txt_Secs));
-                                                    TextView myImageModeView = (TextView) findViewById(R.id.imagemodetext);
-                                                    myImageModeView.setText(imageMode + "," + analogSpeedColour);
-                                                }
-                                            } catch (Exception ex) {
-                                                loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
-                                            }
-                                        }
-                                    });
-
-                                    mWebView = (WebView) findViewById(R.id.htmlwebview1);
-                                    // Android Webview horizontal scroll issue
-                                    mWebView.getSettings().setLoadWithOverviewMode(false);
-                                    mWebView.getSettings().setUseWideViewPort(true);
-                                    //Enable javaScript for loading of pictures opening the page
-                                    mWebView.getSettings().setJavaScriptEnabled(true);
-                                    mWebView.setWebViewClient(new WebViewClient()); // wouldn't work without this!
-                                    //Prevent caching of pictures
-                                    mWebView.clearCache(false);
-                                    mFileName = (String) parent.getItemAtPosition(position);
-                                    // Pre-load a "Formating..." Message
-                                    mWebView.loadData(getString(R.string.txt_FormattingWait), "text/html", "UTF-8");
-                                    // Format for display and sharing
-                                    new backgroundFormatForDisplay(Processor.DirOutbox).execute();
-                                    // Update mode and Tx time information
-                                    bufferToTx = Message.formatForTx(Processor.DirOutbox, mFileName, digitalImages, true); //Allow compression
-                                    //Show/Hide the image options buttons
-                                    View showHide = findViewById(R.id.imageOptionsLayout);
-                                    if (Message.attachedPictureCount > 0) {
-                                        showHide.setVisibility(View.VISIBLE);
-                                        //Show mode etc...
-                                        TextView myImageModeView = (TextView) findViewById(R.id.imagemodetext);
-                                        TextView totalEstimateView = (TextView) findViewById(R.id.totalestimatetext);
-                                        int timeToTxImages = 0;
-                                        if (digitalImages) {
-                                            imageMode = getString(R.string.txt_Digital);
-                                            //Disable the other image buttons
-                                            View itemToChange = findViewById(R.id.button_speedcolour);
-                                            itemToChange.setVisibility(View.INVISIBLE);
-                                            itemToChange = findViewById(R.id.totalestimatetext);
-                                            itemToChange.setVisibility(View.INVISIBLE);
-                                            myImageModeView.setText(imageMode);
-                                            totalEstimateView.setText("");
-                                        } else {
-                                            //Calculate the time required to Tx the images
-                                            int imgIndex = Message.attachedPictureCount;
-                                            while (--imgIndex >= 0) {
-                                                timeToTxImages += Message.attachedPictureWidth[imgIndex] *
-                                                        Message.attachedPictureHeight[imgIndex] *
-                                                        Message.attachedPictureTxSPP * 0.000125 *
-                                                        (Message.attachedPictureColour ? 3 : 1) + 3 + 1;//Text header + RSID (average)
-                                            }
-                                            imageMode = Modem.modemCapListString[Processor.imageTxModemIndex];
-                                            //Update display
-                                            int[] SPPtoSpeed = {0, 8, 4, 0, 2, 0, 0, 0, 1}; //map from SPP to Xy speed display
-                                            analogSpeedColour = "," + (Message.attachedPictureColour ? getString(R.string.txt_Color) : getString(R.string.txt_Grey)) + ",X" +
-                                                    Integer.toString(SPPtoSpeed[Message.attachedPictureTxSPP]);
-                                            myImageModeView.setText(imageMode + analogSpeedColour);
-                                            totalEstimateView.setText(Integer.toString(timeToTxImages) + getString(R.string.txt_Secs));
-                                        }
-                                    } else {
-                                        showHide.setVisibility(View.GONE);
-                                    }
-                                    String modeStr = Modem.modemCapListString[Modem.getModeIndexFullList(Processor.RxModem)];
-                                    TextView myModeView = (TextView) findViewById(R.id.modetext);
-                                    myModeView.setText(modeStr);
-                                    TextView estimateView = (TextView) findViewById(R.id.estimatetext);
-                                    String estimateStr = Message.estimate(modeStr, bufferToTx);
-                                    estimateView.setText(estimateStr);
-
-                                } catch (Exception e) {
-                                    loggingclass.writelog("Error in 'OUTBOXVIEW' " + e.getMessage(), null, true);
-                                }
-                                return false;
-                            }
-                        });
-                break;
-
             case SENTITEMSVIEW:
-                // Disable the send all messages button
-                myButton = (Button) findViewById(R.id.button_sendall);
-                myButton.setEnabled(false);
                 // Load list of messages in Sent folder
                 Message.loadFileListFromFolder(Processor.DirSent, Message.SORTBYDATEREVERSED);
-                //Scroll to top
+                // Scroll to top
                 msgListView.setSelection(0);
                 msgListView.performHapticFeedback(MODE_APPEND);
                 // Advise user of long pressed required
@@ -4332,12 +3834,12 @@ public class AndFlmsg extends AppCompatActivity {
                 msgListView
                         .setOnItemLongClickListener(new OnItemLongClickListener() {
                             public boolean onItemLongClick(AdapterView<?> parent,
-                                                           View view, final int position, long id) {
+                                    View view, final int position, long id) {
                                 // When LONG clicked, display the file
                                 try {
                                     // Prevent swipping out of the WebView
                                     inFormDisplay = true;
-                                    //Show the form and associated buttons
+                                    // Show the form and associated buttons
                                     setContentView(R.layout.sentitemsmenupopup);
 
                                     // Initialize the return button
@@ -4353,8 +3855,10 @@ public class AndFlmsg extends AppCompatActivity {
                                     setTextSize(myButton);
                                     myButton.setOnClickListener(new OnClickListener() {
                                         public void onClick(View v) {
-                                            Message.copyAnyFile(Processor.DirSent, mFileName, Processor.DirOutbox, true);
-                                            Message.deleteFile(Processor.DirSent, mFileName, false);// Don't advise deletion
+                                            Message.copyAnyFile(Processor.DirSent, mFileName, Processor.DirOutbox,
+                                                    true);
+                                            Message.deleteFile(Processor.DirSent, mFileName, false);// Don't advise
+                                                                                                    // deletion
                                             returnFromFormView();
                                         }
                                     });
@@ -4362,53 +3866,82 @@ public class AndFlmsg extends AppCompatActivity {
                                     myButton = (Button) findViewById(R.id.button_shareoverinternet);
                                     setTextSize(myButton);
                                     myButton.setOnClickListener(new OnClickListener() {
-                                        /*public void onClick(View v) {
-				// Already done on entry: mDisplayForm =
-				// Message.formatForDisplay(Processor.DirInbox,
-				// mFileName, ".html");
-				Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, ".html");
-				// Monitor is the "sharing" is done as we then move the file to the sent folder
-				// startActivity(Intent.createChooser(share, "Send Form..."));
-				startActivityForResult(Intent.createChooser(shareIntent,
-					"Send Form..."), SHARE_MESSAGE_RESULT);
-			    } */
-                                        //Added wrap and raw format options
+                                        /*
+                                         * public void onClick(View v) {
+                                         * // Already done on entry: mDisplayForm =
+                                         * // Message.formatForDisplay(Processor.DirInbox,
+                                         * // mFileName, ".html");
+                                         * Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName,
+                                         * ".html");
+                                         * // Monitor is the "sharing" is done as we then move the file to the sent
+                                         * folder
+                                         * // startActivity(Intent.createChooser(share, "Send Form..."));
+                                         * startActivityForResult(Intent.createChooser(shareIntent,
+                                         * "Send Form..."), SHARE_MESSAGE_RESULT);
+                                         * }
+                                         */
+                                        // Added wrap and raw format options
                                         public void onClick(View v) {
-                                            //Prompt for sharing format
-                                            sharingAction = FORPRINTING; //To match the default in the sharedialog layout
-                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
-                                            myAlertDialog.setView(((Activity) AndFlmsg.myContext).getLayoutInflater()
+                                            // Prompt for sharing format
+                                            sharingAction = FORPRINTING; // To match the default in the sharedialog
+                                                                         // layout
+                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
+                                            myAlertDialog.setView(((Activity) Digichat.myContext).getLayoutInflater()
                                                     .inflate(R.layout.sharedialog, null));
-                                            myAlertDialog.setPositiveButton(getString(R.string.txt_HTML), new DialogInterface.OnClickListener() {
-                                                public void onClick(DialogInterface dialog, int id) {
-                                                    mDisplayForm = Message.formatForDisplay(Processor.DirSent, mFileName, ".html");
-                                                    Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, ".html", sharingAction);
-                                                    startActivityForResult(Intent.createChooser(shareIntent, getString(R.string.txt_SendForm)), SHARE_MESSAGE_RESULT);
-                                                    Message.addEntryToLog(Message.dateTimeStamp() + ": " + getString(R.string.txt_Shared) + " " + mFileName);
-                                                }
-                                            });
-                                            myAlertDialog.setNegativeButton(getString(R.string.txt_RawFlmsg), new DialogInterface.OnClickListener() {
-                                                public void onClick(DialogInterface dialog, int id) {
-                                                    mDisplayForm = Message.readFile(Processor.DirSent, mFileName);
-                                                    //Extract extension for the shareInfoIntent method
-                                                    String extension = ".raw";
-                                                    if (mFileName.indexOf(".") != -1) { //any dot
-                                                        //if (mFileName.lastIndexOf(".") != mFileName.length()) //Dot is not last character
-                                                        extension = mFileName.substring(mFileName.lastIndexOf("."));
-                                                    }
-                                                    Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, extension, sharingAction);
-                                                    startActivityForResult(Intent.createChooser(shareIntent, getString(R.string.txt_SendForm)), SHARE_MESSAGE_RESULT);
-                                                    Message.addEntryToLog(Message.dateTimeStamp() + ": Shared " + mFileName);
-                                                }
-                                            });
-                                            myAlertDialog.setNeutralButton("WRAP", new DialogInterface.OnClickListener() {
-                                                public void onClick(DialogInterface dialog, int id) {
-                                                    mDisplayForm = Message.formatForTx(Processor.DirSent, mFileName, true, false);//Images in digital form, NO compression
-                                                    Intent shareIntent = Message.shareInfoIntent(mDisplayForm, mFileName, ".wrap", sharingAction);
-                                                    startActivityForResult(Intent.createChooser(shareIntent, getString(R.string.txt_SendForm)), SHARE_MESSAGE_RESULT);
-                                                    Message.addEntryToLog(Message.dateTimeStamp() + ": " + getString(R.string.txt_Shared) + " " + mFileName);
-                                                }
-                                            });
+                                            myAlertDialog.setPositiveButton(getString(R.string.txt_HTML),
+                                                    new DialogInterface.OnClickListener() {
+                                                        public void onClick(DialogInterface dialog, int id) {
+                                                            mDisplayForm = Message.formatForDisplay(Processor.DirSent,
+                                                                    mFileName, ".html");
+                                                            Intent shareIntent = Message.shareInfoIntent(mDisplayForm,
+                                                                    mFileName, ".html", sharingAction);
+                                                            startActivityForResult(
+                                                                    Intent.createChooser(shareIntent,
+                                                                            getString(R.string.txt_SendForm)),
+                                                                    SHARE_MESSAGE_RESULT);
+                                                            Message.addEntryToLog(Message.dateTimeStamp() + ": "
+                                                                    + getString(R.string.txt_Shared) + " " + mFileName);
+                                                        }
+                                                    });
+                                            myAlertDialog.setNegativeButton(getString(R.string.txt_RawFlmsg),
+                                                    new DialogInterface.OnClickListener() {
+                                                        public void onClick(DialogInterface dialog, int id) {
+                                                            mDisplayForm = Message.readFile(Processor.DirSent,
+                                                                    mFileName);
+                                                            // Extract extension for the shareInfoIntent method
+                                                            String extension = ".raw";
+                                                            if (mFileName.indexOf(".") != -1) { // any dot
+                                                                // if (mFileName.lastIndexOf(".") != mFileName.length())
+                                                                // //Dot is not last character
+                                                                extension = mFileName
+                                                                        .substring(mFileName.lastIndexOf("."));
+                                                            }
+                                                            Intent shareIntent = Message.shareInfoIntent(mDisplayForm,
+                                                                    mFileName, extension, sharingAction);
+                                                            startActivityForResult(
+                                                                    Intent.createChooser(shareIntent,
+                                                                            getString(R.string.txt_SendForm)),
+                                                                    SHARE_MESSAGE_RESULT);
+                                                            Message.addEntryToLog(
+                                                                    Message.dateTimeStamp() + ": Shared " + mFileName);
+                                                        }
+                                                    });
+                                            myAlertDialog.setNeutralButton("WRAP",
+                                                    new DialogInterface.OnClickListener() {
+                                                        public void onClick(DialogInterface dialog, int id) {
+                                                            mDisplayForm = Message.formatForTx(Processor.DirSent,
+                                                                    mFileName, true, false);// Images in digital form,
+                                                                                            // NO compression
+                                                            Intent shareIntent = Message.shareInfoIntent(mDisplayForm,
+                                                                    mFileName, ".wrap", sharingAction);
+                                                            startActivityForResult(
+                                                                    Intent.createChooser(shareIntent,
+                                                                            getString(R.string.txt_SendForm)),
+                                                                    SHARE_MESSAGE_RESULT);
+                                                            Message.addEntryToLog(Message.dateTimeStamp() + ": "
+                                                                    + getString(R.string.txt_Shared) + " " + mFileName);
+                                                        }
+                                                    });
                                             myAlertDialog.show();
                                         }
                                     });
@@ -4417,20 +3950,22 @@ public class AndFlmsg extends AppCompatActivity {
                                     setTextSize(myButton);
                                     myButton.setOnClickListener(new OnClickListener() {
                                         public void onClick(View v) {
-                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(AndFlmsg.this);
+                                            AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(Digichat.this);
                                             myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteMessage));
                                             myAlertDialog.setCancelable(false);
-                                            myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
-                                                public void onClick(DialogInterface dialog, int id) {
-                                                    Message.deleteFile(Processor.DirSent, mFileName, true);
-                                                    returnFromFormView();
-                                                }
-                                            });
-                                            myAlertDialog.setNegativeButton(getString(R.string.txt_No), new DialogInterface.OnClickListener() {
-                                                public void onClick(DialogInterface dialog, int id) {
-                                                    dialog.cancel();
-                                                }
-                                            });
+                                            myAlertDialog.setPositiveButton(getString(R.string.txt_Yes),
+                                                    new DialogInterface.OnClickListener() {
+                                                        public void onClick(DialogInterface dialog, int id) {
+                                                            Message.deleteFile(Processor.DirSent, mFileName, true);
+                                                            returnFromFormView();
+                                                        }
+                                                    });
+                                            myAlertDialog.setNegativeButton(getString(R.string.txt_No),
+                                                    new DialogInterface.OnClickListener() {
+                                                        public void onClick(DialogInterface dialog, int id) {
+                                                            dialog.cancel();
+                                                        }
+                                                    });
                                             myAlertDialog.show();
                                         }
                                     });
@@ -4438,10 +3973,10 @@ public class AndFlmsg extends AppCompatActivity {
                                     // Android Webview horizontal scroll issue
                                     mWebView.getSettings().setLoadWithOverviewMode(false);
                                     mWebView.getSettings().setUseWideViewPort(true);
-                                    //Enable javaScript for loading of pictures opening the page
+                                    // Enable javaScript for loading of pictures opening the page
                                     mWebView.getSettings().setJavaScriptEnabled(true);
                                     mWebView.setWebViewClient(new WebViewClient()); // wouldn't work without this!
-                                    //Prevent caching of pictures
+                                    // Prevent caching of pictures
                                     mWebView.clearCache(false);
                                     mFileName = (String) parent.getItemAtPosition(position);
                                     // Pre-load a "Formating..." Message
@@ -4454,93 +3989,6 @@ public class AndFlmsg extends AppCompatActivity {
                                 return false;
                             }
                         });
-                break;
-
-            case LOGSVIEW:
-                // Disable the send all messages button
-                myButton = (Button) findViewById(R.id.button_sendall);
-                myButton.setEnabled(false);
-                // Load log text file
-                Message.loadFileListFromFolder(Processor.DirLogs, Message.SORTBYDATEREVERSED);
-                //Scroll to top
-                msgListView.setSelection(0);
-                // Set listener for item selection
-                msgListView.performHapticFeedback(MODE_APPEND);
-                // Advise user of long pressed required
-                middleToastText(getString(R.string.txt_LogsView));
-                msgListView.setOnItemLongClickListener(new OnItemLongClickListener() {
-                    public boolean onItemLongClick(AdapterView<?> parent,
-                                                   View view, final int position, long id) {
-                        String mLogText = "";
-                        // When LONG clicked, display the file
-                        try {
-                            // Prevent swipping out of the WebView
-                            inFormDisplay = true;
-                            //Show the form and associated buttons
-                            setContentView(R.layout.logsmenupopup);
-
-                            // TextView emailText = (TextView)
-                            // layout.findViewById(R.id.emailtext);
-                            // String myDisplayForm = new String();
-                            mDisplayForm = "";
-                            try {
-                                String mFileName = (String) parent.getItemAtPosition(position);
-                                // Read the log file
-                                File f = new File(Processor.HomePath + Processor.Dirprefix
-                                        + Processor.DirLogs + Processor.Separator + mFileName);
-                                FileInputStream fileIS = new FileInputStream(f);
-                                BufferedReader buf = new BufferedReader(
-                                        new InputStreamReader(fileIS));
-                                String readString = new String();
-                                while ((readString = buf.readLine()) != null) {
-                                    mLogText += readString + "\n";
-                                }
-                            } catch (FileNotFoundException e) {
-                                loggingclass.writelog("File Not Found Error in 'LOGSVIEW' " + e.getMessage(), null, true);
-                            } catch (IOException e) {
-                                loggingclass.writelog("IO Exception Error in 'LOGSVIEW' " + e.getMessage(), null, true);
-                            }
-                            TextView logTextView = (TextView) findViewById(R.id.logtext);
-                            logTextView.setText(mLogText);
-                            // Delete button
-                            myButton = (Button) findViewById(R.id.button_delete);
-                            setTextSize(myButton);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    AlertDialog.Builder myAlertDialog = new AlertDialog.Builder(
-                                            AndFlmsg.this);
-                                    myAlertDialog.setMessage(getString(R.string.txt_AreYouSureDeleteLogFile));
-                                    myAlertDialog.setCancelable(false);
-                                    myAlertDialog.setPositiveButton(getString(R.string.txt_Yes), new DialogInterface.OnClickListener() {
-                                        public void onClick(DialogInterface dialog, int id) {
-                                            Message.deleteFile(Processor.DirLogs, Processor.messageLogFile, true);
-                                            returnFromFormView();
-                                        }
-                                    });
-                                    myAlertDialog.setNegativeButton(getString(R.string.txt_No), new DialogInterface.OnClickListener() {
-                                        public void onClick(
-                                                DialogInterface dialog,
-                                                int id) {
-                                            dialog.cancel();
-                                        }
-                                    });
-                                    myAlertDialog.show();
-                                }
-                            });
-                            // Initialize the return button
-                            myButton = (Button) findViewById(R.id.button_return);
-                            setTextSize(myButton);
-                            myButton.setOnClickListener(new OnClickListener() {
-                                public void onClick(View v) {
-                                    returnFromFormView();
-                                }
-                            });
-                        } catch (Exception e) {
-                            loggingclass.writelog("Error in 'LOGSVIEW' " + e.getMessage(), null, true);
-                        }
-                        return false;
-                    }
-                });
                 break;
 
             default:
@@ -4559,39 +4007,22 @@ public class AndFlmsg extends AppCompatActivity {
             }
         });
 
-        // Initialize the Forms view button
-        myButton = (Button) findViewById(R.id.button_forms);
+        // Initialize the Request view button
+        myButton = (Button) findViewById(R.id.button_request);
         setTextSize(myButton);
         myButton.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
-                displayMessages(BOTTOM, FORMSVIEW);
+                Processor.SendByRadio("REQUEST", false);
             }
         });
 
-        // Initialize the Template view button
-        myButton = (Button) findViewById(R.id.button_templates);
+        // Initialize the Newmessage view button
+        myButton = (Button) findViewById(R.id.button_newmessage);
         setTextSize(myButton);
         myButton.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
-                displayMessages(BOTTOM, TEMPLATESVIEW);
-            }
-        });
-
-        // Initialize the Drafts view button
-        myButton = (Button) findViewById(R.id.button_drafts);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                displayMessages(BOTTOM, DRAFTSVIEW);
-            }
-        });
-
-        // Initialize the Outbox view button
-        myButton = (Button) findViewById(R.id.button_outbox);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                displayMessages(BOTTOM, OUTBOXVIEW);
+                // ОТКРЫВАЕМ РЕДАКТОР ПЛАИН-ТЕКСТА
+                displayPlainTextEditor(BOTTOM);
             }
         });
 
@@ -4603,167 +4034,41 @@ public class AndFlmsg extends AppCompatActivity {
                 displayMessages(BOTTOM, SENTITEMSVIEW);
             }
         });
-
-        // Initialize the Template view button
-        myButton = (Button) findViewById(R.id.button_logs);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                displayMessages(BOTTOM, LOGSVIEW);
-
-                // EmailReceiver.receiveLatestEmail();
-
-//                EmailSender.sendEmail(
-//                        "Тестовое письмо",
-//                        "Привет! Это письмо отправлено из Android приложения."
-//                );
-            }
-        });
-
-        // Initialize the send all messages button
-        myButton = (Button) findViewById(R.id.button_sendall);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                //Check that we can use the current mode to send messages
-                int mIndex = Modem.getModeIndexFullList(Processor.RxModem);
-                String modemStr = Modem.modemCapListString[mIndex];
-                if (modemStr.startsWith("CONTESTIA")) {
-                    middleToastText(getString(R.string.txt_PleaseChangeMode));
-                } else {
-                    if (!Processor.TXActive && !AndFlmsg.SendingAllMessages) {
-                        new backgroundSendAllMessages().execute();
-                    } else {
-                        topToastText(getString(R.string.txt_PleaseWaitTxing));
-                    }
-                }
-            }
-        });
-
     }
-
 
     public void onRadioButtonClicked(View view) {
         // Is the button now checked?
         boolean checked = ((RadioButton) view).isChecked();
 
         // Check which radio button was clicked
-            if(view.getId() == R.id.forPrinting) {
-                if (checked) sharingAction = FORPRINTING;
-            } else if(view.getId() == R.id.forSendingAsAttachment) {
-                if (checked) sharingAction = FORSENDINGASATTACHMENT;
-            } else if(view.getId() ==R.id.forSendingAsText) {
-                if (checked) sharingAction = FORSENDINGASTEXT;
-            }
-    }
-
-
-    //Send all Outbox messages in sequence automatically
-    class backgroundSendAllMessages extends AsyncTask<Void, Integer, String> {
-
-        public backgroundSendAllMessages() {
+        if (view.getId() == R.id.forPrinting) {
+            if (checked)
+                sharingAction = FORPRINTING;
+        } else if (view.getId() == R.id.forSendingAsAttachment) {
+            if (checked)
+                sharingAction = FORSENDINGASATTACHMENT;
+        } else if (view.getId() == R.id.forSendingAsText) {
+            if (checked)
+                sharingAction = FORSENDINGASTEXT;
         }
-
-        @Override
-        protected void onPreExecute() {
-            SendingAllMessages = true;
-        }
-
-        @Override
-        protected String doInBackground(Void... arg0) {
-            // Send sequentially all messages in the outbox
-            String[] msgToSend = Message.createFileListFromFolder(Processor.DirOutbox);
-            if (msgToSend != null) {
-                for (int i = 0; i < msgToSend.length; i++) {
-                    if (!Modem.stopTX) {
-                        txMessageCount = ": " + Integer.toString(i + 1) + "/"
-                                + Integer.toString(msgToSend.length);
-                        //Use the last selection of methid, modes, speed and color for sending all attached images
-                        String imgModeForAllMsg = "MFSK64";
-                        digitalImages = true;
-                        if (Processor.imageTxModemIndex >= Modem.minImageModeIndex) {
-                            digitalImages = false;
-                            imgModeForAllMsg = Modem.modemCapListString[Processor.imageTxModemIndex];
-                        }
-                        String bufferToTx = Message.formatForTx(Processor.DirOutbox, msgToSend[i], digitalImages, true); //Allow compression
-                        displayMessagesRunnable = new DisplayMessagesRunner();
-                        //Need to send Station ID with message
-                        String preamble = "";
-                        if (config.getPreferenceB("PREPENDID", false)) {
-                            preamble = "\n\n" +  "...de " +  config.getPreferenceS("CALL", "NoCall") + "\n... start\n";
-                        } else {
-                            preamble = "\n";
-                        }
-                        //Attached Images addition
-                        Modem.txData(Processor.DirOutbox, msgToSend[i], preamble
-                                        + bufferToTx + "\n", (digitalImages ? 0 : Message.attachedPictureCount),
-                                Message.attachedPictureTxSPP, Message.attachedPictureColour, imgModeForAllMsg);
-                        // Wait until the end of Transmission to queue the next file
-                        try {
-                            Thread.sleep(500);
-                        } catch (InterruptedException e) {
-                            // TODO Auto-generated catch block
-                            e.printStackTrace();
-                        }
-                        //Added condition waiting for RX to have properly stopped
-                        while ((Processor.TXActive || (Modem.modemState != Modem.RXMODEMRUNNING)) && !Modem.stopTX) {
-                            try {
-                                Thread.sleep(500);
-                            } catch (InterruptedException e) {
-                                // TODO Auto-generated catch block
-                                e.printStackTrace();
-                            }
-                        }
-                        //Wait 1 second for the RX modem thread to settle again before the next transmission
-                        try {
-                            Thread.sleep(1000);
-                        } catch (InterruptedException e) {
-                            // TODO Auto-generated catch block
-                            e.printStackTrace();
-                        }
-                    }
-                }
-            }
-            return "";
-        }
-
-        protected void onProgressUpdate(Integer... a) {
-        }
-
-        protected void onPostExecute(String result) {
-            //Reset flags so that "send all messages" can be re-launched
-            Modem.stopTX = false;
-            SendingAllMessages = false;
-            txMessageCount = "";
-            AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
-        }
-    }
-
-    //Save last mode used for next app start
-    public static void saveLastModeUsed(int modemCode) {
-        SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
-        editor.putString("LASTMODEUSED", Integer.toString(modemCode));
-        // Commit the edits!
-        editor.commit();
-
     }
 
     private void setVolume(int sliderValue) {
-        AudioManager audioManager = (AudioManager) AndFlmsg.myContext.getSystemService(Context.AUDIO_SERVICE);
+        AudioManager audioManager = (AudioManager) Digichat.myContext.getSystemService(Context.AUDIO_SERVICE);
         try {
             int maxVolume;
-            int stream = AndFlmsg.toBluetooth ? STREAM_BLUETOOTH_SCO : AudioManager.STREAM_MUSIC;
+            int stream = Digichat.toBluetooth ? STREAM_BLUETOOTH_SCO : AudioManager.STREAM_MUSIC;
             maxVolume = audioManager.getStreamMaxVolume(stream);
             maxVolume = maxVolume * sliderValue / 100;
             audioManager.setStreamVolume(stream, maxVolume, 0);
-            //Save the new value in preferences
-            SharedPreferences.Editor editor = AndFlmsg.mysp.edit();
+            // Save the new value in preferences
+            SharedPreferences.Editor editor = Digichat.mysp.edit();
             editor.putString("MEDIAVOLUME", Integer.toString(sliderValue));
             // Commit the edits!
             editor.commit();
 
         } catch (Exception e) {
-            AndFlmsg.middleToastText("Error Adjusting Volume");
+            Digichat.middleToastText("Error Adjusting Volume");
         }
 
     }
@@ -4771,8 +4076,8 @@ public class AndFlmsg extends AppCompatActivity {
     // Display the Modem layout and associate it's buttons
     private void displayModem(int screenAnimation, boolean withWaterfall) {
 
-        //Ensure we reset the swipe action
-        AndFlmsg.inFormDisplay = false;
+        // Ensure we reset the swipe action
+        Digichat.inFormDisplay = false;
 
         if (withWaterfall) {
             currentview = MODEMVIEWwithWF;
@@ -4793,7 +4098,7 @@ public class AndFlmsg extends AppCompatActivity {
         myModemTV.setHorizontallyScrolling(false);
         myModemTV.setTextSize(16);
 
-        //Allow select/copy
+        // Allow select/copy
         if (android.os.Build.VERSION.SDK_INT >= 11) {
             myModemTV.setTextIsSelectable(false);
         }
@@ -4801,18 +4106,18 @@ public class AndFlmsg extends AppCompatActivity {
         // initialise CPU load bar display
         CpuLoad = (ProgressBar) findViewById(R.id.cpu_load);
 
-        // initialise squelch and signal quality dislay
+        // initialise signal quality display
         SignalQuality = (ProgressBar) findViewById(R.id.signal_quality);
 
         myModemSC = (ScrollView) findViewById(R.id.modemscrollview);
         myModemTV.setText(ModemBuffer, TextView.BufferType.SPANNABLE);
-        //Make sure we go to the bottom to enable auto-scroll
+        // Make sure we go to the bottom to enable auto-scroll
         myModemSC.fullScroll(View.FOCUS_DOWN);
-        //Set flag to force scrolldown on modem updates
+        // Set flag to force scrolldown on modem updates
         mustScrollDown = true;
         // update with whatever we have already accumulated then scroll
-        //RadioMSG.mHandler.post(RadioMSG.setModemScreen);
-        AndFlmsg.mHandler.post(AndFlmsg.updateModemScreen);
+        // RadioMSG.mHandler.post(RadioMSG.setModemScreen);
+        Digichat.mHandler.post(Digichat.updateModemScreen);
 
         // Advise user of which screen we are in
         middleToastText(getString(R.string.txt_ModemScreen));
@@ -4829,7 +4134,7 @@ public class AndFlmsg extends AppCompatActivity {
                             if (myWFView.maxvalue < 1)
                                 myWFView.maxvalue = 1.0;
                             // store value into preferences
-                            SharedPreferences.Editor editor = AndFlmsg.mysp
+                            SharedPreferences.Editor editor = Digichat.mysp
                                     .edit();
                             editor.putFloat("WFMAXVALUE",
                                     (float) myWFView.maxvalue);
@@ -4854,7 +4159,7 @@ public class AndFlmsg extends AppCompatActivity {
                             if (myWFView.maxvalue > 40)
                                 myWFView.maxvalue = 40.0;
                             // store value into preferences
-                            SharedPreferences.Editor editor = AndFlmsg.mysp
+                            SharedPreferences.Editor editor = Digichat.mysp
                                     .edit();
                             editor.putFloat("WFMAXVALUE",
                                     (float) myWFView.maxvalue);
@@ -4871,44 +4176,8 @@ public class AndFlmsg extends AppCompatActivity {
 
         }
 
-        // Initialize the RxRSID check box
-        checkbox = (CheckBox) findViewById(R.id.rxrsid);
-        Modem.rxRsidOn = config.getPreferenceB("RXRSID", true);
-        checkbox.setChecked(Modem.rxRsidOn);
-        checkbox.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                if (((CheckBox) v).isChecked()) {
-                    // Store preference
-                    config.setPreferenceB("RXRSID", true);
-                    Modem.rxRsidOn = true;
-                } else {
-                    // Store preference
-                    config.setPreferenceB("RXRSID", false);
-                    Modem.rxRsidOn = false;
-                }
-            }
-        });
-
-        // Initialize the TxRSID check box
-        checkbox = (CheckBox) findViewById(R.id.txrsid);
-        Modem.txRsidOn = config.getPreferenceB("TXRSID", true);
-        checkbox.setChecked(Modem.txRsidOn);
-        checkbox.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                if (((CheckBox) v).isChecked()) {
-                    // Store preference
-                    config.setPreferenceB("TXRSID", true);
-                    Modem.txRsidOn = true;
-                } else {
-                    // Store preference
-                    config.setPreferenceB("TXRSID", false);
-                    Modem.txRsidOn = false;
-                }
-            }
-        });
-
-        //Initialize the volume slider bar
-        SeekBar volControl = (SeekBar)findViewById(R.id.volumeSlider);
+        // Initialize the volume slider bar
+        SeekBar volControl = (SeekBar) findViewById(R.id.volumeSlider);
         int mediaVolume = config.getPreferenceI("MEDIAVOLUME", 100);
         volControl.setMax(100);
         volControl.setProgress(mediaVolume);
@@ -4939,7 +4208,7 @@ public class AndFlmsg extends AppCompatActivity {
                                 && !Processor.TXActive) {
                             modemPaused = true;
                             Modem.stopRxModem();
-                            stopService(new Intent(AndFlmsg.this,
+                            stopService(new Intent(Digichat.this,
                                     Processor.class));
                             // Force garbage collection to prevent Out Of Memory
                             // errors on small RAM devices
@@ -4961,7 +4230,7 @@ public class AndFlmsg extends AppCompatActivity {
                             // Force garbage collection to prevent Out Of Memory
                             // errors on small RAM devices
                             System.gc();
-                            startService(new Intent(AndFlmsg.this,
+                            startService(new Intent(Digichat.this,
                                     Processor.class));
                             ProcessorON = true;
                             // Set modem text as NOT selectable (Only for Android 3.0 and UP)
@@ -4971,88 +4240,12 @@ public class AndFlmsg extends AppCompatActivity {
                                     myTempModemTV.setTextIsSelectable(false);
                                 }
                             }
-                            //Force a scroll to the bottom of the screen on next update
+                            // Force a scroll to the bottom of the screen on next update
                             mustScrollDown = true;
                         }
                     }
-                    AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
+                    Digichat.mHandler.post(Digichat.updatetitle);
                 } catch (Exception ex) {
-                    loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
-                }
-            }
-        });
-
-        // JD Initialize the MODE UP button
-        myButton = (Button) findViewById(R.id.button_modeUP);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                try {
-                    if (!Processor.ReceivingForm && ProcessorON
-                            && !Processor.TXActive
-                            && Modem.modemState == Modem.RXMODEMRUNNING) {
-                        Processor.TxModem = Processor.RxModem = Modem
-                                .getModeUpDown(Processor.RxModem, +1);
-                        Modem.changemode(Processor.RxModem); // to make the changes effective
-                        saveLastModeUsed(Processor.RxModem);
-                        AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
-                    }
-                }
-                // JD fix this catch action
-                catch (Exception ex) {
-                    loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
-                }
-            }
-        });
-
-        // JD Initialize the MODE DOWN button
-        myButton = (Button) findViewById(R.id.button_modeDOWN);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                try {
-                    if (!Processor.ReceivingForm && ProcessorON
-                            && !Processor.TXActive
-                            && Modem.modemState == Modem.RXMODEMRUNNING) {
-                        Processor.TxModem = Processor.RxModem = Modem
-                                .getModeUpDown(Processor.RxModem, -1);
-                        Modem.changemode(Processor.RxModem); // to make the changes effective
-                        saveLastModeUsed(Processor.RxModem);
-                        AndFlmsg.mHandler.post(AndFlmsg.updatetitle);
-                    }
-                }
-                // JD fix this catch action
-                catch (Exception ex) {
-                    loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
-                }
-            }
-        });
-
-        // JD Initialize the Squelch UP button
-        myButton = (Button) findViewById(R.id.button_squelchUP);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                try {
-                    Modem.AddtoSquelch(5.0);
-                }
-                // JD fix this catch action
-                catch (Exception ex) {
-                    loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
-                }
-            }
-        });
-
-        // JD Initialize the Squelch DOWN button
-        myButton = (Button) findViewById(R.id.button_squelchDOWN);
-        setTextSize(myButton);
-        myButton.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                try {
-                    Modem.AddtoSquelch(-5.0);
-                }
-                // JD fix this catch action
-                catch (Exception ex) {
                     loggingclass.writelog("Button Execution error: " + ex.getMessage(), null, true);
                 }
             }
@@ -5065,10 +4258,10 @@ public class AndFlmsg extends AppCompatActivity {
             public void onClick(View v) {
                 try {
 
-                    //if (!Processor.TXActive && !Processor.ReceivingForm
-                    //        && Modem.modemState == Modem.RXMODEMRUNNING) {
-                    //    Modem.TxTune();
-                    //}
+                    // if (!Processor.TXActive && !Processor.ReceivingForm
+                    // && Modem.modemState == Modem.RXMODEMRUNNING) {
+                    // Modem.TxTune();
+                    // }
 
                     int tuneLength = config.getPreferenceI("TUNEDURATION", 4);
 
@@ -5077,13 +4270,14 @@ public class AndFlmsg extends AppCompatActivity {
                         if (Modem.tune) {
                             if (!Processor.TXActive && !Processor.ReceivingForm
                                     && Modem.modemState == Modem.RXMODEMRUNNING) {
-                                Modem.TxTune();;
+                                Modem.TxTune();
+                                ;
                             }
                         }
                     } else {
                         if (!Processor.TXActive && !Processor.ReceivingForm
                                 && Modem.modemState == Modem.RXMODEMRUNNING) {
-                            //Modem.sendToneSequence(0, "", false);
+                            // Modem.sendToneSequence(0, "", false);
                             Modem.TxTune();
                         }
                     }
@@ -5153,8 +4347,7 @@ public class AndFlmsg extends AppCompatActivity {
 
     }
 
-
-    //Display Picture popup window
+    // Display Picture popup window
     public void rxPicturePopup(int picW, int picH) {
         // LayoutInflater for popup windows
         LayoutInflater inflater = (LayoutInflater) this
@@ -5166,14 +4359,15 @@ public class AndFlmsg extends AppCompatActivity {
         int winWidth = display.getWidth();
         int winHeight = display.getHeight();
         // int orientation = display.getOrientation();
-        // create a large PopupWindow (it will be clipped automatically if larger than main window)
+        // create a large PopupWindow (it will be clipped automatically if larger than
+        // main window)
         final PopupWindow pw = new PopupWindow(pwLayout, winWidth, winHeight, true);
         pw.setBackgroundDrawable(new BitmapDrawable()); // to
         // allow click event to be active, display the popup in the center
         pw.showAtLocation(pwLayout, Gravity.TOP, 0, 0);
-        ImageView imageView = (ImageView) AndFlmsg.pwLayout.findViewById(R.id.imageView1);
-        //TextView emailText = (TextView) layout.findViewById(R.id.emailtext);
-        //mWebView = (WebView) layout.findViewById(R.id.imageView1);
+        ImageView imageView = (ImageView) Digichat.pwLayout.findViewById(R.id.imageView1);
+        // TextView emailText = (TextView) layout.findViewById(R.id.emailtext);
+        // mWebView = (WebView) layout.findViewById(R.id.imageView1);
         // Return button init
         myButton = (Button) pwLayout.findViewById(R.id.button_close);
         setTextSize(myButton);
@@ -5203,16 +4397,15 @@ public class AndFlmsg extends AppCompatActivity {
         setTextSize(myButton);
         myButton.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
-                Modem.saveAnalogPicture(false); //Not a new picture
+                Modem.saveAnalogPicture(false); // Not a new picture
             }
         });
 
-        //imageView.scrollBy(x, y);
+        // imageView.scrollBy(x, y);
 
     }
 
-
-    //Display Picture popup window
+    // Display Picture popup window
     public void txPicturePopup(int picW, int picH) {
         // LayoutInflater for popup windows
         LayoutInflater inflater = (LayoutInflater) this
@@ -5224,14 +4417,15 @@ public class AndFlmsg extends AppCompatActivity {
         int winWidth = display.getWidth();
         int winHeight = display.getHeight();
         // int orientation = display.getOrientation();
-        // create a large PopupWindow (it will be clipped automatically if larger than main window)
+        // create a large PopupWindow (it will be clipped automatically if larger than
+        // main window)
         final PopupWindow pw = new PopupWindow(pwLayout, winWidth, winHeight, true);
         pw.setBackgroundDrawable(new BitmapDrawable()); // to
         // allow click event to be active, display the popup in the center
         pw.showAtLocation(pwLayout, Gravity.TOP, 0, 0);
-        ImageView imageView = (ImageView) AndFlmsg.pwLayout.findViewById(R.id.imageView1);
-        //TextView emailText = (TextView) layout.findViewById(R.id.emailtext);
-        //mWebView = (WebView) layout.findViewById(R.id.imageView1);
+        ImageView imageView = (ImageView) Digichat.pwLayout.findViewById(R.id.imageView1);
+        // TextView emailText = (TextView) layout.findViewById(R.id.emailtext);
+        // mWebView = (WebView) layout.findViewById(R.id.imageView1);
         // Return button init
         myButton = (Button) pwLayout.findViewById(R.id.button_close);
         setTextSize(myButton);
@@ -5257,8 +4451,8 @@ public class AndFlmsg extends AppCompatActivity {
             }
         });
 
-        //imageView.scrollBy(x, y);
+        // imageView.scrollBy(x, y);
 
     }
 
-} // end of AndFlmsg class
+} // end of Digichat class
